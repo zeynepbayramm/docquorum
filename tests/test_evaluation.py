@@ -91,3 +91,13 @@ def test_scanned_sets_match_the_digital_documents(name):
     original = PATH.parent / "dataset" / "labels.json"
     assert labels == json.loads(original.read_text(encoding="utf-8"))
     assert all(document.scanned for document in run_eval.load_documents(folder, labels))
+
+
+def test_mistakes_on_scans_are_traced_to_text_recognition(monkeypatch):
+    monkeypatch.syspath_prepend(str(PATH.parent))
+    from explain_scans import PUBLISHED, explain, review
+
+    # The numbers in the README come from the published results.
+    lost, readable, shared = explain(PUBLISHED, "dataset_scan_poor", "standard")["majority"]
+    assert (lost + readable, lost, shared) == (22, 17, 12)
+    assert review(PUBLISHED, "dataset_scan_poor", "standard", "weighted")[3:] == (17, 14, 24)
