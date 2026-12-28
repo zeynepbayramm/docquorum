@@ -4,12 +4,13 @@ This document explains the decisions behind the code. For setup, see the [README
 
 ## One document, step by step
 
-1. **Reading.** `ingestion` extracts text page by page. Files without text are rejected with a message about scans, because an empty document would otherwise produce confident nonsense.
+1. **Reading.** `ingestion` extracts text page by page. Pages without text go through Tesseract. For those pages a second version of the text is kept in which unclear words are blanked out. A value found only in the first version was read, but not reliably, and is sent to review. Recognition confidence does not change the vote, because the weights were fixed before scans were supported and changing them would need a new evaluation.
 2. **Extraction.** Three agents fill in the same schema. Every field is required but may be null, so a model has to state that a value is absent. If one agent fails, the others continue and the failed one abstains.
 3. **Verification.** Code looks each distinct answer up in the text, reading numbers and dates in Turkish and English formats. A model is asked only about answers that are disputed or not printed. When all agents agree on a printed value, no call is made.
 4. **Aggregation.** One of three strategies picks a value for each field.
 5. **Consistency.** Rules check that amounts add up and dates are in order. Problems are reported and never corrected: an invoice with a wrong total must be recorded as printed.
-6. **Summary and storage.** The summarizer receives the verified values, and the result goes to the database.
+6. **Summary.** The summarizer receives the verified values. Code then checks that every number and date in the summary occurs in the document. This finds invented figures, but not a correct date attached to the wrong fact.
+7. **Storage and review.** The result goes to the database. Documents with uncertain fields or issues wait until a person approves them. Corrections keep the original value.
 
 ## The weighted score
 

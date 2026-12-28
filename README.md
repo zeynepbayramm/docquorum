@@ -72,7 +72,9 @@ These points were chosen by hand before the evaluation and were not tuned afterw
 
 ### The result is checked and stored
 
-Two last rules look at the document as a whole: do the amounts add up, and are the dates in order? Problems are reported but never corrected. An invoice with a wrong total should be recorded with its wrong total, and a person should hear about it. The values then go into a SQL database, from which the app builds monthly totals, upcoming payments and a list of documents that need a look.
+Two last rules look at the document as a whole: do the amounts add up, and are the dates in order? Problems are reported but never corrected. An invoice with a wrong total should be recorded with its wrong total, and a person should hear about it.
+
+The values go into a SQL database. If a field is uncertain or a rule found a problem, the document waits on the Review tab, where a person compares the values with the text, corrects them and approves. The database keeps the original value next to each correction, so it also shows where the models are weak.
 
 ```mermaid
 flowchart LR
@@ -109,7 +111,7 @@ F1 combines two questions: how many of the values in the documents were found, a
 | `judge` | 0.987 | 0 | 11.0 | 0.935 | 5 | 3.8 |
 | `weighted` | 0.993 | 0 | 10.3 | 0.963 | 5 | 3.8 |
 
-The larger agents are the ones introduced above. The small ones are qwen3.5:2b, gemma4:e2b and ministral-3:3b, with gemma4:e2b also acting as verifier and judge. Seconds are per document on a laptop with an RTX 5070 Ti (12 GB), with documents processed in batches. [docs/results](docs/results) has the full tables with intervals and results for each kind of difficulty.
+The larger agents are the ones introduced above. The small ones are qwen3.5:2b, gemma4:e2b and ministral-3:3b, with gemma4:e2b also acting as verifier and judge. Seconds are per document on a laptop with an RTX 5070 Ti (12 GB), with documents processed in batches. [docs/results](docs/results) has the full tables with intervals and results for each kind of difficulty, and `python evaluation\run_eval.py --show docs\results\dataset-standard.json` prints precision, recall and latency percentiles.
 
 ### What they mean
 
@@ -119,11 +121,13 @@ The small models left more room, and combining them still did not help. ministra
 
 The vote did do one thing well. In both teams, `majority` ended above the average of its members (0.989 against 0.961, and 0.957 against 0.930). If you cannot test which of your models is the weak one, voting limits the damage. If you can test it, pick the best model and skip the vote.
 
-Two details were unexpected. Making agent C quote its evidence first was supposed to make it more careful. It mostly made it say "not in the document" about values that were there. And a weak second opinion can be worse than none: in the small team, the judge and the weighted vote invented more values than the simple vote, because the small model they consult fell for look-alikes too.
+Making agent C quote its evidence first had an effect that F1 hides. It found only 82.5% of the values, against 98.9% for the same model without that instruction, but every single value it returned was right. The instruction made the model cautious. If a wrong amount costs you more than an empty field, agent C is the better reader.
+
+A weak second opinion can be worse than none. In the small team, the judge and the weighted vote invented more values than the simple vote, because the small model they consult fell for look-alikes too.
 
 ### What they do not mean
 
-Thirty tidy, computer-made documents are a narrow base. The simulated scan errors cover one kind of mistake, and real scans have many. On documents where a good model fails often, voting might earn its cost, and this experiment cannot rule that out. The confidence shown in the app helps to sort fields for review and is not a probability.
+Thirty tidy, computer-made documents are a narrow base. The simulated scan errors cover one kind of mistake, and real scans have many. On documents where a good model fails often, voting might earn its cost. A follow-up with scanned versions of the same documents is [planned and prepared](docs/experiments.md#plan-for-the-scanned-documents). The confidence shown in the app helps to sort fields for review and is not a probability.
 
 ## What went wrong
 
@@ -167,7 +171,9 @@ Besides extraction, the app answers questions about documents you add to its lib
 
 The [user guide](docs/user_guide.md) covers each screen, also [in Turkish](docs/kullanim_kilavuzu.md).
 
-Two limits to know before you use it for real work: scanned PDFs are rejected, because there is no OCR, and the summary above the table is written by a model and not checked. Trust the table over the summary.
+Scans and photos work too, with [Tesseract](https://github.com/tesseract-ocr/tesseract) installed. On Windows, `scripts\setup_ocr.cmd` does that and fetches the Turkish and English language data. On Linux, install `tesseract-ocr` and `tesseract-ocr-tur`. Words that Tesseract was unsure about are marked, and values that depend on them go to review. Handwriting is not supported.
+
+One limit to know before you use the app for real work: the summary above the table is written by a model. The app checks that its numbers and dates occur in the document, but not that they are attached to the right facts. Trust the table over the summary.
 
 <details>
 <summary>Docker</summary>
@@ -229,7 +235,7 @@ src/docquorum/
   rag/           passages, embeddings, vector index, answers with sources
   education/     quiz generation
   storage/       SQL tables and reports
-  ingestion/     PDF to text
+  ingestion/     PDFs, scans and photos to text
 app/             Streamlit interface
 evaluation/      document generator, labels, evaluation and plots
 tests/           need neither a model nor a network connection
