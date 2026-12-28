@@ -49,11 +49,12 @@ class Verification(BaseModel):
 
 def verify(
     client: LLMClient,
-    model: str,
+    model: str | None,
     document: Document,
     document_type: DocumentType,
     results: list[ExtractionResult],
 ) -> Verification:
+    """Check every distinct answer. Without a model, only the text lookup runs."""
     evidence = DocumentEvidence(document.text)
     fields = SCHEMAS[document_type].model_fields
     candidates = {name: _distinct_answers(name, results) for name in fields}
@@ -67,7 +68,7 @@ def verify(
                 claims[f"{name}_{number}"] = (name, candidate)
 
     verification = Verification(candidates=candidates)
-    if not claims:
+    if not claims or model is None:
         return verification
 
     listing = "\n".join(

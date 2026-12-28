@@ -31,7 +31,7 @@ class Database:
             id=processed.document.id,
             name=processed.document.name,
             document_type=processed.document_type.value,
-            strategy=processed.final.strategy.value,
+            strategy=processed.method,
             confidence=processed.final.confidence,
             fields_to_review=processed.fields_to_review,
             issues=processed.issues,

@@ -37,6 +37,20 @@ def test_pipeline_end_to_end():
     assert result.fields_to_review == ["seller_tax_id"]
 
 
+def test_single_agent_mode_uses_one_model_and_flags_unprinted_values():
+    def reply(request):
+        return answer_everything(request).replace("A-1", "Z-9")
+
+    client = FakeClient(reply)
+    result = process(client, SETTINGS, invoice(), DocumentType.INVOICE, single_agent=True)
+
+    assert {request.model for request in client.requests} == {SETTINGS.extractor_a_model}
+    assert result.method == "single"
+    assert result.final.values["total"] == 120.0
+    assert "invoice_number" in result.fields_to_review
+    assert "total" not in result.fields_to_review
+
+
 def test_pipeline_survives_a_failing_summary_but_not_failing_extractors():
     def no_summary(request):
         if request.json_schema is None:

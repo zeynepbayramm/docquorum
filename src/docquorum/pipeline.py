@@ -26,6 +26,13 @@ class ProcessedDocument(BaseModel):
     final: Aggregate
     issues: list[str]
     summary: str | None
+    method: str  # "single" or the name of the aggregation strategy
+
+    @property
+    def model_failures(self) -> list[str]:
+        """Steps that had to do without their model. The result is still usable."""
+        steps = (("verifier", self.verification.error), ("judge", self.final.error))
+        return [name for name, error in steps if error]
 
     @property
     def fields_to_review(self) -> list[str]:
@@ -39,11 +46,21 @@ def process(
     document_type: DocumentType,
     strategy: Strategy = Strategy.WEIGHTED,
     summary_language: str = "English",
+    single_agent: bool = False,
 ) -> ProcessedDocument:
-    [extractions] = run_extractors(client, build_extractors(settings), [(document, document_type)])
+    """With `single_agent`, only agent A reads the document and code checks its answers.
+
+    In the evaluation this was as accurate as the team. It also stays with one model, so
+    nothing has to be swapped in graphics memory.
+    """
+    extractors = build_extractors(settings)
+    if single_agent:
+        extractors, strategy = extractors[:1], Strategy.WEIGHTED
+    verifier_model = None if single_agent else settings.verifier_model
+    [extractions] = run_extractors(client, extractors, [(document, document_type)])
     if all(result.error for result in extractions):
         raise PipelineError(extractions[0].error)
-    verification = verify(client, settings.verifier_model, document, document_type, extractions)
+    verification = verify(client, verifier_model, document, document_type, extractions)
     final = aggregate(strategy, client, settings.judge_model, document, document_type, verification)
     issues = find_inconsistencies(final.values)
     try:
@@ -60,4 +77,5 @@ def process(
         final=final,
         issues=issues,
         summary=summary,
+        method="single" if single_agent else strategy.value,
     )
