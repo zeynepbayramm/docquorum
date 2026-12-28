@@ -31,6 +31,8 @@ Three decisions shape the design:
 - **Confidence comes from evidence.** The system does not ask a model how sure it is. It looks the value up in the text and asks a separate model whether the value belongs to the field.
 - **Strategies are compared on identical agent outputs.** Model answers are cached, so a difference in the results comes from the strategy and not from randomness.
 
+The app follows the [results](#results): by default a single agent reads the document and code checks its answers against the text. The full team is one click away.
+
 More detail is in [docs/architecture.md](docs/architecture.md), and the runs behind the decisions are in [docs/experiments.md](docs/experiments.md).
 
 ### Aggregation strategies
@@ -92,6 +94,7 @@ scripts\evaluate.cmd dataset
 - Thirty documents are few, so read the confidence intervals and not only the averages.
 - In the small team, gemma4:e2b is an extractor and also the verifier and judge, so it partly judges its own answers.
 - The evidence weights were set by hand. The confidence values rank fields for review and are not calibrated probabilities.
+- With Ollama 0.40 on Windows, gpt-oss:20b crashed repeatedly on some documents. The app then continues without the verifier or judge and says so. `DOCQUORUM_VERIFIER_MODEL` and `DOCQUORUM_JUDGE_MODEL` select other models.
 - Scanned PDFs are rejected, since there is no OCR yet.
 
 ## Setup

@@ -6,7 +6,8 @@ DocQuorum reads PDF documents for you. Open it at http://localhost:8501. Each sc
 
 1. Choose **Invoice** or **Application form**.
 2. Upload a PDF or tick the example file.
-3. Press **Extract data**. The first run takes longer because the models have to load.
+3. Keep **Quick**, or choose **Thorough** to compare three agents. In our tests both were equally accurate, but Thorough can take a few minutes per document.
+4. Press **Extract data**. The first run takes longer because the model has to load.
 
 You get a short summary and a table of values. Three things deserve attention:
 
@@ -14,9 +15,7 @@ You get a short summary and a table of values. Three things deserve attention:
 - **Please check** lists the values the system is least sure about. Compare them with the document.
 - **"not in the document"** means that no value was found.
 
-Open **What each agent answered** to see where the agents disagreed and what the evidence was.
-
-*How to combine the agents* can stay on its default setting.
+Open **What each agent answered** to see the evidence for each value and, in Thorough mode, where the agents disagreed. *How to combine the agents* applies to Thorough mode only and can stay on its default setting.
 
 ## Ask: question your documents
 
@@ -43,6 +42,7 @@ All processed documents are collected here: what needs a second look, monthly to
 | Is Ollama running? | Start Ollama and try again. |
 | contains no text | The PDF is a scan. Use a digitally created PDF. |
 | password protected | Save a copy without a password. |
+| model stopped working | The result is usable, but check the values the agents disagree on. |
 | too long | Split the PDF into shorter files. |
 
 The models can make mistakes. Check important values against the document before you rely on them.

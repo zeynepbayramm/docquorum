@@ -6,7 +6,8 @@ DocQuorum, PDF belgelerini sizin yerinize okur. Uygulamayı http://localhost:850
 
 1. **Invoice** (fatura) veya **Application form** (başvuru formu) seçin.
 2. PDF yükleyin ya da örnek dosyayı işaretleyin.
-3. **Extract data** düğmesine basın. İlk çalıştırma, modeller yüklendiği için daha uzun sürer.
+3. **Quick** (tek ajan) seçili kalabilir. Üç ajanı karşılaştırmak için **Thorough** seçin. Testlerimizde ikisi aynı doğruluktaydı, ama Thorough belge başına birkaç dakika sürebilir.
+4. **Extract data** düğmesine basın. İlk çalıştırma, model yüklendiği için daha uzun sürer.
 
 Kısa bir özet ve değer tablosu göreceksiniz. Üç şeye dikkat edin:
 
@@ -14,7 +15,7 @@ Kısa bir özet ve değer tablosu göreceksiniz. Üç şeye dikkat edin:
 - **Please check**, sistemin en az emin olduğu değerleri listeler. Bunları belgeyle karşılaştırın.
 - **"not in the document"**, belgede bu bilginin bulunamadığı anlamına gelir.
 
-Ajanların nerede ayrıştığını ve kanıtları görmek için **What each agent answered** bölümünü açın. Birleştirme yöntemini varsayılan ayarda bırakabilirsiniz.
+Kanıtları ve Thorough modunda ajanların nerede ayrıştığını görmek için **What each agent answered** bölümünü açın. Birleştirme yöntemi yalnızca Thorough modunda geçerlidir, varsayılan ayarda kalabilir.
 
 ## Ask: belgelere soru sorma
 
@@ -41,6 +42,7 @@ Her çözümde dayandığı cümle ve sayfa yer alır. Uzun notlarda sorular, be
 | Is Ollama running? | Ollama'yı başlatıp yeniden deneyin. |
 | contains no text | PDF taranmış bir belge. Dijital olarak oluşturulmuş bir PDF kullanın. |
 | password protected | Belgenin parolasız bir kopyasını kaydedin. |
+| model stopped working | Sonuç kullanılabilir, ama ajanların ayrıştığı değerleri kontrol edin. |
 | too long | PDF'i daha kısa dosyalara bölün. |
 
 Modeller hata yapabilir. Önemli değerleri kullanmadan önce belgeyle karşılaştırın.
