@@ -1,0 +1,87 @@
+from datetime import date
+
+import pytest
+
+from docquorum.config import Settings
+from docquorum.ingestion import Document, Page
+from docquorum.llm import FakeClient, LLMError
+from docquorum.pipeline import PipelineError, process
+from docquorum.schemas import DocumentType
+from docquorum.storage import Database
+from tests.fakes import INVOICE_ANSWER, answer_everything
+
+SETTINGS = Settings(_env_file=None)
+
+
+def invoice(name: str = "a.pdf", extra: str = "") -> Document:
+    text = (
+        "Çınaraltı A.Ş. Fatura No A-1 Tarih 03.04.2026 Vade 03.05.2026 Güneşli Kafe "
+        f"Ara Toplam 100,00 TL KDV 20,00 TL Toplam 120,00 TL {extra}"
+    )
+    return Document(name=name, pages=[Page(number=1, text=text)])
+
+
+def run(document: Document, reply=answer_everything):
+    return process(FakeClient(reply), SETTINGS, document, DocumentType.INVOICE)
+
+
+def test_pipeline_end_to_end():
+    result = run(invoice())
+
+    assert result.final.values == INVOICE_ANSWER
+    assert result.verification.calls == 0
+    assert (result.issues, result.summary) == ([], "A short summary.")
+    assert result.fields_to_review == ["seller_tax_id"]
+
+
+def test_pipeline_survives_a_failing_summary_but_not_failing_extractors():
+    def no_summary(request):
+        if request.json_schema is None:
+            raise LLMError("down")
+        return answer_everything(request)
+
+    assert run(invoice(), no_summary).summary is None
+    with pytest.raises(PipelineError):
+        process(FakeClient([]), SETTINGS, invoice(), DocumentType.INVOICE)
+
+
+@pytest.fixture
+def database(tmp_path):
+    return Database(f"sqlite:///{(tmp_path / 'new' / 'test.sqlite').as_posix()}")
+
+
+def test_saving_twice_keeps_one_row(database):
+    database.save(run(invoice("first name.pdf")))
+    database.save(run(invoice("renamed.pdf")))
+
+    [row] = database.invoices()
+    assert row["document"] == "renamed.pdf"
+    assert row["issue_date"] == date(2026, 4, 3)
+    assert row["total"] == 120.0
+
+
+def test_reports(database):
+    def in_euros(request):
+        return answer_everything(request).replace("TRY", "EUR").replace("120.0", "129.0")
+
+    database.save(run(invoice("one.pdf")))
+    database.save(run(invoice("two.pdf", extra="second")))
+    database.save(run(invoice("three.pdf", extra="€ 129,00"), in_euros))
+
+    totals = {
+        (r["month"], r["currency"]): (r["invoices"], r["total"]) for r in database.monthly_totals()
+    }
+    assert totals == {(4, "TRY"): (2, 240.0), (4, "EUR"): (1, 129.0)}
+    assert len(database.due_after(date(2026, 5, 3))) == 3
+    assert database.due_after(date(2026, 5, 4)) == []
+    review = {row["document"]: row["issues"] for row in database.needing_review()}
+    assert "120.00, not 129.00" in review["three.pdf"]
+
+
+def test_delete_removes_the_data_too(database):
+    document = invoice()
+    database.save(run(document))
+    database.delete(document.id)
+    assert database.invoices() == []
+    database.save(run(document))
+    assert len(database.invoices()) == 1
