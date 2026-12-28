@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pytest
 
 from docquorum.config import Settings
-from docquorum.llm import LLMError, LLMRequest, Message
+from docquorum.llm import LLMError, LLMRequest, Message, litellm_client
 from docquorum.llm.litellm_client import LiteLLMClient
 from docquorum.rag import LiteLLMEmbedder
 
@@ -28,6 +28,10 @@ def ollama():
                     {"model": body["model"], "embeddings": [[0.5, 1.0]] * len(body["input"])}
                 )
                 return
+            if self.server.crashes:
+                self.server.crashes -= 1
+                self.respond({"error": "llama-server process has terminated"}, status=500)
+                return
             reply = {
                 "model": body["model"],
                 "created_at": "2026-01-01T00:00:00Z",
@@ -39,9 +43,9 @@ def ollama():
             }
             self.respond(reply)
 
-        def respond(self, reply):
+        def respond(self, reply, status=200):
             payload = json.dumps(reply).encode()
-            self.send_response(200)
+            self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
@@ -52,6 +56,7 @@ def ollama():
 
     server = HTTPServer(("127.0.0.1", 0), Handler)
     server.received, server.content, server.done_reason = [], '{"total": 5}', "stop"
+    server.crashes = 0
     threading.Thread(target=server.serve_forever, daemon=True).start()
     yield server
     server.shutdown()
@@ -99,6 +104,17 @@ def test_empty_answer_is_an_error(ollama):
     ollama.content = ""
     with pytest.raises(LLMError, match="empty"):
         client_for(ollama).complete(request("ollama_chat/qwen3.5:9b"))
+
+
+@pytest.mark.parametrize(("crashes", "recovers"), [(1, True), (2, False)])
+def test_a_crashed_model_server_gets_one_more_chance(ollama, monkeypatch, crashes, recovers):
+    monkeypatch.setattr(litellm_client, "_RETRY_PAUSE_SECONDS", 0)
+    ollama.crashes = crashes
+    if recovers:
+        assert client_for(ollama).complete(request("ollama_chat/m")).text == '{"total": 5}'
+    else:
+        with pytest.raises(LLMError, match="terminated"):
+            client_for(ollama).complete(request("ollama_chat/m"))
 
 
 def test_embeddings_are_requested_in_batches(ollama):

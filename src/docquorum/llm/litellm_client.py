@@ -6,6 +6,8 @@ from typing import Any
 from docquorum.config import Settings
 from docquorum.llm.base import LLMError, LLMRequest, LLMResponse
 
+_RETRY_PAUSE_SECONDS = 2.0
+
 
 class LiteLLMClient:
     def __init__(self, settings: Settings) -> None:
@@ -20,7 +22,7 @@ class LiteLLMClient:
 
         started = time.perf_counter()
         try:
-            raw = litellm.completion(**self._arguments(request))
+            raw = self._call(request)
         except Exception as error:  # LiteLLM raises many provider-specific types
             raise LLMError(f"{request.model}: {error}") from error
         elapsed = time.perf_counter() - started
@@ -43,6 +45,17 @@ class LiteLLMClient:
             completion_tokens=getattr(usage, "completion_tokens", 0) or 0,
             latency_seconds=elapsed,
         )
+
+    def _call(self, request: LLMRequest) -> Any:
+        """Retry once: Ollama restarts a crashed model server on the next request."""
+        import litellm
+
+        arguments = self._arguments(request)
+        try:
+            return litellm.completion(**arguments)
+        except (litellm.InternalServerError, litellm.ServiceUnavailableError):
+            time.sleep(_RETRY_PAUSE_SECONDS)
+            return litellm.completion(**arguments)
 
     def _check_length(self, request: LLMRequest) -> None:
         """Fail loudly instead of letting Ollama drop the start of a long document."""
