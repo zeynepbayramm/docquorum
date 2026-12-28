@@ -71,11 +71,27 @@ def test_extracting_fills_the_reports(start):
     assert "No invoices yet." not in texts(app.info)
 
 
+def test_three_agents_and_a_broken_verifier_are_reported(start):
+    def disagree(request):
+        fields = (request.json_schema or {}).get("properties", {})
+        if fields and "total_1" in fields:
+            raise LLMError("process has terminated")
+        text = answer_everything(request)
+        return text.replace("120.0", "121.0") if "gemma" in request.model else text
+
+    app = start(disagree)
+    app.checkbox(key="extract_invoice_example").check().run()
+    next(r for r in app.radio if r.label == "Reading mode").set_value(False).run()
+    click(app, "Extract data")
+
+    assert "verifier model stopped working" in texts(app.warning)
+
+
 def test_asking_shows_the_source(start):
     app = start()
     app.checkbox(key="ask_example").check().run()
     click(app, "Add to the library")
-    app.text_input[0].set_value("Gömme modeli ne yapar?").run()
+    app.text_input[0].set_value("Gömme modeli ne yapar?")
     click(app, "Ask")
 
     assert "Benzerlik ölçülür." in texts(app.markdown)

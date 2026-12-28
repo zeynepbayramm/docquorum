@@ -76,18 +76,34 @@ def extract_tab() -> None:
     )
     example = "invoice_tr.pdf" if kind is DocumentType.INVOICE else "application_form_en.pdf"
     document = choose_document(f"extract_{kind.value}", example)
+    single = st.radio(
+        "Reading mode",
+        [True, False],
+        format_func={True: "Quick: one agent", False: "Thorough: three agents"}.get,
+        help=(
+            "In our evaluation, one agent was as accurate as three. Three agents show you "
+            "where models disagree, but switching models can take a few minutes."
+        ),
+        horizontal=True,
+    )
     left, right = st.columns(2)
     strategy = left.selectbox(
         "How to combine the agents",
         list(STRATEGIES),
         format_func=STRATEGIES.get,
         help=STRATEGY_HELP,
+        disabled=single,
     )
     language = right.selectbox("Summary language", ["English", "Turkish"])
     if st.button("Extract data", type="primary", disabled=document is None):
         try:
-            with st.spinner("Three agents are reading the document..."):
-                result = process(client, settings, document, kind, strategy, language)
+            waiting = (
+                "Reading the document. The first run loads the model and takes longer..."
+                if single
+                else "Three agents are reading the document. This can take a few minutes..."
+            )
+            with st.spinner(waiting, show_time=True):
+                result = process(client, settings, document, kind, strategy, language, single)
             database.save(result)
             st.session_state.result = result
         except (PipelineError, llm.LLMError) as error:
@@ -103,6 +119,11 @@ def show_result(result: ProcessedDocument) -> None:
         st.write(result.summary)
     for issue in result.issues:
         st.warning(issue)
+    for step in result.model_failures:
+        st.warning(
+            f"The {step} model stopped working, so its opinion is missing from this result. "
+            "Please check the values the agents disagree on."
+        )
     if result.fields_to_review:
         st.info("Please check: " + ", ".join(map(readable, result.fields_to_review)))
     table(
@@ -169,8 +190,10 @@ def ask_tab() -> None:
         [None, *library],
         format_func=lambda key: "All documents" if key is None else library[key],
     )
-    question = st.text_input("Your question")
-    if st.button("Ask", type="primary", disabled=not question.strip()):
+    with st.form("question", border=False):
+        question = st.text_input("Your question")
+        asked = st.form_submit_button("Ask", type="primary")
+    if asked and question.strip():
         try:
             with st.spinner("Searching the documents..."):
                 answer = rag.ask(client, settings.assistant_model, index, question, scope)
@@ -263,7 +286,9 @@ def reports_tab() -> None:
 
 st.set_page_config(page_title="DocQuorum", layout="centered")
 st.title("DocQuorum")
-st.caption("Three agents read your document. Evidence decides which answer to trust.")
+st.caption(
+    "Reads your documents, checks every value against the text, and shows what needs a second look."
+)
 tabs = st.tabs(["Extract", "Ask", "Study", "Reports"])
 for tab, content in zip(tabs, (extract_tab, ask_tab, study_tab, reports_tab), strict=True):
     with tab:
