@@ -47,6 +47,17 @@ def test_lookup_in_text(field, value, found):
     assert DocumentEvidence(TEXT).contains(field, value) is found
 
 
+def test_lookup_reads_through_scan_errors():
+    evidence = DocumentEvidence(
+        "Tarih 2O26-O4-l3 Vade O3.05.2026 Toplam l.25O,S0 TL Kod BOS\nlB May 2O27"
+    )
+    assert evidence.contains("issue_date", "2026-04-13")
+    assert evidence.contains("due_date", "2026-05-03")
+    assert evidence.contains("total", 1250.5)
+    assert evidence.contains("start_date", "2027-05-18")
+    assert not evidence.contains("total", 805.0)
+
+
 def test_lookup_finds_every_true_label_of_the_development_set():
     for label in json.loads((DEV_SET / "labels.json").read_text(encoding="utf-8")):
         evidence = DocumentEvidence(read_pdf(DEV_SET / label["file"]).text)

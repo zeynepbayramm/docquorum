@@ -28,6 +28,11 @@ _MONTHS = {
     for number, name in enumerate(names.split(), start=1)
     for form in (name, name[:3])
 }
+# Letters count as misread digits only in a token that also has a real digit.
+_SCANNED_NUMBER = re.compile(r"(?<!\w)(?=[OolISB.,/-]*\d)[\dOolISB][\dOolISB.,/-]*(?!\w)")
+# "lB May 2027": without a real digit, only the month and year show that this is a day.
+_SCANNED_DAY = re.compile(r"\b[OolISB]{2}(?=\s+[^\W\d]{3,}\s+\d{4})")
+_SCAN_ERRORS = str.maketrans("OolISB", "001158")
 _CURRENCY_MARKS = {"TRY": ("TL", "TRY", "₺"), "EUR": ("€",), "GBP": ("£",), "USD": ("$",)}
 
 
@@ -37,8 +42,9 @@ class DocumentEvidence:
     def __init__(self, text: str) -> None:
         self._text = text
         self._compact = normalize(text)
-        self._numbers = _numbers_in(text)
-        self._dates = _dates_in(text)
+        repaired = _undo_scan_errors(text)
+        self._numbers = _numbers_in(text) | _numbers_in(repaired)
+        self._dates = _dates_in(text) | _dates_in(repaired)
 
     def contains(self, field: str, value: Any) -> bool:
         if field == "currency":
@@ -51,6 +57,15 @@ class DocumentEvidence:
         if field.endswith("_date"):
             return value in self._dates
         return normalize(value) in self._compact
+
+
+def _undo_scan_errors(text: str) -> str:
+    """Turn letters back into digits where text recognition mixed them up (2O26, l.25O)."""
+
+    def repair(match: re.Match[str]) -> str:
+        return match[0].translate(_SCAN_ERRORS)
+
+    return _SCANNED_DAY.sub(repair, _SCANNED_NUMBER.sub(repair, text))
 
 
 def _numbers_in(text: str) -> set[float]:
