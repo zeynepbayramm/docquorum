@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from run_eval import Score, f1, interval
+from run_eval import SETS, Score, f1, interval
 
 from docquorum.aggregation import Strategy
 
@@ -54,7 +54,7 @@ def load(path: Path) -> dict[str, dict[str, Score]]:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--set", choices=["dataset", "dev_dataset"], default="dataset")
+    parser.add_argument("--set", choices=SETS, default="dataset")
     name = parser.parse_args().set
     small, large = (load(RESULTS / f"{name}-{team}.json") for team in ("small", "standard"))
     documents = list(small["Agent A"])

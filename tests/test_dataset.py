@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from docquorum.ingestion import read_pdf
+from docquorum.ingestion import read_document
 from docquorum.schemas import SCHEMAS, DocumentType
 
 EVALUATION = Path(__file__).parent.parent / "evaluation"
@@ -45,7 +45,7 @@ def test_labels_match_the_schema(folder, label):
 
 @each_label
 def test_every_labelled_value_is_readable_in_the_pdf(folder, label):
-    text = " ".join(read_pdf(EVALUATION / folder / label["file"]).text.split())
+    text = " ".join(read_document(EVALUATION / folder / label["file"]).text.split())
     for name, printed in label["printed"].items():
         if printed is not None:
             assert printed in text, name

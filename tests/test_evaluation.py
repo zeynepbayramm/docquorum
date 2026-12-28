@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -66,3 +67,27 @@ def test_every_team_is_a_valid_configuration():
     for team in run_eval.TEAMS.values():
         settings = Settings(_env_file=None, **team)
         assert all(getattr(settings, name) == value for name, value in team.items())
+
+
+def test_precision_and_recall_show_which_way_a_system_errs():
+    shy = run_eval.Score(correct=8, missed=2, correct_null=1, seconds=1.0)
+    bold = run_eval.Score(correct=8, wrong=1, invented=1, seconds=3.0)
+    text = run_eval.measures({"shy": [shy], "bold": [bold]})
+    assert "| shy | 1.000 | 0.800 | 0.818 | 0% | 1.0 / 1.0 |" in text
+    assert "| bold | 0.800 | 0.889 | 0.800 | 100% |" in text
+
+
+def test_calibration():
+    honest = run_eval.Score(confidence=[(0.5, True), (0.5, False)])
+    boastful = run_eval.Score(confidence=[(1.0, True), (1.0, False)])
+    assert run_eval.calibration([honest]) == (0.25, 0.0)
+    assert run_eval.calibration([boastful]) == (0.5, 0.5)
+
+
+@pytest.mark.parametrize("name", ["dataset_scan_good", "dataset_scan_poor"])
+def test_scanned_sets_match_the_digital_documents(name):
+    folder = PATH.parent / name
+    labels = json.loads((folder / "labels.json").read_text(encoding="utf-8"))
+    original = PATH.parent / "dataset" / "labels.json"
+    assert labels == json.loads(original.read_text(encoding="utf-8"))
+    assert all(document.scanned for document in run_eval.load_documents(folder, labels))
