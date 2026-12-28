@@ -41,7 +41,17 @@ More detail is in [docs/architecture.md](docs/architecture.md), and the runs beh
 
 ## Evaluation
 
-The evaluation set has 30 synthetic documents in Turkish and English: 20 invoices and 10 application forms. Ten are hard on purpose, with missing fields, totals that do not add up, misleading extra values, mixed date formats or a second page. Prompts are developed on nine other documents.
+The evaluation set has 30 synthetic documents in Turkish and English: 20 invoices and 10 application forms. Six are plain. The others combine several difficulties:
+
+- **Look-alikes:** the buyer's tax number next to the seller's, a remaining balance next to the total, a referee's phone number next to the applicant's
+- **Length:** enough invoice lines to push the totals onto another page
+- **Scan noise:** digits read as letters, as in `2O26` or `l.25O,5O`
+- **Missing fields:** values left out while their look-alikes stay
+- **Inconsistent totals:** a printed total that does not add up
+
+Prompts are developed on 12 other documents.
+
+Two teams answer two questions. The **standard team** (qwen3.5:9b, gemma4:e4b) shows whether combining good models improves on the best of them. The **small team** (qwen3.5:2b, gemma4:e2b, ministral-3:3b) shows whether three small models can match a larger one.
 
 <!-- results:start -->
 Results will be added here after the final run.
@@ -50,13 +60,14 @@ Results will be added here after the final run.
 To reproduce the evaluation:
 
 ```powershell
-.venv\Scripts\python evaluation\run_eval.py
+scripts\evaluate.cmd dataset
 ```
 
 ### Limitations
 
-- The documents are synthetic, digitally created and tidy. Results say little about scans or unusual layouts.
+- The documents are synthetic, digitally created and tidy. The scan noise imitates only one kind of recognition error, so results say little about real scans or unusual layouts.
 - Thirty documents are few, so read the confidence intervals and not only the averages.
+- In the small team, gemma4:e2b is an extractor and also the verifier and judge, so it partly judges its own answers.
 - The evidence weights were set by hand. The confidence values rank fields for review and are not calibrated probabilities.
 - Scanned PDFs are rejected, since there is no OCR yet.
 
