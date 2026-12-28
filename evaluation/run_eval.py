@@ -222,7 +222,13 @@ def main() -> None:
     scores = evaluate(name, settings)
     labels = json.loads((HERE / name / "labels.json").read_text(encoding="utf-8"))
     challenges = [label["challenge"] for label in labels]
-    report = f"{table(scores, BASELINES[arguments.team])}\n\nField F1 by difficulty:\n\n{by_difficulty(scores, challenges)}"
+    report = "\n\n".join(
+        [
+            table(scores, BASELINES[arguments.team]),
+            "Field F1 by difficulty:",
+            by_difficulty(scores, challenges),
+        ]
+    )
 
     results = HERE / "results"
     results.mkdir(exist_ok=True)
