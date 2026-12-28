@@ -6,6 +6,8 @@ DocQuorum has three language models read the same invoice or application form, l
 
 It exists to test an assumption that many agent projects start from: that several agents are more reliable than one. On 30 labelled documents, they were not. The best combination corrected a single field compared with one good model, and took almost four times as long. Three small models voting together did worse than the best of the three on its own.
 
+The same documents were then scanned, to see whether voting pays off when reading gets harder. For the larger models it did not: when the text recognition misreads a value, all three agents read the same wrong text.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-dark.svg">
   <img alt="Field F1 with 95% intervals. Larger models: agents A and B 0.989, agent C 0.904, majority vote 0.989, judge 0.987, weighted vote 0.993. Small models: A 0.902, B 0.919, C 0.968, majority 0.957, judge 0.935, weighted 0.963." src="docs/images/results-light.svg">
