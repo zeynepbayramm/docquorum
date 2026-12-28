@@ -1,0 +1,66 @@
+"""The real client. LiteLLM gives local and cloud models one common interface."""
+
+import time
+from typing import Any
+
+from docquorum.config import Settings
+from docquorum.llm.base import LLMError, LLMRequest, LLMResponse
+
+
+class LiteLLMClient:
+    def __init__(self, settings: Settings) -> None:
+        self._settings = settings
+
+    def complete(self, request: LLMRequest) -> LLMResponse:
+        # Imported here because LiteLLM is slow to load and tests rarely need it.
+        import litellm
+
+        litellm.suppress_debug_info = True  # errors are reported through LLMError
+
+        started = time.perf_counter()
+        try:
+            raw = litellm.completion(**self._arguments(request))
+        except Exception as error:  # LiteLLM raises many provider-specific types
+            raise LLMError(f"{request.model}: {error}") from error
+        elapsed = time.perf_counter() - started
+
+        choice = raw.choices[0]
+        text = choice.message.content or ""
+        if choice.finish_reason == "length":
+            raise LLMError(
+                f"{request.model}: the answer was cut off. "
+                "Raise DOCQUORUM_MAX_OUTPUT_TOKENS or DOCQUORUM_CONTEXT_TOKENS."
+            )
+        if not text.strip():
+            raise LLMError(f"{request.model}: the model returned an empty answer.")
+
+        usage = getattr(raw, "usage", None)
+        return LLMResponse(
+            text=text,
+            model=request.model,
+            prompt_tokens=getattr(usage, "prompt_tokens", 0) or 0,
+            completion_tokens=getattr(usage, "completion_tokens", 0) or 0,
+            latency_seconds=elapsed,
+        )
+
+    def _arguments(self, request: LLMRequest) -> dict[str, Any]:
+        arguments: dict[str, Any] = {
+            "model": request.model,
+            "messages": [message.model_dump() for message in request.messages],
+            "temperature": request.temperature,
+            "max_tokens": self._settings.max_output_tokens,
+            "timeout": self._settings.timeout_seconds,
+        }
+        if request.json_schema is not None:
+            arguments["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "answer", "schema": request.json_schema},
+            }
+        if request.model.startswith("ollama_chat/"):
+            arguments["api_base"] = self._settings.ollama_base_url
+            # Set the window explicitly: Ollama silently drops text beyond its default.
+            arguments["num_ctx"] = self._settings.context_tokens
+            # Extraction needs copying, not long reasoning. gpt-oss cannot turn
+            # reasoning off, so it gets the lowest level instead.
+            arguments["reasoning_effort"] = "low" if "gpt-oss" in request.model else "none"
+        return arguments
