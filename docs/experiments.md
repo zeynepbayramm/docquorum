@@ -24,3 +24,36 @@ Nine documents, local models on an RTX 5070 Ti laptop with 12 GB of graphics mem
 **What follows**
 
 The 30 evaluation documents have not been run yet. They come from the same generator, so they need to become harder first.
+
+## 28 December 2026: harder documents and a second team
+
+The generator now adds look-alike values, long invoices, scan noise and missing fields. The standard team is the same as before. The small team is qwen3.5:2b (A), gemma4:e2b (B, also verifier and judge) and ministral-3:3b (C). Twelve development documents.
+
+| System | Standard team F1 | Invented | Seconds/doc | Small team F1 | Invented | Seconds/doc |
+|---|---|---|---|---|---|---|
+| Agent A | 0.990 | 0/12 | 3.3 | 0.872 | 3/12 | 2.0 |
+| Agent B | 0.932 | 0/12 | 2.2 | 0.900 | 2/12 | 2.8 |
+| Agent C | 0.940 | 0/12 | 5.0 | 0.911 | 0/12 | 2.6 |
+| majority | 0.981 | 0/12 | 10.5 | 0.909 | 1/12 | 7.4 |
+| judge | 0.976 | 0/12 | 11.9 | 0.891 | 4/12 | 7.7 |
+| weighted | 0.981 | 0/12 | 13.5 | 0.919 | 4/12 | 7.7 |
+
+**What it shows**
+
+- In the standard team, no strategy beats agent A alone, and each takes at least three times as long. Aggregation lifts a mixed team to nearly the level of its best member, which is useful when nobody knows in advance which member that is.
+- In the small team, weighting gives the highest F1, but the lead of 0.009 is far inside the uncertainty (-0.030 to +0.050).
+- The weighted strategy and the judge invented more values than majority voting in the small team. A small verifier accepts look-alikes, for example an emergency phone number as the applicant's.
+- When all agents share a mistake, no strategy can repair it. The oracle row of the small team stops at 0.942.
+
+**What was wrong with the task itself**
+
+The most frequent error was the subtotal: agents gave the sum of the lines instead of the amount after the discount. The field was described as "Amount before tax", which fits both. That is a flaw in the definition and not in the models, so the description now says "after discounts". The currency and university fields were made clearer for the same reason.
+
+## Plan for the final run
+
+Written before the 30 evaluation documents were given to any model.
+
+- Prompts, field descriptions, evidence weights and models are frozen.
+- Standard team: each strategy is compared with agent A, the best single agent on the development set.
+- Small team: each strategy is compared with agent C for the same reason, and with agents A and B of the standard team.
+- The documents are run once, and the results are published whatever they show.

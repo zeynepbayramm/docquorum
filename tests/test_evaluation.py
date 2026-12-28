@@ -52,7 +52,7 @@ def test_full_run_with_a_fake_model(monkeypatch):
         "oracle",
     ]
     assert all(len(entries) == 12 for entries in scores.values())
-    assert "baseline" in run_eval.table(scores)
+    assert "baseline" in run_eval.table(scores, "Agent A")
 
 
 def test_difficulty_table_counts_combined_challenges():

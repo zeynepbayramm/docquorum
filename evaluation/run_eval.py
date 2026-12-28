@@ -45,6 +45,9 @@ TEAMS: dict[str, dict[str, str]] = {
         "judge_model": "ollama_chat/gemma4:e2b",
     },
 }
+# The best single agent of each team on the development set. Fixing it before the final run
+# avoids picking a winner and measuring it on the same documents.
+BASELINES = {"standard": "Agent A", "small": "Agent C"}
 
 
 class Score(BaseModel):
@@ -151,12 +154,10 @@ def evaluate(name: str, settings: Settings) -> dict[str, list[Score]]:
     return scores
 
 
-def table(scores: dict[str, list[Score]]) -> str:
+def table(scores: dict[str, list[Score]], baseline: str) -> str:
     count = len(next(iter(scores.values())))
-    singles = [system for system in scores if system.startswith("Agent")]
-    baseline = max(singles, key=lambda system: f1(scores[system]))
     lines = [
-        "| System | Field F1 (95% CI) | Difference to best single agent (95% CI) | "
+        f"| System | Field F1 (95% CI) | Difference to {baseline} (95% CI) | "
         "Perfect documents | Invented values | Calls/doc | Seconds/doc |",
         "|---|---|---|---|---|---|---|",
     ]
@@ -221,7 +222,7 @@ def main() -> None:
     scores = evaluate(name, settings)
     labels = json.loads((HERE / name / "labels.json").read_text(encoding="utf-8"))
     challenges = [label["challenge"] for label in labels]
-    report = f"{table(scores)}\n\nField F1 by difficulty:\n\n{by_difficulty(scores, challenges)}"
+    report = f"{table(scores, BASELINES[arguments.team])}\n\nField F1 by difficulty:\n\n{by_difficulty(scores, challenges)}"
 
     results = HERE / "results"
     results.mkdir(exist_ok=True)

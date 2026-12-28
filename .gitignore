@@ -11,3 +11,6 @@ dist/
 
 # Local data: caches, databases, uploaded documents
 data/
+
+# Local evaluation output. Published results are in docs/results.
+evaluation/results/
