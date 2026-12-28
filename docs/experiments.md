@@ -110,3 +110,48 @@ Written before any model has seen the scans.
 **Frozen.** Prompts, field descriptions, weights and models are unchanged. New are only the measures. The set is run once, and calls that crash are counted as fallbacks in the table.
 
 **A weakness known in advance.** The documents are the same ones that were already analysed. No prompt was changed because of them, but this is not a fresh sample.
+
+## 29 December 2026: results on the scanned documents
+
+One run per set and team, on the same laptop. Full tables are in [results](results), and `python evaluation/explain_scans.py` prints the analysis of the mistakes.
+
+**The planned comparisons.** On the poor scans, with the larger models:
+
+| Difference to agent A | Clean | Good scan | Poor scan |
+|---|---|---|---|
+| `majority` | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.002 (+0.000 to +0.006) |
+| `weighted` | +0.004 (+0.000 to +0.011) | -0.002 (-0.009 to +0.004) | -0.002 (-0.009 to +0.004) |
+
+The expectation was not met. Agent A went from 3 mistakes to 24, and combining agents still made no difference that matters. Even the `oracle`, which always picks the right answer if any agent has it, gains only 0.008. The agents had almost no right answers to offer each other.
+
+In the small team the lead of `majority` over the best agent grew by 0.025 from clean to poor, with an interval from -0.008 to +0.059. That is the expected direction, but not a finding.
+
+**Why (not planned, looked at afterwards).** The mistakes were sorted by whether the right value is still readable in the recognised text.
+
+| Poor scans | Mistakes | Value lost by OCR | Value readable | Same answer from all three agents |
+|---|---|---|---|---|
+| Larger, agent A | 24 | 17 | 7 | 12 |
+| Larger, `majority` | 22 | 17 | 5 | 12 |
+| Small, agent C | 45 | 17 | 28 | 13 |
+| Small, `majority` | 35 | 18 | 17 | 13 |
+
+This explains the difference between the teams. The two larger agents without special instructions mostly fail because their input is wrong, and they all get the same input. The small models also fail on text that is perfectly readable, each in its own way, and there a vote can help.
+
+**Quoting evidence does not protect against bad text.** On clean documents agent C (larger team) never returned a wrong value. On the scans its precision was 0.983 and 0.937, about the same as agent A with 0.985 and 0.932. A quote from a misread line is still a faithful quote.
+
+**Confidence.** On the poor scans, `majority` was fully confident about 253 fields and wrong about 12 of them. Full agreement therefore still needs a second signal. The rule of the Review tab, which also uses the text lookup and the unclear words, was applied to the saved results:
+
+| Larger models | Documents with mistakes | Of these, sent to review | All documents sent to review |
+|---|---|---|---|
+| `majority`, good | 5 | 2 | 6 |
+| `weighted`, good | 7 | 7 | 17 |
+| `majority`, poor | 17 | 12 | 19 |
+| `weighted`, poor | 17 | 14 | 24 |
+
+So `weighted` is no more accurate, but it knows better where to be unsure. On poor scans, that means looking at most documents.
+
+**The verifier model matters.** On both scan sets together, gpt-oss:20b accepted 8 of 25 false claims. gemma4:e2b accepted 74 of 104, which makes it nearly useless in this role.
+
+**Deviations.** gpt-oss:20b crashed again: one fallback for `weighted` on the good scans, two each for `weighted` and `judge` on the poor ones.
+
+**Next question.** Three agents that read one text share its errors. Would agents with different inputs, such as a second OCR engine or a vision model reading the picture, make voting worthwhile?

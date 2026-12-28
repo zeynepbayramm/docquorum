@@ -121,13 +121,36 @@ The small models left more room, and combining them still did not help. ministra
 
 The vote did do one thing well. In both teams, `majority` ended above the average of its members (0.989 against 0.961, and 0.957 against 0.930). If you cannot test which of your models is the weak one, voting limits the damage. If you can test it, pick the best model and skip the vote.
 
-Making agent C quote its evidence first had an effect that F1 hides. It found only 82.5% of the values, against 98.9% for the same model without that instruction, but every single value it returned was right. The instruction made the model cautious. If a wrong amount costs you more than an empty field, agent C is the better reader.
+Making agent C quote its evidence first had an effect that F1 hides. It found only 82.5% of the values, against 98.9% for the same model without that instruction, but every single value it returned was right. The instruction made the model cautious. On clean documents that is useful if a wrong amount costs you more than an empty field. On scans the advantage disappeared, as the next section shows.
 
 A weak second opinion can be worse than none. In the small team, the judge and the weighted vote invented more values than the simple vote, because the small model they consult fell for look-alikes too.
 
+### The same documents, scanned
+
+On clean documents the best agent made three mistakes, so voting had nearly nothing to correct. To give it a real chance, the 30 documents were turned into scans, one decent set and one poor set, and read back with Tesseract. The [expectation written down beforehand](docs/experiments.md#plan-for-the-scanned-documents) was that combining agents would help more as the documents get worse.
+
+| F1 | Clean | Good scan | Poor scan |
+|---|---|---|---|
+| Larger models: best single agent (A) | 0.989 | 0.979 | 0.923 |
+| `majority` | 0.989 | 0.979 | 0.925 |
+| `judge` | 0.987 | 0.972 | 0.927 |
+| `weighted` | 0.993 | 0.978 | 0.921 |
+| Small models: best single agent (C) | 0.968 | 0.938 | 0.868 |
+| `majority` | 0.957 | 0.939 | 0.883 |
+| `judge` | 0.935 | 0.917 | 0.855 |
+| `weighted` | 0.963 | 0.939 | 0.886 |
+
+For the larger models it did not happen. Single agents made eight times as many mistakes on the poor scans, and voting still changed almost nothing. The reason is visible in the mistakes themselves. Of the 22 that `majority` made, 17 concern values that Tesseract had already misread, and in 12 cases all three agents gave the same wrong answer. When the text says `ET-2026-7538` instead of `FT-2026-7538`, three readers of that text agree on the wrong number. Voting removes mistakes that agents make independently, and these are not independent.
+
+For the small models the results lean the expected way, from slightly behind the best agent to slightly ahead of it. With 30 documents, that could still be chance.
+
+This also shows what to improve next. A better model or a fourth agent would work with the same damaged text. A second OCR engine, or a model that looks at the picture itself, would bring in new information.
+
+Agreement is therefore not proof. The app looks at more than votes: values that rest on unclear words also go to review. With `weighted`, that rule would have held back all 7 documents with mistakes among the good scans and 14 of 17 among the poor ones. The price is that 17 and 24 of the 30 documents wait for a person.
+
 ### What they do not mean
 
-Thirty tidy, computer-made documents are a narrow base. The simulated scan errors cover one kind of mistake, and real scans have many. On documents where a good model fails often, voting might earn its cost. A follow-up with scanned versions of the same documents is [planned and prepared](docs/experiments.md#plan-for-the-scanned-documents). The confidence shown in the app helps to sort fields for review and is not a probability.
+Thirty tidy, computer-made documents are a narrow base. Real invoices come in far more layouts. The scans are simulated as well, and they show the same 30 documents, so they are not a fresh sample. The confidence shown in the app helps to sort fields for review and is not a probability.
 
 ## What went wrong
 
