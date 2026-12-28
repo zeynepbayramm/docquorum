@@ -2,6 +2,7 @@
 
 from pydantic import BaseModel
 
+from docquorum.agents.evidence import DocumentEvidence
 from docquorum.agents.extractor import ExtractionResult, build_extractors, run_extractors
 from docquorum.agents.summarizer import summarize
 from docquorum.agents.verifier import Verification, find_inconsistencies, verify
@@ -9,6 +10,7 @@ from docquorum.aggregation import Aggregate, Strategy, aggregate
 from docquorum.config import Settings
 from docquorum.ingestion import Document
 from docquorum.llm import LLMClient, LLMError
+from docquorum.normalize import same_value
 from docquorum.schemas import DocumentType
 
 REVIEW_BELOW = 0.6
@@ -26,6 +28,8 @@ class ProcessedDocument(BaseModel):
     final: Aggregate
     issues: list[str]
     summary: str | None
+    # Numbers and dates in the summary that the document does not contain.
+    summary_doubts: list[str] = []
     method: str  # "single" or the name of the aggregation strategy
 
     @property
@@ -36,7 +40,17 @@ class ProcessedDocument(BaseModel):
 
     @property
     def fields_to_review(self) -> list[str]:
-        return [name for name, score in self.final.confidence.items() if score < REVIEW_BELOW]
+        unclear = {
+            name
+            for name, options in self.verification.candidates.items()
+            for option in options
+            if option.unclear and same_value(option.value, self.final.values[name])
+        }
+        return [
+            name
+            for name, score in self.final.confidence.items()
+            if score < REVIEW_BELOW or name in unclear
+        ]
 
 
 def process(
@@ -73,6 +87,7 @@ def process(
         )
     except LLMError:
         summary = None  # the extracted data is still worth keeping
+    doubts = DocumentEvidence(document.text).missing_from(summary) if summary else []
     return ProcessedDocument(
         document=document,
         document_type=document_type,
@@ -81,5 +96,6 @@ def process(
         final=final,
         issues=issues,
         summary=summary,
+        summary_doubts=doubts,
         method="single" if single_agent else strategy.value,
     )

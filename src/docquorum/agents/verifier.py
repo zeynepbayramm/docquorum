@@ -34,12 +34,14 @@ class Candidate(BaseModel):
     agents: list[str]
     in_text: bool | None = None  # None: nothing to look up, the answer is null
     supported: bool | None = None  # None: the model was not asked
+    unclear: bool = False  # found in a scan, but text recognition was unsure about it
 
 
 class Verification(BaseModel):
     candidates: dict[str, list[Candidate]]
     calls: int = 0
     latency_seconds: float = 0.0
+    tokens: int = 0
     error: str | None = None
 
     @property
@@ -56,6 +58,7 @@ def verify(
 ) -> Verification:
     """Check every distinct answer. Without a model, only the text lookup runs."""
     evidence = DocumentEvidence(document.text)
+    clear = DocumentEvidence(document.clear_text) if document.scanned else evidence
     fields = SCHEMAS[document_type].model_fields
     candidates = {name: _distinct_answers(name, results) for name in fields}
     claims: dict[str, tuple[str, Candidate]] = {}
@@ -64,6 +67,7 @@ def verify(
             if candidate.value is None:
                 continue
             candidate.in_text = evidence.contains(name, candidate.value)
+            candidate.unclear = candidate.in_text and not clear.contains(name, candidate.value)
             if len(options) > 1 or not candidate.in_text:
                 claims[f"{name}_{number}"] = (name, candidate)
 
@@ -100,6 +104,7 @@ def verify(
         candidate.supported = getattr(answer.value, key)
     verification.calls = answer.calls
     verification.latency_seconds = answer.latency_seconds
+    verification.tokens = answer.tokens
     return verification
 
 

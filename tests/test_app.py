@@ -87,11 +87,27 @@ def test_three_agents_and_a_broken_verifier_are_reported(start):
     assert "verifier model stopped working" in texts(app.warning)
 
 
+def test_reviewing_a_document(start):
+    app = start()
+    assert "Nothing is waiting for review." in texts(app.info)
+    app.checkbox(key="extract_invoice_example").check().run()
+    click(app, "Extract data")
+    app.run()
+
+    next(box for box in app.text_input if box.label.startswith("Seller tax ID")).set_value("77")
+    click(app, "Approve")
+
+    assert "approved, 1 corrected" in texts(app.success)
+    assert "Nothing is waiting for review." in texts(app.info)
+
+
 def test_asking_shows_the_source(start):
     app = start()
     app.checkbox(key="ask_example").check().run()
     click(app, "Add to the library")
-    app.text_input[0].set_value("Gömme modeli ne yapar?")
+    next(b for b in app.text_input if b.label == "Your question").set_value(
+        "Gömme modeli ne yapar?"
+    )
     click(app, "Ask")
 
     assert "Benzerlik ölçülür." in texts(app.markdown)

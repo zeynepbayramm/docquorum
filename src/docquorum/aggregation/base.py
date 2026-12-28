@@ -19,4 +19,5 @@ class Aggregate(BaseModel):
     confidence: dict[str, float]
     calls: int = 0
     latency_seconds: float = 0.0
+    tokens: int = 0
     error: str | None = None

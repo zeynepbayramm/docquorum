@@ -46,6 +46,20 @@ class DocumentEvidence:
         self._numbers = _numbers_in(text) | _numbers_in(repaired)
         self._dates = _dates_in(text) | _dates_in(repaired)
 
+    def missing_from(self, other: str) -> list[str]:
+        """Numbers and dates that `other` mentions and this document does not contain."""
+        dates = _dates_in(other) - self._dates
+        # Dates are compared as dates, so their parts must not be reported as numbers.
+        rest = other
+        for pattern in (_ISO_DATE, _NUMERIC_DATE, _DAY_MONTH_YEAR, _MONTH_DAY_YEAR):
+            rest = pattern.sub(" ", rest)
+        numbers = {
+            token
+            for token in _NUMBER.findall(rest)
+            if (values := _numbers_in(token)) and not values & self._numbers
+        }
+        return sorted(dates) + sorted(numbers)
+
     def contains(self, field: str, value: Any) -> bool:
         if field == "currency":
             marks = (*_CURRENCY_MARKS.get(value, ()), value)

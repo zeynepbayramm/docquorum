@@ -27,6 +27,11 @@ class DocumentRow(Base):
     fields_to_review: Mapped[list[str]] = mapped_column(JSON)
     issues: Mapped[list[str]] = mapped_column(JSON)
     summary: Mapped[str | None] = mapped_column(Text)
+    text: Mapped[str | None] = mapped_column(Text)
+    # Set when a person has checked the values. Corrections keep what was changed, as
+    # {field: {"from": ..., "to": ...}}.
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    corrections: Mapped[dict[str, dict[str, str | None]] | None] = mapped_column(JSON)
     processed_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )

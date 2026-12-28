@@ -6,7 +6,7 @@ import pytest
 from docquorum.agents.evidence import DocumentEvidence
 from docquorum.agents.extractor import ExtractionResult
 from docquorum.agents.verifier import find_inconsistencies, verify
-from docquorum.ingestion import Document, Page, read_pdf
+from docquorum.ingestion import Document, Page, read_document
 from docquorum.llm import FakeClient
 from docquorum.schemas import DocumentType, Invoice
 
@@ -60,7 +60,7 @@ def test_lookup_reads_through_scan_errors():
 
 def test_lookup_finds_every_true_label_of_the_development_set():
     for label in json.loads((DEV_SET / "labels.json").read_text(encoding="utf-8")):
-        evidence = DocumentEvidence(read_pdf(DEV_SET / label["file"]).text)
+        evidence = DocumentEvidence(read_document(DEV_SET / label["file"]).text)
         for name, value in label["values"].items():
             if value is not None:
                 assert evidence.contains(name, value), (label["id"], name)

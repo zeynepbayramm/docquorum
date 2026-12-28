@@ -11,10 +11,10 @@ import docquorum.rag as rag
 from docquorum.aggregation import Strategy
 from docquorum.config import Settings
 from docquorum.education import Quiz, QuizError, generate_quiz
-from docquorum.ingestion import Document, DocumentError, read_pdf, read_pdf_bytes
+from docquorum.ingestion import IMAGE_TYPES, Document, DocumentError, read_document_bytes
 from docquorum.pipeline import PipelineError, ProcessedDocument, process
-from docquorum.schemas import DocumentType
-from docquorum.storage import Database
+from docquorum.schemas import SCHEMAS, DocumentType
+from docquorum.storage import Database, StoredDocument
 
 EXAMPLES = Path(__file__).parent.parent / "examples"
 STRATEGIES = {
@@ -40,15 +40,22 @@ def services() -> tuple[Settings, llm.LLMClient, Database, rag.DocumentIndex]:
     return settings, llm.build_client(settings), Database(settings.database_url), index
 
 
+@st.cache_data(show_spinner="Reading the file...", max_entries=20)
+def read(content: bytes, name: str) -> Document:
+    """Streamlit reruns the page on every click, and recognising a scan takes seconds."""
+    return read_document_bytes(content, name)
+
+
 def choose_document(key: str, example: str) -> Document | None:
-    """Upload a PDF, or use the bundled example."""
-    upload = st.file_uploader("PDF file", type="pdf", key=f"{key}_upload")
+    """Upload a file, or use the bundled example."""
+    types = ["pdf", *(ending.lstrip(".") for ending in IMAGE_TYPES)]
+    upload = st.file_uploader("PDF, scan or photo", type=types, key=f"{key}_upload")
     use_example = st.checkbox(f"Use the example file {example}", key=f"{key}_example")
     try:
         if upload:
-            return read_pdf_bytes(upload.getvalue(), upload.name)
+            return read(upload.getvalue(), upload.name)
         if use_example:
-            return read_pdf(EXAMPLES / example)
+            return read((EXAMPLES / example).read_bytes(), example)
     except DocumentError as error:
         st.error(str(error))
     return None
@@ -115,8 +122,15 @@ def extract_tab() -> None:
 
 def show_result(result: ProcessedDocument) -> None:
     st.subheader(result.document.name)
+    if result.document.scanned:
+        st.caption("This text was recognised from a picture, so reading errors are possible.")
     if result.summary:
         st.write(result.summary)
+    if result.summary_doubts:
+        st.warning(
+            "The summary mentions values that are not in the document: "
+            + ", ".join(result.summary_doubts)
+        )
     for issue in result.issues:
         st.warning(issue)
     for step in result.model_failures:
@@ -125,7 +139,11 @@ def show_result(result: ProcessedDocument) -> None:
             "Please check the values the agents disagree on."
         )
     if result.fields_to_review:
-        st.info("Please check: " + ", ".join(map(readable, result.fields_to_review)))
+        st.info(
+            "Please check: "
+            + ", ".join(map(readable, result.fields_to_review))
+            + ". You can correct and approve them on the Review tab."
+        )
     table(
         [
             {
@@ -147,7 +165,9 @@ def show_result(result: ProcessedDocument) -> None:
                     "Field": readable(name),
                     "Answer": shown(option.value),
                     "Agents": ", ".join(option.agents),
-                    "Printed in document": {True: "yes", False: "no"}.get(option.in_text, "-"),
+                    "Printed in document": "yes, but hard to read"
+                    if option.unclear
+                    else {True: "yes", False: "no"}.get(option.in_text, "-"),
                     "Verifier": {True: "supports", False: "rejects"}.get(option.supported, "-"),
                 }
                 for name, options in result.verification.candidates.items()
@@ -165,6 +185,58 @@ def shown(value: Any) -> str:
     if value is None:
         return "not in the document"
     return f"{value:,.2f}" if isinstance(value, float) else str(value)
+
+
+# --- Review ---------------------------------------------------------------------------
+
+
+def review_tab() -> None:
+    database = services()[2]
+    if message := st.session_state.pop("review_message", None):
+        st.success(message)
+    waiting = {row["id"]: row["name"] for row in database.waiting_for_review()}
+    if not waiting:
+        st.info("Nothing is waiting for review.")
+        return
+    st.write(
+        "These documents have uncertain fields or other problems. Compare the values with the "
+        "document, correct them if needed, and approve."
+    )
+    chosen = st.selectbox(
+        f"Waiting for review ({len(waiting)})", list(waiting), format_func=waiting.get
+    )
+    document = database.load(chosen)
+    if document is None:  # deleted in another window
+        return
+    for issue in document.issues:
+        st.warning(issue)
+    with st.expander("Text of the document"):
+        st.text(document.text or "The text was not stored for this document.")
+    with st.form(f"review_{chosen}"):
+        values = {
+            name: edit_field(name, info.annotation, document.values[name], chosen, document)
+            for name, info in SCHEMAS[document.document_type].model_fields.items()
+        }
+        approved = st.form_submit_button("Approve", type="primary")
+    if approved:
+        changes = database.approve(chosen, values)
+        corrected = f"{changes} corrected" if changes else "nothing to correct"
+        st.session_state.review_message = f"{document.name} approved, {corrected}."
+        st.rerun()
+
+
+def edit_field(
+    name: str, kind: Any, value: Any, key: str, document: StoredDocument
+) -> str | float | date | None:
+    label = readable(name) + (" (please check)" if name in document.fields_to_review else "")
+    key = f"review_{key}_{name}"
+    if kind == float | None:
+        return st.number_input(label, value=value, format="%.2f", key=key)
+    if kind == date | None:
+        return st.date_input(
+            label, value=value, min_value=date(1900, 1, 1), max_value=date(2100, 1, 1), key=key
+        )
+    return st.text_input(label, value=value or "", key=key)
 
 
 # --- Ask ------------------------------------------------------------------------------
@@ -272,8 +344,6 @@ def show_quiz(quiz: Quiz, number: int) -> None:
 
 def reports_tab() -> None:
     database = services()[2]
-    st.subheader("Needs a second look")
-    table(database.needing_review(), "Nothing to review.")
     st.subheader("Invoice totals by month")
     table(database.monthly_totals(), "No invoices yet.")
     st.subheader("Payments still to come")
@@ -282,6 +352,8 @@ def reports_tab() -> None:
     table(database.invoices(), "No invoices yet.")
     st.subheader("All application forms")
     table(database.application_forms(), "No application forms yet.")
+    st.subheader("Corrections made during review")
+    table(database.corrections(), "No corrections yet.")
 
 
 st.set_page_config(page_title="DocQuorum", layout="centered")
@@ -289,7 +361,13 @@ st.title("DocQuorum")
 st.caption(
     "Reads your documents, checks every value against the text, and shows what needs a second look."
 )
-tabs = st.tabs(["Extract", "Ask", "Study", "Reports"])
-for tab, content in zip(tabs, (extract_tab, ask_tab, study_tab, reports_tab), strict=True):
+TABS = {
+    "Extract": extract_tab,
+    "Review": review_tab,
+    "Ask": ask_tab,
+    "Study": study_tab,
+    "Reports": reports_tab,
+}
+for tab, content in zip(st.tabs(list(TABS)), TABS.values(), strict=True):
     with tab:
         content()

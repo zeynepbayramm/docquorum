@@ -140,6 +140,7 @@ def _judge(
         result.confidence[name] = _share(chosen, order)
     result.calls = answer.calls
     result.latency_seconds = answer.latency_seconds
+    result.tokens = answer.tokens
     return result
 
 

@@ -19,6 +19,7 @@ class Structured[T: BaseModel]:
     value: T
     calls: int
     latency_seconds: float
+    tokens: int  # prompt and answer together
 
 
 def generate_structured[T: BaseModel](
@@ -31,6 +32,7 @@ def generate_structured[T: BaseModel](
     """Ask for `schema`; on invalid output, show the model the errors and retry."""
     conversation = list(messages)
     latency = 0.0
+    tokens = 0
     for attempt in range(max_repairs + 1):
         response = client.complete(
             LLMRequest(
@@ -40,9 +42,12 @@ def generate_structured[T: BaseModel](
             )
         )
         latency += response.latency_seconds
+        tokens += response.prompt_tokens + response.completion_tokens
         try:
             value = schema.model_validate_json(_strip_code_fence(response.text))
-            return Structured(value=value, calls=attempt + 1, latency_seconds=latency)
+            return Structured(
+                value=value, calls=attempt + 1, latency_seconds=latency, tokens=tokens
+            )
         except ValidationError as error:
             if attempt == max_repairs:
                 raise StructuredOutputError(

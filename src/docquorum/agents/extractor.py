@@ -56,6 +56,7 @@ class ExtractionResult(BaseModel):
     quotes: dict[str, str | None] = {}
     calls: int = 0
     latency_seconds: float = 0.0
+    tokens: int = 0
     # One failing agent must not stop the others, so the error is part of the result.
     error: str | None = None
 
@@ -92,6 +93,7 @@ class Extractor:
                 else {},
                 "calls": answer.calls,
                 "latency_seconds": answer.latency_seconds,
+                "tokens": answer.tokens,
             }
         )
 
