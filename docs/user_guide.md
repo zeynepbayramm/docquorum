@@ -9,7 +9,7 @@ DocQuorum reads PDF documents for you. Open it at http://localhost:8501. Each sc
 3. Keep **Quick**, or choose **Thorough** to compare three agents. In our tests both were equally accurate, but Thorough can take a few minutes per document.
 4. Press **Extract data**. The first run takes longer because the model has to load.
 
-You get a short summary and a table of values. Three things deserve attention:
+You get a short summary and a table of values. The table is checked against the document, the summary is not, so rely on the table. Three things deserve attention:
 
 - **Yellow boxes** report problems in the document itself, such as a total that does not add up.
 - **Please check** lists the values the system is least sure about. Compare them with the document.

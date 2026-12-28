@@ -9,7 +9,7 @@ DocQuorum, PDF belgelerini sizin yerinize okur. Uygulamayı http://localhost:850
 3. **Quick** (tek ajan) seçili kalabilir. Üç ajanı karşılaştırmak için **Thorough** seçin. Testlerimizde ikisi aynı doğruluktaydı, ama Thorough belge başına birkaç dakika sürebilir.
 4. **Extract data** düğmesine basın. İlk çalıştırma, model yüklendiği için daha uzun sürer.
 
-Kısa bir özet ve değer tablosu göreceksiniz. Üç şeye dikkat edin:
+Kısa bir özet ve değer tablosu göreceksiniz. Tablo belgeyle karşılaştırılır, özet karşılaştırılmaz; bu yüzden tabloyu esas alın. Üç şeye dikkat edin:
 
 - **Sarı kutular**, tutmayan bir toplam gibi belgenin kendisindeki sorunları bildirir.
 - **Please check**, sistemin en az emin olduğu değerleri listeler. Bunları belgeyle karşılaştırın.

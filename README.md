@@ -6,6 +6,8 @@ Several LLM agents read the same document, a verifier checks their answers again
 
 It extracts data from invoices and application forms, answers questions about documents with page references, and turns lecture notes into quizzes. Everything runs on local models through Ollama, so documents never leave your computer.
 
+![An extracted invoice with a summary, values and confidence](docs/images/extract.png)
+
 ## How it works
 
 ```mermaid
@@ -95,6 +97,7 @@ scripts\evaluate.cmd dataset
 - In the small team, gemma4:e2b is an extractor and also the verifier and judge, so it partly judges its own answers.
 - The evidence weights were set by hand. The confidence values rank fields for review and are not calibrated probabilities.
 - With Ollama 0.40 on Windows, gpt-oss:20b crashed repeatedly on some documents. The app then continues without the verifier or judge and says so. `DOCQUORUM_VERIFIER_MODEL` and `DOCQUORUM_JUDGE_MODEL` select other models.
+- Summaries are written by a model and not checked field by field. In one test, a date from the form was attached to the wrong fact, so rely on the table and not on the summary.
 - Scanned PDFs are rejected, since there is no OCR yet.
 
 ## Setup
@@ -134,6 +137,12 @@ Results go to a local SQLite file by default. To use PostgreSQL, install the dri
 ### Smaller or cloud models
 
 Copy `.env.example` to `.env` and change the model names. Any model that LiteLLM supports will work, including free cloud tiers. Free tiers may use what you send to improve their products, so do not process private documents with them.
+
+### What it looks like
+
+Answers name the page they come from:
+
+![A question about lecture notes, answered with a page reference](docs/images/ask.png)
 
 ## Command line
 
