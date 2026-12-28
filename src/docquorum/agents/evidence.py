@@ -1,0 +1,90 @@
+"""Checks, without a model, whether a value is printed in the document.
+
+This is the cheapest protection against invented values: no model call, and the same
+answer every time. It cannot tell whether a printed value belongs to the right field
+(a previous balance is printed too), which is why the verifier also asks a model.
+"""
+
+import re
+from datetime import date
+from typing import Any
+
+from docquorum.normalize import normalize
+
+_NUMBER = re.compile(r"\d[\d.,]*\d|\d")
+_TURKISH_NUMBER = re.compile(r"(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?")
+_ENGLISH_NUMBER = re.compile(r"(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?")
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_NUMERIC_DATE = re.compile(r"\b(\d{1,2})([./-])(\d{1,2})\2(\d{4})\b")
+_DAY_MONTH_YEAR = re.compile(r"\b(\d{1,2})\s+([^\W\d]+)\.?,?\s+(\d{4})\b")
+_MONTH_DAY_YEAR = re.compile(r"\b([^\W\d]+)\.?\s+(\d{1,2}),?\s+(\d{4})\b")
+_MONTH_NAMES = (
+    "January February March April May June July August September October November December",
+    "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık",
+)
+_MONTHS = {
+    normalize(form): number
+    for names in _MONTH_NAMES
+    for number, name in enumerate(names.split(), start=1)
+    for form in (name, name[:3])
+}
+_CURRENCY_MARKS = {"TRY": ("TL", "TRY", "₺"), "EUR": ("€",), "GBP": ("£",), "USD": ("$",)}
+
+
+class DocumentEvidence:
+    """Everything printed in a document, prepared once and queried per value."""
+
+    def __init__(self, text: str) -> None:
+        self._text = text
+        self._compact = normalize(text)
+        self._numbers = _numbers_in(text)
+        self._dates = _dates_in(text)
+
+    def contains(self, field: str, value: Any) -> bool:
+        if field == "currency":
+            marks = (*_CURRENCY_MARKS.get(value, ()), value)
+            return any(
+                re.search(rf"(?<![A-Za-z]){re.escape(m)}(?![A-Za-z])", self._text) for m in marks
+            )
+        if isinstance(value, int | float):
+            return normalize(value) in self._numbers
+        if field.endswith("_date"):
+            return value in self._dates
+        return normalize(value) in self._compact
+
+
+def _numbers_in(text: str) -> set[float]:
+    """Read every number the Turkish and the English way, where its form allows it.
+
+    The patterns are strict on purpose. A lenient reading of "1.250,50" also yields 1.25,
+    and the most common extraction mistake would then count as proven.
+    """
+    found = set()
+    for token in _NUMBER.findall(text):
+        if _TURKISH_NUMBER.fullmatch(token):
+            found.add(round(float(token.replace(".", "").replace(",", ".")), 2))
+        if _ENGLISH_NUMBER.fullmatch(token):
+            found.add(round(float(token.replace(",", "")), 2))
+    return found
+
+
+def _dates_in(text: str) -> set[str]:
+    found: set[str] = set()
+
+    def add(year: str, month: int | None, day: str) -> None:
+        try:
+            found.add(date(int(year), month or 0, int(day)).isoformat())
+        except ValueError:
+            pass
+
+    for year, month, day in _ISO_DATE.findall(text):
+        add(year, int(month), day)
+    for first, separator, second, year in _NUMERIC_DATE.findall(text):
+        add(year, int(second), first)
+        if separator == "/":  # 3/4/2026 is written both ways round
+            add(year, int(first), second)
+    for day, name, year in _DAY_MONTH_YEAR.findall(text):
+        add(year, _MONTHS.get(normalize(name)), day)
+    for name, day, year in _MONTH_DAY_YEAR.findall(text):
+        add(year, _MONTHS.get(normalize(name)), day)
+    return found
