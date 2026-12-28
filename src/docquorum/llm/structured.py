@@ -1,6 +1,7 @@
 """Turns model answers into validated Pydantic objects."""
 
 import re
+from dataclasses import dataclass
 
 from pydantic import BaseModel, ValidationError
 
@@ -13,15 +14,23 @@ class StructuredOutputError(LLMError):
     """The model did not produce valid data, even after being shown its mistake."""
 
 
+@dataclass(frozen=True)
+class Structured[T: BaseModel]:
+    value: T
+    calls: int
+    latency_seconds: float
+
+
 def generate_structured[T: BaseModel](
     client: LLMClient,
     model: str,
     messages: list[Message],
     schema: type[T],
     max_repairs: int = 1,
-) -> T:
+) -> Structured[T]:
     """Ask for `schema`; on invalid output, show the model the errors and retry."""
     conversation = list(messages)
+    latency = 0.0
     for attempt in range(max_repairs + 1):
         response = client.complete(
             LLMRequest(
@@ -30,8 +39,10 @@ def generate_structured[T: BaseModel](
                 json_schema=schema.model_json_schema(),
             )
         )
+        latency += response.latency_seconds
         try:
-            return schema.model_validate_json(_strip_code_fence(response.text))
+            value = schema.model_validate_json(_strip_code_fence(response.text))
+            return Structured(value=value, calls=attempt + 1, latency_seconds=latency)
         except ValidationError as error:
             if attempt == max_repairs:
                 raise StructuredOutputError(

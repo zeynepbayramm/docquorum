@@ -12,6 +12,7 @@ class LiteLLMClient:
         self._settings = settings
 
     def complete(self, request: LLMRequest) -> LLMResponse:
+        self._check_length(request)
         # Imported here because LiteLLM is slow to load and tests rarely need it.
         import litellm
 
@@ -42,6 +43,19 @@ class LiteLLMClient:
             completion_tokens=getattr(usage, "completion_tokens", 0) or 0,
             latency_seconds=elapsed,
         )
+
+    def _check_length(self, request: LLMRequest) -> None:
+        """Fail loudly instead of letting Ollama drop the start of a long document."""
+        if not request.model.startswith("ollama_chat/"):
+            return
+        # A token is roughly three characters in Turkish and more in English.
+        limit = 3 * (self._settings.context_tokens - self._settings.max_output_tokens)
+        length = sum(len(message.content) for message in request.messages)
+        if length > limit:
+            raise LLMError(
+                f"The document is too long for {request.model} ({length} characters, limit "
+                f"about {limit}). Raise DOCQUORUM_CONTEXT_TOKENS."
+            )
 
     def _arguments(self, request: LLMRequest) -> dict[str, Any]:
         arguments: dict[str, Any] = {

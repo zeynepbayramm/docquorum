@@ -16,7 +16,7 @@ VALID = '{"number": "A-1", "total": 12.5}'
 @pytest.mark.parametrize("reply", [VALID, f"```json\n{VALID}\n```", f"\n```\n{VALID}\n```\n"])
 def test_accepts_plain_and_fenced_json(reply):
     result = generate_structured(FakeClient([reply]), "m", MESSAGES, Invoice)
-    assert result == Invoice(number="A-1", total=12.5)
+    assert result.value == Invoice(number="A-1", total=12.5)
 
 
 def test_invalid_answer_is_repaired_once():
@@ -24,7 +24,8 @@ def test_invalid_answer_is_repaired_once():
 
     result = generate_structured(fake, "m", MESSAGES, Invoice)
 
-    assert result.total == 12.5
+    assert result.value.total == 12.5
+    assert result.calls == 2
     retry = fake.requests[1].messages
     assert retry[-2].content == '{"number": "A-1"}'
     assert "total" in retry[-1].content
