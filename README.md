@@ -56,7 +56,28 @@ Prompts are developed on 12 other documents.
 Two teams answer two questions. The **standard team** (qwen3.5:9b, gemma4:e4b) shows whether combining good models improves on the best of them. The **small team** (qwen3.5:2b, gemma4:e2b, ministral-3:3b) shows whether three small models can match a larger one.
 
 <!-- results:start -->
-Results will be added here after the final run.
+### Results
+
+**Combining agents did not beat a well-chosen single agent.** On these documents, picking the right model mattered more than combining several.
+
+| System | Standard team F1 (95% CI) | Invented | Seconds/doc | Small team F1 (95% CI) | Invented | Seconds/doc |
+|---|---|---|---|---|---|---|
+| Agent A | 0.989 (0.970 to 1.000) | 0/21 | 2.7 | 0.902 (0.854 to 0.943) | 6/21 | 1.2 |
+| Agent B | 0.989 (0.975 to 1.000) | 0/21 | 1.3 | 0.919 (0.875 to 0.956) | 4/21 | 1.1 |
+| Agent C | 0.904 (0.838 to 0.954) | 0/21 | 5.1 | 0.968 (0.949 to 0.985) | 0/21 | 1.3 |
+| `majority` | 0.989 (0.970 to 1.000) | 0/21 | 9.1 | 0.957 (0.929 to 0.980) | 3/21 | 3.6 |
+| `judge` | 0.987 (0.969 to 1.000) | 0/21 | 11.0 | 0.935 (0.898 to 0.967) | 5/21 | 3.8 |
+| `weighted` | 0.993 (0.981 to 1.000) | 0/21 | 10.3 | 0.963 (0.936 to 0.984) | 5/21 | 3.8 |
+
+*Standard team:* qwen3.5:9b (A), gemma4:e4b (B), qwen3.5:9b with the evidence-first prompt (C). *Small team:* qwen3.5:2b (A), gemma4:e2b (B), ministral-3:3b (C). *Invented* counts values given for fields that the document does not contain. Times are from a laptop with an RTX 5070 Ti (12 GB).
+
+- **Standard team:** `weighted` is ahead of agent A by 0.004 (0.000 to 0.011). That is one corrected field, for almost four times the time.
+- **Small team:** no strategy beats ministral-3:3b alone. Three small models together also stay behind either larger model, by 0.026 to 0.054.
+- **What combining does offer:** `majority` scores above the average of its members in both teams (0.989 against 0.961, and 0.957 against 0.930). It protects against a weak agent when nobody knows which one is weak.
+- **A weak verifier does harm.** In the small team, `weighted` and `judge` invented five values each, while ministral-3:3b alone invented none.
+- **Asking for evidence first hurt.** The same model dropped from 0.989 to 0.904, mostly by answering "not in the document" for values that are there.
+
+The comparisons were [fixed before the run](docs/experiments.md). During it, the server of the verifier and judge model crashed on three calls of the standard team (one `judge`, two `weighted`), which then used their fallbacks. Full tables are in [docs/results](docs/results).
 <!-- results:end -->
 
 To reproduce the evaluation:

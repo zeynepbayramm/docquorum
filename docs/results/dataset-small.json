@@ -1,0 +1,2335 @@
+{
+  "models": {
+    "extractor A": "ollama_chat/qwen3.5:2b",
+    "extractor B": "ollama_chat/gemma4:e2b",
+    "extractor C": "ollama_chat/ministral-3:3b",
+    "verifier": "ollama_chat/gemma4:e2b",
+    "judge": "ollama_chat/gemma4:e2b",
+    "summarizer": "ollama_chat/qwen3.5:9b",
+    "assistant": "ollama_chat/qwen3.5:9b"
+  },
+  "scores": {
+    "Agent A": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 6.61801249999553,
+        "mistakes": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9844819999998435,
+        "mistakes": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.092530199995963,
+        "mistakes": []
+      },
+      "invoice_04": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0726536000001943,
+        "mistakes": [
+          "currency: wrong, got 'TRY', expected 'USD'"
+        ]
+      },
+      "invoice_05": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.230651100006071,
+        "mistakes": [
+          "seller_tax_id: wrong, got 'VKN 7313948135', expected '7313948135'"
+        ]
+      },
+      "invoice_06": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0045680999901379,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7"
+        ]
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1049946999992244,
+        "mistakes": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1206860000093002,
+        "mistakes": []
+      },
+      "invoice_09": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2541083999967668,
+        "mistakes": [
+          "tax_amount: wrong, got 2925.65, expected 11364.29"
+        ]
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2019469999941066,
+        "mistakes": []
+      },
+      "invoice_11": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1833094999892637,
+        "mistakes": [
+          "subtotal: wrong, got 84404.9, expected 75964.41"
+        ]
+      },
+      "invoice_12": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1194710999989184,
+        "mistakes": []
+      },
+      "invoice_13": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.165388499997789,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09",
+          "tax_amount: wrong, got 643.69, expected 3332.34",
+          "total: wrong, got 1893.79, expected 23212.43"
+        ]
+      },
+      "invoice_14": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1081292000017129,
+        "mistakes": [
+          "issue_date: wrong, got '2026-08-03', expected '2026-08-30'",
+          "due_date: wrong, got '2026-10-20', expected '2026-10-14'",
+          "currency: wrong, got 'TRY', expected 'USD'"
+        ]
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 1.1107828000094742,
+        "mistakes": [
+          "invoice_number: invented, got 'SP-2026-9149', expected None",
+          "seller_tax_id: invented, got '2174032198', expected None"
+        ]
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 0.9296863999916241,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None",
+          "seller_tax_id: invented, got '00-6868874', expected None"
+        ]
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 1.0063216000125976,
+        "mistakes": [
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ]
+      },
+      "invoice_18": {
+        "correct": 5,
+        "wrong": 5,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0029648000054294,
+        "mistakes": [
+          "due_date: wrong, got '2026-11-02', expected '2026-11-21'",
+          "currency: wrong, got 'TRY', expected 'USD'",
+          "subtotal: wrong, got 4763.24, expected 50025.87",
+          "tax_amount: wrong, got 706.74, expected 7086.74",
+          "total: wrong, got 5470.98, expected 57112.61"
+        ]
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2056572000001324,
+        "mistakes": []
+      },
+      "invoice_20": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 1.0977797999948962,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: wrong, got 60871.48, expected 57827.91"
+        ]
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.00896439999633,
+        "mistakes": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8886839000042528,
+        "mistakes": []
+      },
+      "form_03": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0262011000013445,
+        "mistakes": []
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9028237000020454,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ]
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9981744000106119,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ]
+      },
+      "form_06": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8416426000039792,
+        "mistakes": [
+          "gpa: wrong, got 3.56, expected 3.86",
+          "start_date: wrong, got '2027-01-12', expected '2027-02-12'"
+        ]
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.024945299999672,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ]
+      },
+      "form_08": {
+        "correct": 5,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7724058000021614,
+        "mistakes": [
+          "start_date: wrong, got '2027-04-02', expected '2027-04-20'"
+        ]
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.8096938999951817,
+        "mistakes": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7497781999991275,
+        "mistakes": []
+      }
+    },
+    "Agent B": {
+      "invoice_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 15.64161310000054,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'A-2026-4633'"
+        ]
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5321885000012117,
+        "mistakes": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5620253999950364,
+        "mistakes": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5226372000033734,
+        "mistakes": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6010925000009593,
+        "mistakes": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5784067000058712,
+        "mistakes": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6080973000061931,
+        "mistakes": []
+      },
+      "invoice_08": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5761696999979904,
+        "mistakes": [
+          "tax_amount: wrong, got 608.16, expected 3088.53"
+        ]
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6544270000013057,
+        "mistakes": []
+      },
+      "invoice_10": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.633392299991101,
+        "mistakes": [
+          "tax_amount: wrong, got 2566.71, expected 13273.39"
+        ]
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6953764000063529,
+        "mistakes": []
+      },
+      "invoice_12": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6020684999966761,
+        "mistakes": [
+          "subtotal: wrong, got 2042.04, expected 19429.44",
+          "tax_amount: wrong, got 1437.24, expected 2448.65",
+          "total: wrong, got 21378.09, expected 21878.09"
+        ]
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6491291999991518,
+        "mistakes": [
+          "subtotal: wrong, got 11402.99, expected 19880.09"
+        ]
+      },
+      "invoice_14": {
+        "correct": 6,
+        "wrong": 4,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5670938999974169,
+        "mistakes": [
+          "due_date: wrong, got '2026-11-14', expected '2026-10-14'",
+          "subtotal: wrong, got 1639.57, expected 14751.51",
+          "tax_amount: wrong, got 290.3, expected 2950.3",
+          "total: wrong, got 1770.81, expected 17701.81"
+        ]
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.520704199996544,
+        "mistakes": []
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 1,
+        "seconds": 0.5341871999989962,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None"
+        ]
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.5339147999911802,
+        "mistakes": [
+          "subtotal: wrong, got 21629.78, expected 20548.29"
+        ]
+      },
+      "invoice_18": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6352129000006244,
+        "mistakes": [
+          "subtotal: wrong, got 526.52, expected 50025.87",
+          "tax_amount: wrong, got 291.84, expected 7086.74",
+          "total: wrong, got 7112.6, expected 57112.61"
+        ]
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6344726999959676,
+        "mistakes": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 0.5863386999990325,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None"
+        ]
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5458096000074875,
+        "mistakes": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.48991709999972954,
+        "mistakes": []
+      },
+      "form_03": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5675517999916337,
+        "mistakes": [
+          "university: wrong, got 'Kavaklı Üniversitesi', expected 'Akçadere Üniversitesi'"
+        ]
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5282700000097975,
+        "mistakes": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5578411000024062,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "start_date: wrong, got '2027-01-01', expected '2027-05-01'"
+        ]
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5205189999978757,
+        "mistakes": [
+          "gpa: wrong, got 3.36, expected 3.86"
+        ]
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5762740999925882,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ]
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.4001315000059549,
+        "mistakes": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 1,
+        "seconds": 0.48136340000201017,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ]
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.4344427000032738,
+        "mistakes": []
+      }
+    },
+    "Agent C": {
+      "invoice_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 6.5208848000038415,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'A-2026-4633'"
+        ]
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9899201000080211,
+        "mistakes": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.131248499994399,
+        "mistakes": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1294896000035806,
+        "mistakes": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2473088999977335,
+        "mistakes": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2043421999987913,
+        "mistakes": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.3360783999960404,
+        "mistakes": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2249103999929503,
+        "mistakes": []
+      },
+      "invoice_09": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.3706392000021879,
+        "mistakes": [
+          "tax_amount: missed, got None, expected 11364.29"
+        ]
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.3738796999969054,
+        "mistakes": []
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.4504883999907179,
+        "mistakes": []
+      },
+      "invoice_12": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2285177000012482,
+        "mistakes": []
+      },
+      "invoice_13": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2371450000064215,
+        "mistakes": [
+          "due_date: missed, got None, expected '2026-07-07'",
+          "subtotal: wrong, got 19890.09, expected 19880.09"
+        ]
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2203760999982478,
+        "mistakes": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 1.038430899992818,
+        "mistakes": []
+      },
+      "invoice_16": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.9794644999929005,
+        "mistakes": [
+          "subtotal: wrong, got 11720.94, expected 11134.89"
+        ]
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 1.069448199996259,
+        "mistakes": []
+      },
+      "invoice_18": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1775548000005074,
+        "mistakes": [
+          "subtotal: missed, got None, expected 50025.87",
+          "tax_amount: missed, got None, expected 7086.74"
+        ]
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2669310999917798,
+        "mistakes": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 1.0847544999996899,
+        "mistakes": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1039833999966504,
+        "mistakes": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8830946999951266,
+        "mistakes": []
+      },
+      "form_03": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0327776000049198,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.72"
+        ]
+      },
+      "form_04": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9054019999894081,
+        "mistakes": [
+          "university: missed, got None, expected 'Marlow Institute of Technology'",
+          "department: missed, got None, expected 'Computer Science'"
+        ]
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9951566000090679,
+        "mistakes": [
+          "university: missed, got None, expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ]
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8862133999937214,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.86"
+        ]
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.03781429999799,
+        "mistakes": [
+          "university: missed, got None, expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ]
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.8071599999966566,
+        "mistakes": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.8091227000113577,
+        "mistakes": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7386316000047373,
+        "mistakes": []
+      }
+    },
+    "majority": {
+      "invoice_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 28.780510399999912,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'A-2026-4633'"
+        ]
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.5065906000090763,
+        "mistakes": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.7858040999853984,
+        "mistakes": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.7247804000071483,
+        "mistakes": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.0790525000047637,
+        "mistakes": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.7873169999948004,
+        "mistakes": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.049170400001458,
+        "mistakes": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.921766100000241,
+        "mistakes": []
+      },
+      "invoice_09": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.2791746000002604,
+        "mistakes": [
+          "tax_amount: wrong, got 2925.65, expected 11364.29"
+        ]
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.209218999982113,
+        "mistakes": []
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.3291742999863345,
+        "mistakes": []
+      },
+      "invoice_12": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.9500572999968426,
+        "mistakes": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.0516627000033623,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09"
+        ]
+      },
+      "invoice_14": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.8955991999973776,
+        "mistakes": [
+          "due_date: wrong, got '2026-10-20', expected '2026-10-14'"
+        ]
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.669917899998836,
+        "mistakes": []
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 3,
+        "seconds": 2.443338099983521,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None"
+        ]
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.609684600000037,
+        "mistakes": []
+      },
+      "invoice_18": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.815732500006561,
+        "mistakes": [
+          "subtotal: wrong, got 4763.24, expected 50025.87",
+          "tax_amount: wrong, got 706.74, expected 7086.74",
+          "total: wrong, got 5470.98, expected 57112.61"
+        ]
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.1070609999878798,
+        "mistakes": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 3,
+        "seconds": 2.7688729999936186,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None"
+        ]
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.658757400000468,
+        "mistakes": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.261695699999109,
+        "mistakes": []
+      },
+      "form_03": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.626530499997898,
+        "mistakes": []
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.336495700001251,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ]
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.551172100022086,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ]
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.248374999995576,
+        "mistakes": [
+          "gpa: wrong, got 3.56, expected 3.86"
+        ]
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.63903369999025,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ]
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9796973000047728,
+        "mistakes": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.1001800000085495,
+        "mistakes": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9228525000071386,
+        "mistakes": []
+      }
+    },
+    "judge": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 28.98621319999802,
+        "mistakes": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.5065906000090763,
+        "mistakes": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.7858040999853984,
+        "mistakes": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.925912100006826,
+        "mistakes": []
+      },
+      "invoice_05": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.28927890000341,
+        "mistakes": [
+          "seller_tax_id: wrong, got 'VKN 7313948135', expected '7313948135'"
+        ]
+      },
+      "invoice_06": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.0143506999884266,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7"
+        ]
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.049170400001458,
+        "mistakes": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1578195999900345,
+        "mistakes": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.548477999996976,
+        "mistakes": []
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.4898123999737436,
+        "mistakes": []
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.6436426999862306,
+        "mistakes": []
+      },
+      "invoice_12": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.169009000004735,
+        "mistakes": [
+          "tax_amount: wrong, got 1437.24, expected 2448.65",
+          "total: wrong, got 21378.09, expected 21878.09"
+        ]
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.36424400001124,
+        "mistakes": [
+          "subtotal: wrong, got 11402.99, expected 19880.09"
+        ]
+      },
+      "invoice_14": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.216196099994704,
+        "mistakes": [
+          "subtotal: wrong, got 1639.57, expected 14751.51",
+          "tax_amount: wrong, got 290.3, expected 2950.3",
+          "total: wrong, got 1770.81, expected 17701.81"
+        ]
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.855808899999829,
+        "mistakes": [
+          "invoice_number: invented, got 'SP-2026-9149', expected None"
+        ]
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.7097567999880994,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None"
+        ]
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.8189236000034725,
+        "mistakes": [
+          "subtotal: wrong, got 21629.78, expected 20548.29"
+        ]
+      },
+      "invoice_18": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.097921300010057,
+        "mistakes": [
+          "subtotal: wrong, got 526.52, expected 50025.87",
+          "tax_amount: wrong, got 706.74, expected 7086.74",
+          "total: wrong, got 7112.6, expected 57112.61"
+        ]
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.1070609999878798,
+        "mistakes": []
+      },
+      "invoice_20": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 4,
+        "seconds": 3.0571421000058763,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: wrong, got 60871.48, expected 57827.91"
+        ]
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.658757400000468,
+        "mistakes": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.261695699999109,
+        "mistakes": []
+      },
+      "form_03": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.882872200003476,
+        "mistakes": []
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.53875710000284,
+        "mistakes": []
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8247867000172846,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ]
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.517053899995517,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.86"
+        ]
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.884916799986968,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ]
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.2077862000005553,
+        "mistakes": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.3278373000066495,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ]
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9228525000071386,
+        "mistakes": []
+      }
+    },
+    "weighted": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 28.929696999999578,
+        "mistakes": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.5065906000090763,
+        "mistakes": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.7858040999853984,
+        "mistakes": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.9042886000097496,
+        "mistakes": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.3348560000013094,
+        "mistakes": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.9689937999937683,
+        "mistakes": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.049170400001458,
+        "mistakes": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1585141999967163,
+        "mistakes": []
+      },
+      "invoice_09": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.521504399992409,
+        "mistakes": [
+          "tax_amount: wrong, got 2925.65, expected 11364.29"
+        ]
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.4832110999850556,
+        "mistakes": []
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.598698699992383,
+        "mistakes": []
+      },
+      "invoice_12": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.239982700004475,
+        "mistakes": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.4660473999974784,
+        "mistakes": [
+          "subtotal: missed, got None, expected 19880.09"
+        ]
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 4.567445199994836,
+        "mistakes": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.8990110000013374,
+        "mistakes": [
+          "invoice_number: invented, got 'SP-2026-9149', expected None"
+        ]
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.7024506999878213,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None"
+        ]
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.8456213000026764,
+        "mistakes": []
+      },
+      "invoice_18": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.282909200017457,
+        "mistakes": [
+          "subtotal: wrong, got 526.52, expected 50025.87",
+          "tax_amount: wrong, got 706.74, expected 7086.74",
+          "total: wrong, got 7112.6, expected 57112.61"
+        ]
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.1070609999878798,
+        "mistakes": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 4,
+        "seconds": 3.0414113999868277,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None"
+        ]
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.658757400000468,
+        "mistakes": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.261695699999109,
+        "mistakes": []
+      },
+      "form_03": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8688387000001967,
+        "mistakes": []
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.5941674999921815,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ]
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8636475000239443,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ]
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.5576947999943513,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.86"
+        ]
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8832422999839764,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ]
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.235396000003675,
+        "mistakes": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.3235083000181476,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ]
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9228525000071386,
+        "mistakes": []
+      }
+    },
+    "oracle": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_12": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09"
+        ]
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_18": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": [
+          "subtotal: wrong, got 4763.24, expected 50025.87",
+          "tax_amount: wrong, got 706.74, expected 7086.74"
+        ]
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "form_03": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ]
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": [
+          "gpa: wrong, got 3.56, expected 3.86"
+        ]
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ]
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "mistakes": []
+      }
+    }
+  }
+}

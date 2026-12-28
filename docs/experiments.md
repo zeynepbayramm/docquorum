@@ -57,3 +57,27 @@ Written before the 30 evaluation documents were given to any model.
 - Standard team: each strategy is compared with agent A, the best single agent on the development set.
 - Small team: each strategy is compared with agent C for the same reason, and with agents A and B of the standard team.
 - The documents are run once, and the results are published whatever they show.
+
+## 28 December 2026: final run
+
+Thirty documents, run once, following the plan above. The table is in the [README](../README.md#results) and the details are in [results](results).
+
+**Answers to the two questions**
+
+- *Does combining good models beat the best of them?* Not in a way that matters here. Agents A and B make three mistakes each across 269 values, which leaves almost nothing to correct.
+- *Can three small models match a larger one?* No. The closest strategy, `weighted`, is 0.026 behind (0.005 to 0.049 against agent A).
+
+**Surprises**
+
+- ministral-3:3b was the best small model by a clear margin and invented nothing. The development set had hinted at this.
+- On the development set, `weighted` led the small team. On the final set it did not, which shows why that lead was not reported as a finding.
+- gemma4:e4b matches qwen3.5:9b in half the time. Clearer field definitions helped it: it scored 0.932 on the development documents before they were changed. The two sets differ, so part of the gain may come from the documents.
+
+**Deviation from the plan**
+
+llama-server, which runs gpt-oss:20b inside Ollama, crashed on three calls. The affected fields kept the majority answer (`judge`) or the text lookup without a model verdict (`weighted`). The run was not repeated, because the plan allowed only one. The client now retries once after a server error.
+
+**Next questions**
+
+- Is a single agent with the text lookup, but without other agents, enough to flag its few mistakes?
+- Does the picture change on real scans, where even the larger models fail more often?
