@@ -6,8 +6,12 @@ explicitly, which lets the evaluation tell an honest null apart from an invented
 
 from datetime import date
 from enum import StrEnum
+from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+_EMPTY_ANSWERS = {"", "-", "n/a", "null", "none"}
+_CURRENCY_CODES = {"TL": "TRY", "₺": "TRY", "€": "EUR", "£": "GBP", "$": "USD"}
 
 
 class DocumentType(StrEnum):
@@ -15,7 +19,18 @@ class DocumentType(StrEnum):
     APPLICATION_FORM = "application_form"
 
 
-class Invoice(BaseModel):
+class Extraction(BaseModel):
+    """Base class: treats the usual ways of writing "nothing" as null."""
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _empty_means_null(cls, value: Any) -> Any:
+        if isinstance(value, str) and value.strip().lower() in _EMPTY_ANSWERS:
+            return None
+        return value
+
+
+class Invoice(Extraction):
     invoice_number: str | None = Field(description="Number of this invoice, not of an order")
     issue_date: date | None = Field(description="Date the invoice was issued, YYYY-MM-DD")
     due_date: date | None = Field(description="Last payment date, YYYY-MM-DD")
@@ -27,8 +42,16 @@ class Invoice(BaseModel):
     tax_amount: float | None = Field(description="VAT or KDV amount")
     total: float | None = Field(description="Total of this invoice including tax, as printed")
 
+    @field_validator("currency")
+    @classmethod
+    def _use_iso_code(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.strip().upper()
+        return _CURRENCY_CODES.get(value, value)
 
-class ApplicationForm(BaseModel):
+
+class ApplicationForm(Extraction):
     applicant_name: str | None = Field(description="Full name of the applicant")
     birth_date: date | None = Field(description="Birth date of the applicant, YYYY-MM-DD")
     email: str | None = Field(description="E-mail address of the applicant")
@@ -40,7 +63,7 @@ class ApplicationForm(BaseModel):
     start_date: date | None = Field(description="Requested start date, YYYY-MM-DD")
 
 
-SCHEMAS: dict[DocumentType, type[BaseModel]] = {
+SCHEMAS: dict[DocumentType, type[Extraction]] = {
     DocumentType.INVOICE: Invoice,
     DocumentType.APPLICATION_FORM: ApplicationForm,
 }
