@@ -1,0 +1,55 @@
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+from docquorum.config import Settings
+from docquorum.llm import FakeClient
+from tests.fakes import answer_everything
+
+PATH = Path(__file__).parent.parent / "evaluation" / "run_eval.py"
+spec = importlib.util.spec_from_file_location("run_eval", PATH)
+run_eval = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(run_eval)
+
+
+def test_each_kind_of_result_is_counted():
+    expected = {"a": 1.0, "b": "x", "c": "y", "d": None, "e": None}
+    found = {"a": 1.0, "b": "z", "c": None, "d": "invented", "e": None}
+
+    result = run_eval.score(expected, found, calls=1, seconds=2.0)
+
+    counts = (result.correct, result.wrong, result.missed, result.invented, result.correct_null)
+    assert counts == (1, 1, 1, 1, 1)
+    assert not result.perfect
+    # precision 1/3 (a right; b, d false), recall 1/3 (a found; b, c not)
+    assert run_eval.f1([result]) == pytest.approx(1 / 3)
+
+
+def test_interval_contains_the_estimate():
+    values = [0.0, 1.0] * 10
+    low, high = run_eval.interval(20, lambda sample: sum(values[i] for i in sample) / 20)
+    assert 0.2 < low < 0.5 < high < 0.8
+
+
+def test_full_run_with_a_fake_model(monkeypatch):
+    def reply(request):
+        names = request.json_schema["properties"]
+        if "applicant_name" in names:
+            return "{" + ", ".join(f'"{name}": null' for name in names) + "}"
+        return answer_everything(request)
+
+    monkeypatch.setattr(run_eval, "build_client", lambda settings: FakeClient(reply))
+    scores = run_eval.evaluate("dev_dataset", Settings(_env_file=None))
+
+    assert list(scores) == [
+        "Agent A",
+        "Agent B",
+        "Agent C",
+        "majority",
+        "judge",
+        "weighted",
+        "oracle",
+    ]
+    assert all(len(entries) == 9 for entries in scores.values())
+    assert "baseline" in run_eval.table(scores)
