@@ -1,6 +1,8 @@
+import os
 from datetime import date
 
 import pytest
+from sqlalchemy import create_engine
 
 from docquorum.config import Settings
 from docquorum.ingestion import Document, Page
@@ -8,6 +10,7 @@ from docquorum.llm import FakeClient, LLMError
 from docquorum.pipeline import PipelineError, process
 from docquorum.schemas import DocumentType
 from docquorum.storage import Database
+from docquorum.storage.models import Base
 from tests.fakes import INVOICE_ANSWER, answer_everything
 
 SETTINGS = Settings(_env_file=None)
@@ -47,7 +50,13 @@ def test_pipeline_survives_a_failing_summary_but_not_failing_extractors():
 
 @pytest.fixture
 def database(tmp_path):
-    return Database(f"sqlite:///{(tmp_path / 'new' / 'test.sqlite').as_posix()}")
+    """SQLite by default. CI also runs these tests on PostgreSQL through this variable."""
+    url = os.environ.get("DOCQUORUM_TEST_DATABASE_URL")
+    if url:
+        engine = create_engine(url)
+        Base.metadata.drop_all(engine)
+        engine.dispose()
+    return Database(url or f"sqlite:///{(tmp_path / 'new' / 'test.sqlite').as_posix()}")
 
 
 def test_saving_twice_keeps_one_row(database):
