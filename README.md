@@ -1,41 +1,125 @@
 # DocQuorum
 
-Several LLM agents read the same document, a verifier checks each value against the source text, and an aggregation step decides the final answer. The project asks a simple question: does combining agents beat a single one, and which way of combining them works best?
+Several LLM agents read the same document, a verifier checks their answers against the text, and an aggregation step makes the final decision. DocQuorum measures a question that multi-agent demos often skip: **does combining agents beat a single one, and which way of combining them works best?**
 
-> Work in progress. So far the repository contains the model layer, PDF reading and a labelled evaluation set. The agents, retrieval and evaluation results are on the way.
+It extracts data from invoices and application forms, answers questions about documents with page references, and turns lecture notes into quizzes. Everything runs on local models through Ollama, so documents never leave your computer.
 
-## Setup (Windows)
+## How it works
 
-You need Python 3.12 or newer and [Ollama](https://ollama.com).
-
-```powershell
-py -m venv .venv
-.venv\Scripts\python -m pip install -e ".[dev]"
-.venv\Scripts\python -m pytest
+```mermaid
+flowchart TD
+    PDF[PDF] --> TEXT[Text by page]
+    TEXT --> A[Extractor A<br/>qwen3.5, direct]
+    TEXT --> B[Extractor B<br/>gemma4, direct]
+    TEXT --> C[Extractor C<br/>qwen3.5, evidence first]
+    A & B & C --> V[Verifier<br/>text lookup + gpt-oss]
+    V --> G{Aggregation}
+    G -->|majority| F[Final values]
+    G -->|judge| F
+    G -->|weighted| F
+    F --> S[Summarizer]
+    F --> DB[(SQL database)] --> R[Reports]
+    TEXT --> VDB[(Chroma)] --> Q[Answers with sources]
+    TEXT --> E[Quiz]
 ```
 
-The tests need neither a model nor an internet connection. To try the real models:
+Three decisions shape the design:
+
+- **Agents have different reasons to be wrong.** A and B use different models. C shares a model with A but must quote the document before it answers. Three copies of one agent would repeat the same mistake three times.
+- **Confidence comes from evidence.** The system does not ask a model how sure it is. It looks the value up in the text and asks a separate model whether the value belongs to the field.
+- **Strategies are compared on identical agent outputs.** Model answers are cached, so a difference in the results comes from the strategy and not from randomness.
+
+More detail is in [docs/architecture.md](docs/architecture.md).
+
+### Aggregation strategies
+
+| Strategy | Decision rule | Extra model calls |
+|---|---|---|
+| `majority` | The most common answer wins; agent A breaks ties | None |
+| `judge` | A third model reads the document and settles disagreements, without seeing the vote | Up to one per document |
+| `weighted` | Votes count more when the value is printed in the text and the verifier supports it; a value that fails both checks is dropped | Up to one per document |
+
+## Evaluation
+
+The evaluation set has 30 synthetic documents in Turkish and English: 20 invoices and 10 application forms. Ten are hard on purpose, with missing fields, totals that do not add up, misleading extra values, mixed date formats or a second page. Prompts are developed on nine other documents.
+
+<!-- results:start -->
+Results will be added here after the final run.
+<!-- results:end -->
+
+To reproduce the evaluation:
+
+```powershell
+.venv\Scripts\python evaluation\run_eval.py
+```
+
+### Limitations
+
+- The documents are synthetic, digitally created and tidy. Results say little about scans or unusual layouts.
+- Thirty documents are few, so read the confidence intervals and not only the averages.
+- The evidence weights were set by hand. The confidence values rank fields for review and are not calibrated probabilities.
+- Scanned PDFs are rejected, since there is no OCR yet.
+
+## Setup
+
+You need Python 3.12 or newer and [Ollama](https://ollama.com). The models take about 28 GB of disk space. Development was done on a graphics card with 12 GB of memory.
 
 ```powershell
 ollama pull qwen3.5:9b
 ollama pull gemma4:e4b-it-q4_K_M
 ollama pull gpt-oss:20b
+ollama pull bge-m3
+
+py -m venv .venv
+.venv\Scripts\python -m pip install -e ".[dev]"
 .venv\Scripts\docquorum check
+.venv\Scripts\streamlit run app\main.py
 ```
 
-To use other models, including cloud ones, copy `.env.example` to `.env` and change the names.
+On Linux and macOS, use `python3 -m venv .venv` and `.venv/bin/` in place of `.venv\Scripts\`.
 
-## Evaluation set
+The app opens at http://localhost:8501. The [user guide](docs/user_guide.md) explains each screen; there is also a [Turkish version](docs/kullanim_kilavuzu.md).
 
-`evaluation/dataset` holds 30 synthetic documents in Turkish and English: 20 invoices and 10 internship application forms. Ten of them are hard on purpose, with missing fields, totals that do not add up, misleading extra values, mixed date formats or a second page. Every person, company and number is invented.
+### Docker
 
-The labels are correct by construction, since `evaluation/generate_dataset.py` chooses the values before printing them. To see the text the agents receive:
+Ollama stays on your computer, where it can use the graphics card. The app runs in a container:
 
 ```powershell
-.venv\Scripts\docquorum read evaluation\dataset\pdfs\invoice_18.pdf
+docker compose up --build
 ```
 
-The documents are clean, digitally created PDFs, so results on them say little about scans or unusual real-world layouts.
+On Linux, Ollama must also listen outside localhost (`OLLAMA_HOST=0.0.0.0`) for the container to reach it.
+
+### Smaller or cloud models
+
+Copy `.env.example` to `.env` and change the model names. Any model that LiteLLM supports will work, including free cloud tiers. Free tiers may use what you send to improve their products, so do not process private documents with them.
+
+## Command line
+
+```powershell
+docquorum check                                                    # test every model
+docquorum read examples\invoice_tr.pdf                             # show the extracted text
+docquorum extract examples\invoice_tr.pdf --type invoice           # compare the three agents
+```
+
+## Project structure
+
+```
+src/docquorum/
+  ingestion/     PDF to text, page by page
+  llm/           model client, response cache, structured output
+  agents/        extractor, verifier, summarizer
+  aggregation/   majority, judge, weighted
+  rag/           passages, embeddings, vector index, answers with sources
+  education/     quiz generation
+  storage/       SQL tables and reports
+  pipeline.py    the path of one document
+app/             Streamlit interface
+evaluation/      document generator, labels, evaluation script
+tests/           run without a model or an internet connection
+```
+
+Run the tests with `.venv\Scripts\python -m pytest`.
 
 ## License
 

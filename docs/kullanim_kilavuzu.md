@@ -1,0 +1,46 @@
+# Kullanım kılavuzu
+
+DocQuorum, PDF belgelerini sizin yerinize okur. Uygulamayı http://localhost:8501 adresinde açın. Her ekranda bir örnek dosya bulunur; kendi belgeniz olmadan da deneyebilirsiniz.
+
+## Extract: belgeden bilgi çıkarma
+
+1. **Invoice** (fatura) veya **Application form** (başvuru formu) seçin.
+2. PDF yükleyin ya da örnek dosyayı işaretleyin.
+3. **Extract data** düğmesine basın. İlk çalıştırma, modeller yüklendiği için daha uzun sürer.
+
+Kısa bir özet ve değer tablosu göreceksiniz. Üç şeye dikkat edin:
+
+- **Sarı kutular**, tutmayan bir toplam gibi belgenin kendisindeki sorunları bildirir.
+- **Please check**, sistemin en az emin olduğu değerleri listeler. Bunları belgeyle karşılaştırın.
+- **"not in the document"**, belgede bu bilginin bulunamadığı anlamına gelir.
+
+Ajanların nerede ayrıştığını ve kanıtları görmek için **What each agent answered** bölümünü açın. Birleştirme yöntemini varsayılan ayarda bırakabilirsiniz.
+
+## Ask: belgelere soru sorma
+
+1. PDF yükleyip **Add to the library** düğmesine basın.
+2. Sorunuzu Türkçe veya İngilizce yazıp **Ask** düğmesine basın.
+
+Cevabın altında dayandığı bölümler sayfa numarasıyla gösterilir. Cevap belgelerde yoksa uygulama bunu söyler.
+
+## Study: ders notundan kısa sınav
+
+1. Notlarınızı yükleyin ve soru sayısını seçin.
+2. **Create quiz** ile soruları oluşturun, yanıtlayın ve **Check answers** ile kontrol edin.
+
+Her çözümde dayandığı cümle ve sayfa yer alır. Uzun notlarda sorular, belgeye yayılmış sayfalardan hazırlanır.
+
+## Reports: raporlar
+
+İşlenen bütün belgeler burada toplanır: kontrol edilmesi gerekenler, aylık toplamlar, yaklaşan ödemeler ve tam listeler. Tabloyu indirmek için üzerine gelip indirme düğmesini kullanın. Aynı belgeyi yeniden işlerseniz eski sonucun yerine yenisi geçer.
+
+## Sorun çıkarsa
+
+| Mesaj | Ne yapmalı |
+|---|---|
+| Is Ollama running? | Ollama'yı başlatıp yeniden deneyin. |
+| contains no text | PDF taranmış bir belge. Dijital olarak oluşturulmuş bir PDF kullanın. |
+| password protected | Belgenin parolasız bir kopyasını kaydedin. |
+| too long | PDF'i daha kısa dosyalara bölün. |
+
+Modeller hata yapabilir. Önemli değerleri kullanmadan önce belgeyle karşılaştırın.
