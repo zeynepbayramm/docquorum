@@ -1,0 +1,327 @@
+{
+ "invoice_01": {
+  "name": "invoice_01.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nSatıcı: Gümüşdere Lojistik Ltd. Şti. Belge No: A-2026-4633\nVergi No: 5414468326 Düzenleme Tarihi: 25 Şubat 2026\nSayın: Güneşli Kafe İşletmesi Vade Tarihi: 27 Mart 2026\nAçıklama Adet Birim Fiyat Tutar\nDanışmanlık hizmeti a 873,76 TL 873,76 TL\nBakim paketi 4 835,14 TL 5.845,98 TL\nYazıcı kâğıdı 7 25101 1E 1.797,07 11\nKDV Hariç Tutar 8.476,81 TL\nKDV (9620) 1.695,36 TL\nÖdenecek Tutar 10.172,17 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nSatıcı: Gümüşdere Lojistik Ltd. Şti. Belge No: A-2026-4633\nVergi No: 5414468326 Düzenleme Tarihi: 25 Şubat 2026\nSayın: Güneşli Kafe İşletmesi Vade Tarihi: 27 Mart 2026\nAçıklama Adet Birim Fiyat Tutar\nDanışmanlık hizmeti ▯ 873,76 TL 873,76 TL\nBakim paketi ▯ 835,14 TL 5.845,98 TL\nYazıcı kâğıdı 7 ▯ ▯ ▯ ▯\nKDV Hariç Tutar ▯ TL\nKDV (9620) 1.695,36 TL\nÖdenecek Tutar 10.172,17 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_02": {
+  "name": "invoice_02.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nBluefinch Analytics GmbH\nTax ID 00-2947708\nDear Fernhill Community College, please find below your invoice FT-2026-8143, issued on 1\nAugust 2026. We kindly ask you to pay no later than 31 August 2026.\nDescription Qty Unit Price Amount\nShipping 2 £247.40 £494.80\nMaintenance plan 2 £118.02 £236.04\nShipping 9 £674.01 £6,066.09\nSubtotal £6,796.93\nTax 20% £1,359.39\nAmount Due £8,156.32\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nBluefinch Analytics GmbH\nTax ID 00-2947708\nDear Fernhill Community College, please find below your invoice FT-2026-8143, issued on 1\nAugust 2026. We kindly ask you to pay no later than 31 August 2026.\nDescription Qty Unit Price Amount\nShipping 2 £247.40 £494.80\nMaintenance plan 2 £118.02 £236.04\nShipping 9 £674.01 £6,066.09\nSubtotal £6,796.93\nTax 20% £1,359.39\nAmount Due £8,156.32\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_03": {
+  "name": "invoice_03.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nFatura Numarası: INV-2026-9735\nTarih: 25.08.2026\nSon Ödeme Tarihi: 09.10.2026\nFaturayı Düzenleyen: Şirinköy Gıda San. Tic. Ltd. Şti.\nVergi No: 5311476245\nSayın: Yıldıztepe Eğitim Kurumları\nSSS\nAçıklama Adet Birim Fiyat Tutar\nOfis sandalyesi 8 258.22 TL 2.065,76 TL\nOfis sandalyesi 5 330,00 TL 1.650,00 TL\nKargo 1 646,01 TL 646,01 TL\nA SRE ME e A\nKDV Hariç Tutar 4.361,77 TL\nKDV (9620) 872,35 TL\nKDV Dahil Toplam 5.234,12 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nFatura Numarası: INV-2026-9735\nTarih: 25.08.2026\nSon Ödeme Tarihi: 09.10.2026\nFaturayı Düzenleyen: Şirinköy Gıda San. Tic. Ltd. Şti.\nVergi No: 5311476245\nSayın: Yıldıztepe Eğitim Kurumları\n▯\nAçıklama Adet Birim Fiyat Tutar\nOfis sandalyesi 8 ▯ TL 2.065,76 TL\nOfis sandalyesi 5 330,00 TL 1.650,00 TL\nKargo 1 646,01 TL 646,01 TL\n▯ ▯ ▯ ▯ ▯\nKDV Hariç Tutar 4.361,77 TL\nKDV (9620) 872,35 ▯\nKDV Dahil Toplam 5.234,12 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_04": {
+  "name": "invoice_04.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nFrom: Northmoor Office Supplies Ltd Invoice Number: FT-2026-3795\nTax ID: 00-1255606 Invoice Date: 05 Jun 2026\nCustomer: Fernhill Community College Pay By: 19 Jun 2026\nDescription Qty Unit Price Amount\nMaintenance plan 6 $779.43 $4,676.58\nPrinter paper 7 $349.05 $2,443.35\nMaintenance plan 5 $267.13 $1,335.65\ne e e MA iL Ka Nİ oe dele Mapa ALALIM şi eee caine LAN A Ale ner\nSubtotal $8,455.58\nTax 20% $1,691.12\nGrand Total $10,146.70\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nFrom: Northmoor Office Supplies Ltd Invoice Number: FT-2026-3795\nTax ID: 00-1255606 Invoice Date: 05 Jun 2026\nCustomer: Fernhill Community College Pay By: 19 Jun 2026\nDescription Qty Unit Price Amount\nMaintenance plan 6 $779.43 $4,676.58\nPrinter paper 7 $349.05 $2,443.35\nMaintenance plan 5 $267.13 $1,335.65\n▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯\nSubtotal $8,455.58\nTax 20% $1,691.12\nGrand Total $10,146.70\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_05": {
+  "name": "invoice_05.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nÇınaraltı Kırtasiye A.Ş.\nVKN 7313948135\nSayın Ilgaz Mühendislik A.Ş., 29 Eylül 2026 tarihinde düzenlenen FT-2026-7538 numaralı\nfaturanız aşağıdadır. Ödemenizi en geç 2026-10-13 gününe kadar yapmanızı rica ederiz.\nSipariş No: SP-2026-3675\nİrsaliye No: IR-2026-3427\nTeslim Tarihi: 27 Eylül 2026\nKargo Firması: Şirinköy Gıda San. Tic. Ltd. Şti.\nAlıcı VKN: 6294467423\nAçıklama Adet Birim Fiyat Tutar\nYazıcı kâğıdı K-88 6 562,10 TL 3.372,60 TL\nOfis sandalyesi T-27 3 S24) 16 96,33 TL\nKargo P-74 4 242,73 TL 970,92 TL\nBakim paketi K-36 4 937,98 TL 3.751,92 TL\nYazıcı kâğıdı K-52 2 256,79 TL 513,58 TL\nOfis sandalyesi R-28 8 116,77 TL 934,16 TL\nÖnceki Dönem Bakiyesi 2.860,78 TL\nKalemler Toplamı 9.639,51 TL\nİndirim 963,95 TL\nMatrah 8.675,56 TL\nKDV %10 442,50 TL\nKDV %20 850,11 TL\nToplam KDV 1.292,61 TL\nKDV Dahil Toplam 9.968,17 TL\nAlınan Ön Ödeme 2.492,04 TL\nKalan Bakiye 7.476,13 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nÇınaraltı Kırtasiye A.Ş.\nVKN 7313948135\nSayın Ilgaz Mühendislik A.Ş., 29 Eylül 2026 tarihinde düzenlenen FT-2026-7538 numaralı\nfaturanız aşağıdadır. Ödemenizi en geç 2026-10-13 gününe kadar yapmanızı rica ederiz.\nSipariş No: SP-2026-3675\nİrsaliye No: IR-2026-3427\nTeslim Tarihi: 27 Eylül 2026\nKargo Firması: Şirinköy Gıda San. Tic. Ltd. Şti.\nAlıcı VKN: 6294467423\nAçıklama Adet Birim Fiyat Tutar\nYazıcı kâğıdı K-88 6 562,10 TL ▯ TL\nOfis sandalyesi T-27 3 ▯ 16 96,33 TL\nKargo P-74 4 242,73 TL 970,92 TL\nBakim paketi K-36 4 937,98 TL 3.751,92 TL\nYazıcı kâğıdı K-52 2 256,79 TL 513,58 TL\nOfis sandalyesi R-28 8 116,77 TL 934,16 TL\nÖnceki Dönem Bakiyesi 2.860,78 TL\nKalemler Toplamı 9.639,51 TL\nİndirim 963,95 TL\nMatrah 8.675,56 TL\nKDV %10 442,50 TL\nKDV %20 850,11 TL\nToplam KDV 1.292,61 TL\nKDV Dahil Toplam 9.968,17 TL\nAlınan Ön Ödeme 2.492,04 TL\nKalan Bakiye 7.476,13 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_06": {
+  "name": "invoice_06.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nInvoice No: KS-2026-5763\nInvoice Date: 3 April 2026\nPayment Due: 18 May 2026\nSeller: Tallow & Reed Studio LLC\nTax ID: 00-5307820\nCustomer: The Copper Kettle Cafe\nDelivery Date: 26 March 2026\nOrder No: SP-2026-6991\nDelivery Note: IR-2026-1420\nCustomer Tax ID: 00-2698431\nCarrier: Quillbridge Logistics B.V.\nDescription Qty Unit Price Amount\nPrinter paper M-92 5 £882.26 £4,411.30\nOffice chair M-17 6 £348.21 £2,089.26\nOffice chair P-66 6 £231.15 £1,390.50\nOffice chair R-36 7 £480.08 £3,360.56\nOffice chair P-45 6 £787.57 £4,725.42\nConsulting service T-21 2 £178.03 £356.06\nOffice chair P-20 8 £647.67 £5,181.36\nConsulting service K-77 5 £794.30 £3,971.50\nMaintenance plan P-49 7 £106.72 £747.04\nPrevious Balance £8,976.64\nSum of Lines £26,233.00\nDiscount £2,623.30\nNet Amount £23,609.70\nVAT 10% £1,566.00\nVAT 20% £1,589.94\nTotal VAT £3,155.94\nInvoice Total £26,765.64\nAdvance Payment £6,691.41\nRemaining Balance £20,074.23\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nInvoice No: KS-2026-5763\nInvoice Date: 3 April 2026\nPayment Due: 18 May 2026\nSeller: Tallow & Reed Studio LLC\nTax ID: 00-5307820\nCustomer: The Copper Kettle Cafe\nDelivery Date: 26 March 2026\nOrder No: SP-2026-6991\nDelivery Note: IR-2026-1420\nCustomer Tax ID: 00-2698431\nCarrier: Quillbridge Logistics B.V.\nDescription Qty Unit Price Amount\nPrinter paper M-92 5 £882.26 £4,411.30\nOffice chair M-17 6 £348.21 £2,089.26\nOffice chair P-66 6 £231.15 £1,390.50\nOffice chair R-36 7 £480.08 £3,360.56\nOffice chair P-45 6 £787.57 £4,725.42\nConsulting service T-21 2 £178.03 £356.06\nOffice chair P-20 8 £647.67 £5,181.36\nConsulting service K-77 5 £794.30 £3,971.50\nMaintenance plan P-49 ▯ £106.72 £747.04\nPrevious Balance £8,976.64\nSum of Lines £26,233.00\nDiscount £2,623.30\nNet Amount £23,609.70\nVAT 10% £1,566.00\nVAT 20% £1,589.94\nTotal VAT £3,155.94\nInvoice Total £26,765.64\nAdvance Payment £6,691.41\nRemaining Balance £20,074.23\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_07": {
+  "name": "invoice_07.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nFaturayı Düzenleyen: Kuzey Işık Yazılım Ltd. Şti. Fatura No: KS-2026-6385\nVKN: 9938080692 Tarih: 26 Haziran 2026\nSayın: Ilgaz Mühendislik A.Ş. Son Ödeme Tarihi: 26 Temmuz 2026\nAlıcı VKN: 4066556843\nSipariş No: SP-2026-6204\nKargo Firması: Şirinköy Gıda San. Tic. Ltd. Şti.\nİrsaliye No: IR-2026-8027\nTeslim Tarihi: 22 Haziran 2026\nAciklama Adet Birim Fiyat Tutar\nOfis sandalyesi R-75 8 241,60 TL 1.932,80 TL\nKargo R-65 1 622,56 TL 622,56 TL\nKargo P-97 7 52117 TE 3.648,19 TL\nOfis sandalyesi P-58 6 35,95TL 215,70 FL\nKargo K-30 9 537,55 TE 4.837,95 TL\nYazıcı kâğıdı L-89 7 884,16TL 6.189,12 TL\nÖnceki Dönem Bakiyesi 399,10 TL\nKalemler Toplamı 17.446,32 TL\nİndirim 1.744,63 TL\nKDV Hariç Tutar 15.701,69 TL\nKDV %10 1.550,76 TL\nKDV 9620 38,83 TL\nToplam KDV 1.589,59 TL\nGenel Toplam 17.291,28 TL\nAlınan Ön Ödeme 6.916,51 TL\nKalan Bakiye 10.374,77 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nFaturayı Düzenleyen: Kuzey Işık Yazılım Ltd. Şti. Fatura No: KS-2026-6385\nVKN: 9938080692 Tarih: 26 Haziran 2026\nSayın: Ilgaz Mühendislik A.Ş. Son Ödeme Tarihi: 26 Temmuz 2026\nAlıcı VKN: 4066556843\nSipariş No: SP-2026-6204\nKargo Firması: Şirinköy Gıda San. Tic. Ltd. Şti.\nİrsaliye No: IR-2026-8027\nTeslim Tarihi: 22 Haziran 2026\nAciklama Adet Birim Fiyat Tutar\nOfis sandalyesi R-75 8 241,60 TL 1.932,80 TL\nKargo R-65 1 622,56 TL 622,56 TL\nKargo P-97 ▯ 52117 ▯ 3.648,19 TL\nOfis sandalyesi P-58 6 ▯ ▯ ▯\nKargo K-30 9 537,55 TE 4.837,95 TL\nYazıcı kâğıdı L-89 7 884,16TL 6.189,12 TL\nÖnceki Dönem Bakiyesi 399,10 TL\nKalemler Toplamı 17.446,32 TL\nİndirim 1.744,63 TL\nKDV Hariç Tutar 15.701,69 TL\nKDV %10 1.550,76 TL\nKDV 9620 38,83 TL\nToplam KDV 1.589,59 TL\nGenel Toplam 17.291,28 TL\nAlınan Ön Ödeme 6.916,51 TL\nKalan Bakiye 10.374,77 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_08": {
+  "name": "invoice_08.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nTallow & Reed Studio LLC\nTax Reg. No 00-7585435\nDear The Copper Kettle Cafe, please find below your invoice A-2026-1664, issued on 20\nNovember 2026. We kindly ask you to pay no later than 04 Jan 2027.\nCarrier: Northmoor Office Supplies Ltd\nDelivery Date: 17 November 2026\nCustomer Tax ID: 00-8276256\nDelivery Note: IR-2026-6386\nOrder No: SP-2026-9837\n—mm----------- “m\nDescription Oty Unit Price Amount\nPrinter paper L-46 3 £192.33 £576.99\nShipping M-41 5 £798.64 £3,993.20\nPrinter paper K-15 4 £503.52 £2,014.08\nConsulting service K-68 1 £750.04 £750.04\nPrinter paper P-60 4 £435.72 £1,742.88\nShipping R-89 8 £527.86 £4,222.88\nConsulting service M-20 8 £642.21 £5,137.68\nPrinter paper T-69 6 £349.90 £2,099.40\ney\nPrevious Balance £5,268.61\nSum of Lines £20537.15\nDiscount £2,053.72\nNet Amount £18,483.43\nVAT 10% £608.16\nVAT 20% £2,480.37\nTotal VAT £3,088.53\nInvoice Total £21,571.96\nAdvance Payment £8,628.78\nRemaining Balance £12,943.18\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nTallow & Reed Studio LLC\nTax Reg. No 00-7585435\nDear The Copper Kettle Cafe, please find below your invoice A-2026-1664, issued on 20\nNovember 2026. We kindly ask you to pay no later than 04 Jan 2027.\nCarrier: Northmoor Office Supplies Ltd\nDelivery Date: 17 November 2026\nCustomer Tax ID: 00-8276256\nDelivery Note: IR-2026-6386\nOrder No: SP-2026-9837\n▯ ▯\nDescription Oty Unit Price Amount\nPrinter paper L-46 3 £192.33 £576.99\nShipping M-41 5 £798.64 £3,993.20\nPrinter paper K-15 4 £503.52 £2,014.08\nConsulting service K-68 1 £750.04 £750.04\nPrinter paper P-60 4 £435.72 £1,742.88\nShipping R-89 8 £527.86 £4,222.88\nConsulting service M-20 8 £642.21 £5,137.68\nPrinter paper T-69 6 £349.90 £2,099.40\n▯\nPrevious Balance £5,268.61\nSum of Lines ▯\nDiscount £2,053.72\nNet Amount £18,483.43\nVAT 10% £608.16\nVAT 20% £2,480.37\nTotal VAT £3,088.53\nInvoice Total £21,571.96\nAdvance Payment £8,628.78\nRemaining Balance £12,943.18\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_09": {
+  "name": "invoice_09.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nFatura No: A-2026-8833\nDüzenleme Tarihi: 12 Eylül 2026\nSon Ödeme Tarihi: 27.10.2026\nSatıcı: Kuzey Işık Yazılım Ltd. Şti.\nVKN: 0534275439\nMüşteri: Yıldıztepe Eğitim Kurumları\nSipariş No: SP-2026-1196\nAlıcı VKN: 4082555741\nİrsaliye No: IR-2026-7694\nKargo Firmasi: Çınaraltı Kırtasiye A.Ş.\nTeslim Tarihi: 5 Eylül 2026\nAçıklama Adet Birim Fiyat Tutar\nBakım paketi M-67 7 55.7111 390,39 TL\nBakım paketi L-88 4 922,18 TL 3.688,72 TL\nYazıcı kâğıdı T-62 4 704,17 TL 2.816,68 TL\nBakım paketi L-32 4 624,52 TL 2.498,08 TL\nDanışmanlık hizmeti L-24 8 459,55 TL 3.676,40 TL\nKargo T-40 2 698,04 TL 1.396,08 TL\nBakim paketi K-93 7 716,36 TL 5.014,52 TL\nBakim paketi T-88 7 634,16 TL 4.439,12 TL\nKargo R-97 if 738,26 TL Db. 167,82 1b\nKargo T-12 8 732.01 TE 5.856,08 TL\nYazıcı kâğıdı M-74 2 726,82 TL 1.453,64 TL\nKargo T-90 1 203,06 TL 203,06 TL\nKargo M-90 7 439,76 TL 3.078,32 1L\nKargo P-90 4 435,95 TL 1.743,80 TL\nYazıcı kâğıdı R-84 2 364,07 TL 728,14 TL\nOfis sandalyesi T-60 8 415,29 TL 3.220,52 )4\nKargo L-77 3 357.13 TE 1.071,39 TL\nBakım paketi M-33 6 367,80 TL 2.206,80 TL\nYazıcı kâğıdı K-38 6 241,94 TL 1.451,64 TL\nOfis sandalyesi P-34 4 522,26 1L 2.089,04 TL\nKargo P-42 2 796,64 TL 1.593,28 TL\nOfis sandalyesi R-24 4 338,82 TL 1355 2811.\nKargo M-27 9 769,10 TL 6.921,90 TL\nDanışmanlık hizmeti T-40 2 758,64 TL 1.517,28 TE\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nFatura No: A-2026-8833\nDüzenleme Tarihi: 12 Eylül 2026\nSon Ödeme Tarihi: 27.10.2026\nSatıcı: Kuzey Işık Yazılım Ltd. Şti.\nVKN: 0534275439\nMüşteri: Yıldıztepe Eğitim Kurumları\nSipariş No: SP-2026-1196\nAlıcı VKN: 4082555741\nİrsaliye No: IR-2026-7694\nKargo Firmasi: Çınaraltı Kırtasiye A.Ş.\nTeslim Tarihi: 5 Eylül 2026\nAçıklama Adet Birim Fiyat Tutar\nBakım paketi M-67 7 ▯ 390,39 TL\nBakım paketi L-88 4 922,18 TL 3.688,72 TL\nYazıcı kâğıdı T-62 4 704,17 TL 2.816,68 TL\nBakım paketi L-32 4 ▯ TL 2.498,08 TL\nDanışmanlık hizmeti L-24 8 459,55 TL ▯ TL\nKargo T-40 2 698,04 TL 1.396,08 TL\nBakim paketi K-93 7 716,36 TL 5.014,52 TL\nBakim paketi T-88 7 634,16 TL 4.439,12 TL\nKargo R-97 ▯ 738,26 TL ▯ ▯ ▯\nKargo T-12 8 ▯ ▯ 5.856,08 TL\nYazıcı kâğıdı M-74 2 726,82 TL 1.453,64 TL\nKargo T-90 1 203,06 TL 203,06 TL\nKargo M-90 7 ▯ TL 3.078,32 1L\nKargo P-90 4 435,95 TL 1.743,80 TL\nYazıcı kâğıdı R-84 2 364,07 TL ▯ TL\nOfis sandalyesi T-60 8 ▯ TL ▯ ▯\nKargo L-77 3 357.13 TE 1.071,39 TL\nBakım paketi M-33 6 367,80 TL 2.206,80 TL\nYazıcı kâğıdı K-38 6 241,94 TL 1.451,64 TL\nOfis sandalyesi P-34 4 522,26 1L 2.089,04 TL\nKargo P-42 2 796,64 TL 1.593,28 TL\nOfis sandalyesi R-24 4 338,82 TL ▯ 2811.\nKargo M-27 9 769,10 TL 6.921,90 TL\nDanışmanlık hizmeti T-40 2 758,64 TL 1.517,28 TE\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   },
+   {
+    "number": 2,
+    "text": "Açıklama Adet Birim Fiyat Tutar\nOfis sandalyesi K-59 5 581,82 TL 2.909,10 TL\nBakim paketi R-49 6 696,43 TL 4.178,58 TL\nOfis sandalyesi M-87 3 607,81 TL 1.823,43 TL\nBakim paketi L-46 1 21S 17 TI V5 a7 TE\nDanışmanlık hizmeti T-64 9 32,90 tL 292,95 TL\nDanışmanlık hizmeti R-46 9 370,66 TL 3.335,94 TL\nKargo R-81 5 610,73 TL 3.053,65 TL\nÖnceki Dönem Bakiyesi 3.642,70 TL\nKalemler Toplamı 79.388,60 TL\nİndirim 7.938,86 TL\nKDV Hariç Tutar 71.449,74 TL\nKDV %10 2.925,65 TL\nKDV %20 8.438,64 TL\nToplam KDV 11.364,29 TL\nKDV Dahil Toplam 82.814,03 TL\nAlinan On Odeme 33.125,61 TL\nKalan Bakiye 49.688,42 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "Açıklama Adet Birim Fiyat Tutar\nOfis sandalyesi K-59 5 581,82 TL 2.909,10 TL\nBakim paketi R-49 6 696,43 TL 4.178,58 TL\nOfis sandalyesi M-87 3 607,81 TL 1.823,43 TL\nBakim paketi L-46 1 ▯ ▯ ▯ ▯ ▯ ▯\nDanışmanlık hizmeti T-64 9 ▯ ▯ 292,95 TL\nDanışmanlık hizmeti R-46 9 370,66 TL 3.335,94 TL\nKargo R-81 5 610,73 TL 3.053,65 TL\nÖnceki Dönem Bakiyesi ▯ TL\nKalemler Toplamı 79.388,60 TL\nİndirim 7.938,86 TL\nKDV Hariç Tutar 71.449,74 TL\nKDV %10 2.925,65 TL\nKDV %20 8.438,64 TL\nToplam KDV 11.364,29 TL\nKDV Dahil Toplam 82.814,03 TL\nAlinan On Odeme 33.125,61 TL\nKalan Bakiye 49.688,42 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_10": {
+  "name": "invoice_10.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nFrom: Quillbridge Logistics B.V. Invoice No: INV-2026-2999\nTax Reg. No: 00-6867972 Date: 28 March 2026\nBill To: The Copper Kettle Cafe Payment Due: 11 April 2026\nCarrier: Northmoor Office Supplies Ltd\nCustomer Tax ID: 00-6459744\nOrder No: SP-2026-9962\nDelivery Date: 21 March 2026\nDelivery Note: IR-2026-6013\nDescription Oty Unit Price Amount\nOffice chair M-19 7 £386.83 £2,707.81\nOffice chair K-14 > £392.78 £1,963.90\nShipping M-46 5 £698.20 £3,491.00\nConsulting service L-76 9 £145.28 £1,907.52\nPrinter paper K-67 3 £663.99 £1,991.97\nPrinter paper K-80 I £516.03 £516.03\nMaintenance plan K-86 8 £596.19 £4,769.52\nPrinter paper T-65 5 £891.43 £4,457.15\nMaintenance plan M-83 5 £5221 £261.05\nMaintenance plan P-88 i £67.48 £67.48\nShipping M-34 6 £887.85 £5,532 7.10.\nOffice chair L-64 9 £569.47 £5/125.23\nConsulting service K-77 3 £460.96 £1,382.88\nShipping K-44 3 £253.66 £760.98\nMaintenance plan P-96 6 £206.04 £1,236.24\nShipping T-94 4 £779.30 £3,117;20\nOffice chair T-28 4 £920.94 £3,683.76\nPrinter paper L-49 4 £109.13 £436.52\nShipping P-91 8 £327.28 £2,618.24\nConsulting service P-40 9 £54.42 £489.78\nPrinter paper P-19 6 £241.11 £1,446.66\nConsulting service R-97 7 £502.39 £3,516.73\nShipping K-77 z £464.45 £3:251.15\nOffice chair M-46 8 £692.21 £5,537.68\nShipping M-43 8 £576.13 £4,609.04\nPrinter paper K-26 3 £78.39 £25917\nPrinter paper T-60 3 £841.64 £2,524.92\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nFrom: Quillbridge Logistics B.V. Invoice No: INV-2026-2999\nTax Reg. No: 00-6867972 Date: 28 March 2026\nBill To: The Copper Kettle Cafe Payment Due: 11 April 2026\nCarrier: Northmoor Office Supplies Ltd\nCustomer Tax ID: 00-6459744\nOrder No: SP-2026-9962\nDelivery Date: 21 March 2026\nDelivery Note: IR-2026-6013\nDescription Oty Unit Price Amount\nOffice chair M-19 7 £386.83 £2,707.81\nOffice chair K-14 > £392.78 £1,963.90\nShipping M-46 5 £698.20 £3,491.00\nConsulting service L-76 9 £145.28 ▯\nPrinter paper K-67 3 £663.99 £1,991.97\nPrinter paper K-80 I £516.03 £516.03\nMaintenance plan K-86 8 £596.19 £4,769.52\nPrinter paper T-65 5 £891.43 £4,457.15\nMaintenance plan M-83 5 £5221 £261.05\nMaintenance plan P-88 ▯ £67.48 £67.48\nShipping M-34 6 £887.85 ▯ ▯\nOffice chair L-64 9 £569.47 £5/125.23\nConsulting service K-77 3 £460.96 £1,382.88\nShipping K-44 3 £253.66 £760.98\nMaintenance plan P-96 6 £206.04 £1,236.24\nShipping T-94 4 £779.30 ▯\nOffice chair T-28 4 £920.94 £3,683.76\nPrinter paper L-49 4 £109.13 £436.52\nShipping P-91 8 £327.28 £2,618.24\nConsulting service P-40 9 £54.42 £489.78\nPrinter paper P-19 6 £241.11 £1,446.66\nConsulting service R-97 7 £502.39 £3,516.73\nShipping K-77 ▯ £464.45 ▯\nOffice chair M-46 8 £692.21 £5,537.68\nShipping M-43 8 £576.13 £4,609.04\nPrinter paper K-26 3 £78.39 ▯\nPrinter paper T-60 3 £841.64 £2,524.92\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   },
+   {
+    "number": 2,
+    "text": "Description Oty Unit Price Amount\nOffice chair M-52 1 £80.42 £80.42\nOffice chair M-43 1 £742.91 £742.91\nOffice chair R-38 2 (111.20 £222.40\nConsulting service R-54 5 £710.16 £3,550.80\nConsulting service R-71 6 £337.41 £2,024.46\nOffice chair P-39 5 £829.48 £4,147.40\nPrinter paper P-84 7 £823.98 £5,767.86\nPrevious Balance £6,893.63\nSum of Lines £83,368.96\nDiscount £4,168.45\nNet Amount £79,200.51\nVAT 10% £2,566.71\nVAT 20% £10,706.68\nTotal VAT £13,273.39\nGrand Total £92,473.90\nAdvance Payment £36,989.56\nRemaining Balance £55,484.34\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "Description Oty Unit Price Amount\nOffice chair M-52 1 £80.42 £80.42\nOffice chair M-43 1 £742.91 £742.91\nOffice chair R-38 2 ▯ £222.40\nConsulting service R-54 5 £710.16 £3,550.80\nConsulting service R-71 6 £337.41 £2,024.46\nOffice chair P-39 5 £829.48 £4,147.40\nPrinter paper P-84 7 £823.98 £5,767.86\nPrevious Balance £6,893.63\nSum of Lines £83,368.96\nDiscount £4,168.45\nNet Amount £79,200.51\nVAT 10% £2,566.71\nVAT 20% £10,706.68\nTotal VAT £13,273.39\nGrand Total £92,473.90\nAdvance Payment £36,989.56\nRemaining Balance £55,484.34\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_11": {
+  "name": "invoice_11.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nGümüşdere Lojistik Ltd. Şti.\nVergi No 0790733710\nSayın Yıldıztepe Eğitim Kurumları, 03.08.2026 tarihinde düzenlenen A-2026-5033 numaralı\nfaturanız aşağıdadır. Ödemenizi en geç 17.09.2026 gününe kadar yapmanızı rica ederiz.\nSipariş No: SP-2026-2904\nİrsaliye No: IR-2026-4778\nTeslim Tarihi: 26.07.2026\nKargo Firmasi: Şirinköy Gıda San. Tic. Ltd. Sti.\nAlıcı VKN: 7058006668\nAçıklama Adet Birim Fiyat Tutar\nYazıcı kâğıdı R-64 : 408,68 TL 408,68 TL\nBakım paketi K-97 4 442,10 TL 1.768,40 TL\nOfis sandalyesi R-93 x 778,19 TL 77819 1.\nYazici kagidi L-48 5 707,74 TL 530.40 TE\nYazıcı kâğıdı L-30 3 51,34TL 154,02 TL\nBakım paketi L-10 9 99,76TL 897,84 TL\nBakım paketi L-46 9 339,01 TL 3.051,09 TL\nOfis sandalyesi L-29 2 515,18 TL 1.030,36 TL\nDanışmanlık hizmeti T-37 Zi 870,84 TL 6.095,88 TL\nBakim paketi M-28 5 753,22 TL 3.766,10 TL\nBakim paketi T-71 9 395,02 TL 3,555,186 TL.\nYazıcı kâğıdı T-87 8 871,15 TL 6.969,20 TL\nOfis sandalyesi M-52 1 878,33 TL 878,33 TL\nKargo T-75 6 749,19 TL 4.495,14 TL\nYazıcı kâğıdı R-23 9 833.61 TL 7.502,49 TL\nOfis sandalyesi L-10 1 604,50 TL 604,50 TL\nYazıcı kâğıdı K-79 4 713,44 TL 2.853,76 TL\nKargo P-47 4 431,00 TL 1.724,00 TL\nBakim paketi M-29 8 795,02 TL 6.360,16 TL\nKargo P-86 9 634,33 TL 5.708,97 TL\nKargo P-41 7 538,34 TL 3.768,38 TL\nYazıcı kâğıdı L-61 9 29,56 TL 266,04 TL\nYazıcı kâğıdı M-38 3 47.73 1. 143,19 TL\nKargo R-58 1 522.52 11 $3202 1\nOfis sandalyesi T-58 1 197,03 TL 197,03 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nGümüşdere Lojistik Ltd. Şti.\nVergi No 0790733710\nSayın Yıldıztepe Eğitim Kurumları, 03.08.2026 tarihinde düzenlenen A-2026-5033 numaralı\nfaturanız aşağıdadır. Ödemenizi en geç 17.09.2026 gününe kadar yapmanızı rica ederiz.\nSipariş No: SP-2026-2904\nİrsaliye No: IR-2026-4778\nTeslim Tarihi: 26.07.2026\nKargo Firmasi: Şirinköy Gıda San. Tic. Ltd. Sti.\nAlıcı VKN: 7058006668\nAçıklama Adet Birim Fiyat Tutar\nYazıcı kâğıdı R-64 ▯ 408,68 TL 408,68 TL\nBakım paketi K-97 4 442,10 TL 1.768,40 TL\nOfis sandalyesi R-93 ▯ 778,19 TL ▯ ▯\nYazici kagidi L-48 5 707,74 TL ▯ TE\nYazıcı kâğıdı L-30 3 51,34TL 154,02 TL\nBakım paketi L-10 9 99,76TL 897,84 TL\nBakım paketi L-46 9 339,01 TL 3.051,09 TL\nOfis sandalyesi L-29 2 ▯ TL 1.030,36 TL\nDanışmanlık hizmeti T-37 ▯ 870,84 TL 6.095,88 TL\nBakim paketi M-28 5 753,22 TL 3.766,10 TL\nBakim paketi T-71 9 395,02 TL ▯ ▯\nYazıcı kâğıdı T-87 8 871,15 TL 6.969,20 TL\nOfis sandalyesi M-52 1 ▯ TL 878,33 TL\nKargo T-75 6 749,19 TL 4.495,14 TL\nYazıcı kâğıdı R-23 9 ▯ TL 7.502,49 TL\nOfis sandalyesi L-10 1 604,50 TL 604,50 TL\nYazıcı kâğıdı K-79 4 ▯ TL ▯ TL\nKargo P-47 4 431,00 TL 1.724,00 TL\nBakim paketi M-29 8 795,02 TL 6.360,16 TL\nKargo P-86 9 634,33 TL 5.708,97 TL\nKargo P-41 7 538,34 TL 3.768,38 TL\nYazıcı kâğıdı L-61 9 29,56 TL 266,04 TL\nYazıcı kâğıdı M-38 3 ▯ ▯ 143,19 TL\nKargo R-58 1 522.52 11 ▯ ▯\nOfis sandalyesi T-58 1 197,03 TL 197,03 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   },
+   {
+    "number": 2,
+    "text": "Açıklama Adet Birim Fiyat Tutar\nDanışmanlık hizmeti K-77 6 480,46 TL 2.882,76TL\nDanışmanlık hizmeti T-88 3 75,47 TL 226,41 TL\nBakim paketi K-56 7 518,58 TL 3.630,06 TL\nYazıcı kâğıdı L-86 fi $75,259 iL 4.026,75 TL\nDanışmanlık hizmeti K-95 5 661,50 TL 1.984,50 TL\nBakım paketi M-56 4 517,73 TE 2.070,92 TL\nOfis sandalyesi P-93 Hi 636,46 TL 636,46 TL\nOfis sandalyesi P-47 7 27127311 1.898,89 TL\nÖnceki Dönem Bakiyesi 8.217,18 TL\nKalemler Toplamı 84.404,90 TL\nİndirim 8.440,49 TL\nMatrah 75.964,41 TL\nKDV “610 4.349,98 TL\nKDV 9620 6.492,92 TL\nToplam KDV 10.842,90 TL\nGenel Toplam 86.807,31 TL\nAlınan Ön Ödeme 34.722,92 TL\nKalan Bakiye 52.084,39 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "Açıklama Adet Birim Fiyat Tutar\nDanışmanlık hizmeti K-77 6 480,46 TL 2.882,76TL\nDanışmanlık hizmeti T-88 3 75,47 TL 226,41 TL\nBakim paketi K-56 7 518,58 TL 3.630,06 TL\nYazıcı kâğıdı L-86 ▯ ▯ ▯ 4.026,75 TL\nDanışmanlık hizmeti K-95 5 661,50 TL 1.984,50 TL\nBakım paketi M-56 4 517,73 TE 2.070,92 TL\nOfis sandalyesi P-93 ▯ 636,46 TL 636,46 TL\nOfis sandalyesi P-47 7 ▯ 1.898,89 TL\nÖnceki Dönem Bakiyesi 8.217,18 TL\nKalemler Toplamı 84.404,90 TL\nİndirim 8.440,49 TL\nMatrah 75.964,41 TL\nKDV “610 4.349,98 TL\nKDV 9620 6.492,92 TL\nToplam KDV 10.842,90 TL\nGenel Toplam 86.807,31 TL\nAlınan Ön Ödeme 34.722,92 TL\nKalan Bakiye 52.084,39 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_12": {
+  "name": "invoice_12.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nInvoice No: INV-2026-8018\nDate: 22 Jun 2026\nDue Date: 22 July 2026\nSeller: Ouillbridge Logistics B.V.\nTax Reg. No: 00-2966394\nBill To: The Copper Kettle Cafe\nOrder No: SP-2026-3446\nCarrier: Northmoor Office Supplies Ltd\nDelivery Note: IR-2026-4973\nDelivery Date: 16 Jun 2026\nCustomer Tax ID: 00-6020886\nDescription Oty Unit Price Amount\nConsulting service T-39 : €46S.7S €465.7S\nPrinter paper L-58 9 €146.B0 €1,321.20\nConsulting service P-81 4 €903.BO €3,61S.20\nShipping R-76 3 €926.97 €2,780.91\nConsulting service M-76 9 €444.67 €4,002.03\nConsulting service K-87 9 €918.S5 €B,266.9S\ne a See ee e\nPrevious Balance €2,220.60\nSum of Lines €20,452.04\nDiscount €1,022.60\nNet Amount €19,429.44\nVAT 10% €1,437.24\nVAT 20% €1,0l1.41\nTotal VAT €2,448.6S\nInvoice Total €21,B78.09\nAdvance Payment €B,751.24\nRemaining Balance €13,126.BS\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nInvoice No: INV-2026-8018\nDate: 22 Jun 2026\nDue Date: 22 July 2026\nSeller: Ouillbridge Logistics B.V.\nTax Reg. No: 00-2966394\nBill To: The Copper Kettle Cafe\nOrder No: SP-2026-3446\nCarrier: Northmoor Office Supplies Ltd\nDelivery Note: IR-2026-4973\nDelivery Date: 16 Jun 2026\nCustomer Tax ID: 00-6020886\nDescription Oty Unit Price Amount\nConsulting service T-39 ▯ €46S.7S €465.7S\nPrinter paper L-58 9 €146.B0 €1,321.20\nConsulting service P-81 4 €903.BO €3,61S.20\nShipping R-76 3 €926.97 ▯\nConsulting service M-76 9 €444.67 €4,002.03\nConsulting service K-87 9 €918.S5 €B,266.9S\n▯ ▯ ▯ ▯ ▯\nPrevious Balance €2,220.60\nSum of Lines €20,452.04\nDiscount €1,022.60\nNet Amount €19,429.44\nVAT 10% €1,437.24\nVAT 20% €1,0l1.41\nTotal VAT €2,448.6S\nInvoice Total €21,B78.09\nAdvance Payment €B,751.24\nRemaining Balance €13,126.BS\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_13": {
+  "name": "invoice_13.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nFaturayi Duzenleyen: Kuzey Işık Yazılım Ltd. Şti. Fatura Numarasi: FT-2026-9371\nVKN: 2998008899 Duzenleme Tarihi: 23.05.2026\nMusteri: Yıldıztepe Eğitim Kurumları Vade Tarihi: 7 Temmuz 2026\nSipariş No: SP-2026-4115\nAlıcı VKN: 3935076749\nİrsaliye No: IR-2026-9305\nTeslim Tarihi: 18.05.2026\nKargo Firmasi: Şirinköy Gıda San. Tic. Ltd. Şti.\ne CSO GS ce Re ce Sia ae RE Sa ae Se SS ale P|\nAciklama Adet Birim Fiyat Tutar\nDanışmanlık hizmeti M-42 2 121,90 TL 243,B0 TL\nDanışmanlık hizmeti R-83 2 649,49 TL 1.94B,47 TL\nYazıcı kâğıdı P-24 5 762,41 TL 3.812,0S TL\nOfis sandalyesi T-45 5 164,1S TL 820;75.1L\nOfis sandalyesi P-97 5 740,4B TL 3.702,40 TL\nKargo K-73 9 30B,43 TL 2.179.087 16\nBakim paketi R-59 5 662,33 TL 3:311,65 TE\nKargo L-73 7 782,00 TL 5.474,00 TL\ne e. m e e\nÖnceki Dönem Bakiyesi 4.B08,03 TL\nKalemler Toplamı 22.0BB,99 TL\nİndirim 2.208,90 TL\nMatrah 19.BBO,09 TL\nKDV 9010 643,69 TL\nKDV %20 2.6B8,6S TL\nToplam KDV 3.332,34 TL\nKDV Dahil Toplam 23.212,43 TL\nAlınan Ön Ödeme 5.803,11 TL\nKalan Bakiye 17.409,32 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nFaturayi Duzenleyen: Kuzey Işık Yazılım Ltd. Şti. Fatura Numarasi: FT-2026-9371\nVKN: 2998008899 Duzenleme Tarihi: 23.05.2026\nMusteri: Yıldıztepe Eğitim Kurumları Vade Tarihi: 7 Temmuz 2026\nSipariş No: SP-2026-4115\nAlıcı VKN: 3935076749\nİrsaliye No: IR-2026-9305\nTeslim Tarihi: 18.05.2026\nKargo Firmasi: Şirinköy Gıda San. Tic. Ltd. Şti.\n▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯\nAciklama Adet Birim Fiyat Tutar\nDanışmanlık hizmeti M-42 2 121,90 TL 243,B0 TL\nDanışmanlık hizmeti R-83 ▯ 649,49 TL 1.94B,47 TL\nYazıcı kâğıdı P-24 5 762,41 TL 3.812,0S TL\nOfis sandalyesi T-45 5 164,1S TL ▯\nOfis sandalyesi P-97 5 740,4B TL 3.702,40 TL\nKargo K-73 9 30B,43 TL ▯ ▯\nBakim paketi R-59 5 662,33 TL ▯ TE\nKargo L-73 7 782,00 TL 5.474,00 TL\n▯ ▯ ▯ ▯ ▯\nÖnceki Dönem Bakiyesi 4.B08,03 TL\nKalemler Toplamı 22.0BB,99 TL\nİndirim 2.208,90 TL\nMatrah 19.BBO,09 TL\nKDV ▯ 643,69 TL\nKDV %20 2.6B8,6S TL\nToplam KDV 3.332,34 TL\nKDV Dahil Toplam 23.212,43 TL\nAlınan Ön Ödeme ▯ TL\nKalan Bakiye 17.409,32 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_14": {
+  "name": "invoice_14.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nNorthmoor Office Supplies Ltd\nTax ID 00-5586974\nDear The Copper Kettle Cafe, please find below your invoice FT-2026-8186, issued on 30 Aug\n2026. We kindly ask you to pay no later than 2026-10-14.\nDelivery Date: 2S Aug 2026\nOrder No: SP-2026-3195\nCarrier: Quillbridge Logistics B.V.\nCustomer Tax ID: 00-4669260\nDelivery Note: IR-2026-8562\nDescription Qty Unit Price Amount\nShipping M-30 8 $751.54 $6,012.32\nConsulting service P-71 4 $664.23 $2,656.92\nMaintenance plan P-28 7 $151.68 $1,061.76\nMaintenance plan R-26 6 $183.60 $1,101.60\nConsulting service T-56 3 $662.14 $1,9B6.42\nConsulting service M-92 5 $714.31 $3,571.SS\nSe ee ee\nPrevious Balance $3,909.10\nSum of Lines $16,390.S7\nDiscount $1,639.06\nTotal before VAT $14,751.51\nVAT 10% $0.00\nVAT 20% $2,950.30\nTotal VAT $2,950.30\nInvoice Total $17,701.81\nAdvance Payment $7,080.72\nRemaining Balance $10,621.09\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nNorthmoor Office Supplies Ltd\nTax ID 00-5586974\nDear The Copper Kettle Cafe, please find below your invoice FT-2026-8186, issued on 30 Aug\n2026. We kindly ask you to pay no later than 2026-10-14.\nDelivery Date: 2S Aug 2026\nOrder No: SP-2026-3195\nCarrier: Quillbridge Logistics B.V.\nCustomer Tax ID: 00-4669260\nDelivery Note: IR-2026-8562\nDescription Qty Unit Price Amount\nShipping M-30 8 $751.54 $6,012.32\nConsulting service P-71 4 $664.23 ▯\nMaintenance plan P-28 7 $151.68 $1,061.76\nMaintenance plan R-26 6 $183.60 $1,101.60\nConsulting service T-56 3 $662.14 $1,9B6.42\nConsulting service M-92 5 $714.31 $3,571.SS\n▯ ▯ ▯\nPrevious Balance $3,909.10\nSum of Lines $16,390.S7\nDiscount $1,639.06\nTotal before VAT $14,751.51\nVAT 10% $0.00\nVAT 20% ▯\nTotal VAT ▯\nInvoice Total $17,701.81\nAdvance Payment $7,080.72\nRemaining Balance $10,621.09\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_15": {
+  "name": "invoice_15.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nTarih: 15.05.2026\nSatıcı: Kuzey Işık Yazılım Ltd. Şti.\nMüşteri: Güneşli Kafe İşletmesi\nKargo Firması: Gümüşdere Lojistik Ltd. Şti.\nSipariş No: SP-2026-9149\nTeslim Tarihi: 08.05.2026\nİrsaliye No: IR-2026-9654\nAlıcı VKN: 2174032198\nAciklama Adet Birim Fiyat Tutar\nDanışmanlık hizmeti K-72 4 351,43 TL 1.405,72 TL\nKargo R-85 1 172,97 TL 172,97 TL\nDanismanlik hizmeti R-56 Tİ 194,37 TL 1.360,59 TL\nYazıcı kâğıdı M-60 2 123,13 TL 246,26 TL\nYazici kagidi R-55 9 66,68 TL 600,12 TL\nYazici kagidi L-14 9 794,87 TL 7.153,83 TL\nKargo L-75 2 236,32 11 472,64 TL\nBakım paketi K-12 6 201,97 TL 1.211,82 TL\ne e. e e ev\nÖnceki Dönem Bakiyesi 989,06 TL\nKalemler Toplamı 12.623,95 TL\nİndirim 631,20 TL\nMatrah 11.992,75 TL\nKDV %10 881,45 TL\nKDV %20 635,64 TL\nToplam KDV 1.517,09 TL\nGenel Toplam 13.509,84 TL\nAlinan On Odeme 3.377,46 TL\nKalan Bakiye 10.137238 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nTarih: 15.05.2026\nSatıcı: Kuzey Işık Yazılım Ltd. Şti.\nMüşteri: Güneşli Kafe İşletmesi\nKargo Firması: Gümüşdere Lojistik Ltd. Şti.\nSipariş No: SP-2026-9149\nTeslim Tarihi: 08.05.2026\nİrsaliye No: IR-2026-9654\nAlıcı VKN: 2174032198\nAciklama Adet Birim Fiyat Tutar\nDanışmanlık hizmeti K-72 4 351,43 TL 1.405,72 TL\nKargo R-85 ▯ 172,97 TL 172,97 TL\nDanismanlik hizmeti R-56 ▯ 194,37 TL 1.360,59 TL\nYazıcı kâğıdı M-60 2 123,13 ▯ 246,26 TL\nYazici kagidi R-55 9 66,68 TL 600,12 TL\nYazici kagidi L-14 9 794,87 TL 7.153,83 TL\nKargo L-75 2 236,32 ▯ ▯ TL\nBakım paketi K-12 6 201,97 TL 1.211,82 TL\n▯ ▯ ▯ ▯ ▯\nÖnceki Dönem Bakiyesi 989,06 TL\nKalemler Toplamı 12.623,95 TL\nİndirim 631,20 TL\nMatrah 11.992,75 TL\nKDV %10 881,45 TL\nKDV %20 635,64 TL\nToplam KDV 1.517,09 TL\nGenel Toplam 13.509,84 TL\nAlinan On Odeme 3.377,46 TL\nKalan Bakiye ▯ TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_16": {
+  "name": "invoice_16.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nSeller: Ouillbridge Logistics B.V. Invoice No: INV-2026-5462\nBill To: Oakline Engineering Ltd\nCustomer Tax ID: 00-6868874\nOrder No: SP-2026-3107\nDelivery Note: IR-2026-4869\nDelivery Date: 08 Apr 2026\nCarrier: Bluefinch Analytics GmbH\nDescription Qty Unit Price Amount\nPrinter paper M-26 2 $373.83 $747.66\nShipping K-32 9 $175.46 $1,579.14\nMaintenance plan T-93 8 $107.52 $860.16\nMaintenance plan K-95 8 $875.41 $7,003.28\nConsulting service R-46 2 $765.35 $1,530.70\nPrevious Balance $6,272.29\nSum of Lines $11,720.94\nDiscount $586.05\nNet Amount $11,134.89\nVAT 10% $377.15\nVAT 20% $1,472.68\nTotal VAT $1,849.83\nGrand Total $12,984.72\nAdvance Payment $3,246.18\nRemaining Balance $9,738.54\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nSeller: Ouillbridge Logistics B.V. Invoice No: INV-2026-5462\nBill To: Oakline Engineering Ltd\nCustomer Tax ID: 00-6868874\nOrder No: SP-2026-3107\nDelivery Note: IR-2026-4869\nDelivery Date: 08 Apr 2026\nCarrier: Bluefinch Analytics GmbH\nDescription Qty Unit Price Amount\nPrinter paper M-26 2 $373.83 $747.66\nShipping K-32 9 $175.46 $1,579.14\nMaintenance plan T-93 8 $107.52 $860.16\nMaintenance plan K-95 8 $875.41 $7,003.28\nConsulting service R-46 2 $765.35 $1,530.70\nPrevious Balance $6,272.29\nSum of Lines $11,720.94\nDiscount $586.05\nNet Amount $11,134.89\nVAT 10% $377.15\nVAT 20% $1,472.68\nTotal VAT $1,849.83\nGrand Total $12,984.72\nAdvance Payment $3,246.18\nRemaining Balance $9,738.54\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_17": {
+  "name": "invoice_17.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nÖztürkmen Ofis Sistemleri A.Ş.\nSayın Güneşli Kafe İşletmesi, 22.11.2026 tarihinde düzenlenen faturanız aşağıdadır.\nAlıcı VKN: 4761222438\nİrsaliye No: IR-2026-9489\nTeslim Tarihi: 20.11.2026\nSiparis No: SP-2026-1083\nKargo Firmasi: Kuzey Işık Yazılım Ltd. Sti.\nAçıklama Adet Birim Fiyat Tutar\nBakım paketi T-14 E 354,21 TL 354,21 TL\nBakim paketi M-66 if 260,61 TL 260,61 TL\nDanışmanlık hizmeti M-59 9 854,91 TL 7.694,19 TL\nBakım paketi P-46 3 62,58 TL 187,74 TL\nOfis sandalyesi T-74 4 145,20 TL 580,80 TL\nOfis sandalyesi R-49 5 134,29 TL 671,45 TL\nKargo T-56 2 784,87 TL 1.569,74 TL\nBakım paketi P-25 8 368,99 TL 2.951,92 TL\nKargo L-57 9 817,68 TL 7.359,12. TL\nÖnceki Dönem Bakiyesi 8.901,58 TL\nKalemler Toplamı 21.629,78 TL\nİndirim 1.081,49 TL\nKDV Hariç Tutar 20.548,29 TL\nKDV 9010 1.939,56 TL\nKDV %20 230,55 TL\nToplam KDV 2.170;11 TE\nGenel Toplam 22.718,40 TL\nAlınan Ön Ödeme 9.087,36 TL\nKalan Bakiye 13.631,04 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nÖztürkmen Ofis Sistemleri A.Ş.\nSayın Güneşli Kafe İşletmesi, 22.11.2026 tarihinde düzenlenen faturanız aşağıdadır.\nAlıcı VKN: 4761222438\nİrsaliye No: IR-2026-9489\nTeslim Tarihi: 20.11.2026\nSiparis No: SP-2026-1083\nKargo Firmasi: Kuzey Işık Yazılım Ltd. Sti.\nAçıklama Adet Birim Fiyat Tutar\nBakım paketi T-14 ▯ 354,21 TL 354,21 TL\nBakim paketi M-66 ▯ 260,61 TL 260,61 TL\nDanışmanlık hizmeti M-59 9 854,91 TL 7.694,19 TL\nBakım paketi P-46 3 62,58 TL 187,74 TL\nOfis sandalyesi T-74 4 145,20 TL 580,80 TL\nOfis sandalyesi R-49 5 134,29 TL 671,45 TL\nKargo T-56 2 784,87 TL 1.569,74 TL\nBakım paketi P-25 8 368,99 TL 2.951,92 TL\nKargo L-57 9 817,68 TL ▯ ▯\nÖnceki Dönem Bakiyesi 8.901,58 TL\nKalemler Toplamı 21.629,78 TL\nİndirim 1.081,49 TL\nKDV Hariç Tutar 20.548,29 TL\nKDV 9010 1.939,56 TL\nKDV %20 230,55 TL\nToplam KDV 2.170;11 TE\nGenel Toplam 22.718,40 TL\nAlınan Ön Ödeme 9.087,36 TL\nKalan Bakiye 13.631,04 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_18": {
+  "name": "invoice_18.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nInvoice #: INV-2026-8210\nIssued On: 7 October 2026\nPayment Due: 21 Nov 2026\nFrom: Bluefinch Analytics GmbH\nTax Reg. No: 00-8193506\nBill To: Fernhill Community College\nDelivery Date: S October 2026\nDelivery Note: IR-2026-7626\nCarrier: Quillbridge Logistics B.V.\nOrder No: SP-2026-2350\nCustomer Tax ID: 00-8640836\nDescription Qty Unit Price Amount\nShipping L-59 3 $291.66 $B74.98\nMaintenance plan K-79 4 $24.B9 $99.S6\nMaintenance plan L-54 9 $764.BS $6,8B3.6S\nOffice chair M-45 3 $741.17 $2,223.SI\nOffice chair K-83 9 $93.2B $466.40\nShipping K-96 7 $704.63 $4,932.41\nPrinter paper P-60 2 $S42.11 $1,0B4.22\nMaintenance plan M-91 1 $331.82 $331.B2\nPrinter paper R-54 3 $764.4S $2,293.3S\nOffice chair L-59 2 $6S6.62 $1,313.24\nOffice chair K-67 3 $BOS.78 $2,417.34\nConsulting service R-95 5 $36S.17 $1,B25.B5\nOffice chair R-31 4 $473.36 $1,B93.44\nPrinter paper L-63 2 $4B0.06 $960.12\nShipping L-18 6 $224.30 $1,34S.BO\nShipping K-74 2 $4S.73 $91.46\nPrinter paper R-68 4 $334.11 $1,336.44\nConsulting service M-39 5 $B47.7B $4,23B.90\nShipping L-77 3 $920.S4 $2,761.62\nMaintenance plan R-94 7 $731.96 $S,123.72\nConsulting service L-69 8 $702.4B $5,619.B4\nOffice chair M-98 7 $2B0.45 $1,963.1S\nMaintenance plan L-86 2 $26.14 $52.2B\nMaintenance plan P-45 2 $475.B6 $9SI.72\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nInvoice #: INV-2026-8210\nIssued On: 7 October 2026\nPayment Due: 21 Nov 2026\nFrom: Bluefinch Analytics GmbH\nTax Reg. No: 00-8193506\nBill To: Fernhill Community College\nDelivery Date: S October 2026\nDelivery Note: IR-2026-7626\nCarrier: Quillbridge Logistics B.V.\nOrder No: SP-2026-2350\nCustomer Tax ID: 00-8640836\nDescription Qty Unit Price Amount\nShipping L-59 3 $291.66 $B74.98\nMaintenance plan K-79 4 $24.B9 $99.S6\nMaintenance plan L-54 9 $764.BS $6,8B3.6S\nOffice chair M-45 3 $741.17 $2,223.SI\nOffice chair K-83 9 $93.2B $466.40\nShipping K-96 7 $704.63 $4,932.41\nPrinter paper P-60 2 $S42.11 $1,0B4.22\nMaintenance plan M-91 1 $331.82 $331.B2\nPrinter paper R-54 3 ▯ $2,293.3S\nOffice chair L-59 2 $6S6.62 $1,313.24\nOffice chair K-67 3 $BOS.78 $2,417.34\nConsulting service R-95 5 $36S.17 $1,B25.B5\nOffice chair R-31 4 $473.36 $1,B93.44\nPrinter paper L-63 2 $4B0.06 $960.12\nShipping L-18 6 $224.30 $1,34S.BO\nShipping K-74 2 $4S.73 $91.46\nPrinter paper R-68 4 $334.11 $1,336.44\nConsulting service M-39 5 $B47.7B $4,23B.90\nShipping L-77 3 $920.S4 $2,761.62\nMaintenance plan R-94 7 $731.96 $S,123.72\nConsulting service L-69 8 $702.4B $5,619.B4\nOffice chair M-98 7 $2B0.45 $1,963.1S\nMaintenance plan L-86 2 $26.14 $52.2B\nMaintenance plan P-45 2 $475.B6 $9SI.72\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   },
+   {
+    "number": 2,
+    "text": "Description Oty Unit Price Amount\nShipping R-65 1 $S22.40 $822.40\nPrinter paper R-66 2 $10S.06 $210.12\nOffice chair T-13 7 $120.21 $B41.47\ne Me in Gİ KK Na\nPrevious Balance $4,113.02\nSum of Lines $52,6SB.B1\nDiscount $2,632.94\nNet Amount $SO0,025.B7\nVAT 10% $2,91B.43\nVAT 20% $4,168.31\nTotal VAT $7,0B6.74\nInvoice Total $S7,112.61\nAdvance Payment $22,B4S.04\nRemaining Balance $34,267.S7\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "Description Oty Unit Price Amount\nShipping R-65 1 $S22.40 ▯\nPrinter paper R-66 2 $10S.06 $210.12\nOffice chair T-13 7 ▯ $B41.47\n▯ ▯ ▯ ▯ ▯ ▯\nPrevious Balance $4,113.02\nSum of Lines $52,6SB.B1\nDiscount $2,632.94\nNet Amount ▯\nVAT 10% $2,91B.43\nVAT 20% $4,168.31\nTotal VAT $7,0B6.74\nInvoice Total $S7,112.61\nAdvance Payment $22,B4S.04\nRemaining Balance $34,267.S7\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "invoice_19": {
+  "name": "invoice_19.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "FATURA\nSatıcı: Öztürkmen Ofis Sistemleri A.Ş. Fatura No: KS-2026-0354\nVKN: 9899878787 Düzenleme Tarihi: 15 Nisan 2026\nAlıcı: Yıldıztepe Eğitim Kurumları Vade: 15.05.2026\nKargo Firması: Gümüşdere Lojistik Ltd. Şti.\nİrsaliye No: IR-2026-2665\nAlıcı VKN: 0035845311\nTeslim Tarihi: 8 Nisan 2026\nSiparis No: SP-2026-2173\nESSE\nAciklama Adet Birim Fiyat Tutar\nKargo T-67 2 353,53 TL 707,06 TL\nYazici kagidi L-16 9 497,38 TL 4.476,42 TL\nOfis sandalyesi K-42 9 181,74 TL 1.635,66 TL\nOfis sandalyesi K-33 v4 607,33 TL 4.251,31 TL\nBakim paketi P-34 4 437,43 TL 1.749,72 TL\nKargo P-48 2 638,88 TL 1.277,76 TL\nYazici kagidi R-93 1 23,59 TL 23,59 TL\nSUE e a ee\nOnceki Dénem Bakiyesi 750,14 TL\nKalemler Toplami 14.121,52 TL\nindirim 1.412,15 TL\nKDV Hariç Tutar 12.709,37 TL\nKDV 610 1.047,70TL\nKDV %20 446,47 TL\nToplam KDV 1.494,17 TL\nGenel Toplam 14.293,54 TL\nAlınan Ön Ödeme 5.717,42 11\nKalan Bakiye 8.576,12 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "FATURA\nSatıcı: Öztürkmen Ofis Sistemleri A.Ş. Fatura No: KS-2026-0354\nVKN: 9899878787 Düzenleme Tarihi: 15 Nisan 2026\nAlıcı: Yıldıztepe Eğitim Kurumları Vade: 15.05.2026\nKargo Firması: Gümüşdere Lojistik Ltd. Şti.\nİrsaliye No: IR-2026-2665\nAlıcı VKN: 0035845311\nTeslim Tarihi: 8 Nisan 2026\nSiparis No: SP-2026-2173\n▯\nAciklama Adet Birim Fiyat Tutar\nKargo T-67 2 ▯ ▯ 707,06 TL\nYazici kagidi L-16 9 497,38 TL 4.476,42 TL\nOfis sandalyesi K-42 9 181,74 TL 1.635,66 TL\nOfis sandalyesi K-33 ▯ 607,33 TL 4.251,31 TL\nBakim paketi P-34 4 437,43 TL 1.749,72 TL\nKargo P-48 2 638,88 TL 1.277,76 TL\nYazici kagidi R-93 1 23,59 TL 23,59 TL\n▯ ▯ ▯ ▯\nOnceki Dénem Bakiyesi 750,14 TL\nKalemler Toplami 14.121,52 TL\nindirim 1.412,15 TL\nKDV Hariç Tutar 12.709,37 TL\nKDV 610 1.047,70TL\nKDV %20 446,47 TL\nToplam KDV 1.494,17 TL\nGenel Toplam 14.293,54 TL\nAlınan Ön Ödeme ▯ ▯\nKalan Bakiye 8.576,12 TL\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "invoice_20": {
+  "name": "invoice_20.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INVOICE\nBluefinch Analytics GmbH\nDear The Copper Kettle Cafe, please find below your invoice A-2026-7359.\nDelivery Note: IR-2026-9984\nOrder No: SP-2026-6672\nDelivery Date: 27 August 2026\nCarrier: Harrowgate Print Works Ltd\nCustomer Tax ID: 00-8017423\nDescription Oty Unit Price Amount\nShipping P-78 3 €344.00 €1,032.00\nOffice chair K-38 9 €448.64 €4,037.76\nConsulting service T-33 2 €292.85 €585.70\nMaintenance plan M-87 1 €934.99 €934.99\nConsulting service P-67 a €587.13 €587.13\nShipping T-98 3 €41.54 €124.62\nShipping L-97 6 €495.54 €2,973.24\nShipping L-71 4 €270.91 €1,083.64\nOffice chair K-25 1 €573.41 €573.41\nPrinter paper R-19 5 €357.47 €1,787.35\nOffice chair L-27 2 €97.98 €195.96\nMaintenance plan L-75 4 €368.80 €1,475.20\nPrinter paper R-35 ik €941.80 €941.80\nOffice chair K-97 3 €483.41 €1,450.23\nShipping L-20 6 €896.40 €5,378.40\nShipping R-58 9 €628.92 €5,660.28\nShipping K-55 3 €391.91 €1,175.73\nShipping M-27 6 €619.88 €3,719.28\nShipping P-77 6 €440.41 €2,642.46\nConsulting service M-22 6 €172.69 €1,036.14\nShipping R-11 6 €553.07 €3,318.42\nMaintenance plan K-24 8 €504.12 €4,032.96\nOffice chair K-52 7 €399.80 €2,798.60\nOffice chair K-28 8 €159.74 €1,277.92\nMaintenance plan M-73 9 €929.90 €8,369.10\nConsulting service P-18 4 €919.79 €3,679.16\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INVOICE\nBluefinch Analytics GmbH\nDear The Copper Kettle Cafe, please find below your invoice A-2026-7359.\nDelivery Note: IR-2026-9984\nOrder No: SP-2026-6672\nDelivery Date: 27 August 2026\nCarrier: Harrowgate Print Works Ltd\nCustomer Tax ID: 00-8017423\nDescription Oty Unit Price Amount\nShipping P-78 3 €344.00 €1,032.00\nOffice chair K-38 9 €448.64 €4,037.76\nConsulting service T-33 2 €292.85 €585.70\nMaintenance plan M-87 1 €934.99 €934.99\nConsulting service P-67 ▯ €587.13 €587.13\nShipping T-98 3 €41.54 €124.62\nShipping L-97 6 €495.54 €2,973.24\nShipping L-71 4 €270.91 €1,083.64\nOffice chair K-25 ▯ €573.41 €573.41\nPrinter paper R-19 5 €357.47 €1,787.35\nOffice chair L-27 2 €97.98 €195.96\nMaintenance plan L-75 4 €368.80 €1,475.20\nPrinter paper R-35 ▯ €941.80 €941.80\nOffice chair K-97 3 €483.41 €1,450.23\nShipping L-20 6 €896.40 €5,378.40\nShipping R-58 9 €628.92 €5,660.28\nShipping K-55 3 €391.91 €1,175.73\nShipping M-27 6 €619.88 €3,719.28\nShipping P-77 6 €440.41 €2,642.46\nConsulting service M-22 6 €172.69 €1,036.14\nShipping R-11 6 €553.07 €3,318.42\nMaintenance plan K-24 8 €504.12 €4,032.96\nOffice chair K-52 ▯ €399.80 €2,798.60\nOffice chair K-28 8 €159.74 €1,277.92\nMaintenance plan M-73 9 €929.90 €8,369.10\nConsulting service P-18 4 €919.79 €3,679.16\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   },
+   {
+    "number": 2,
+    "text": "Previous Balance €4,145.78\nSum of Lines €60,871.48\nDiscount €3,043.57\nTotal before VAT €57,827.91\nVAT 10% €2,302.34\nVAT 20% €6,960.91\nTotal VAT €9,263.25\nInvoice Total €67,091.16\nAdvance Payment €16,772.79\nRemaining Balance €50,318.37\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "Previous Balance €4,145.78\nSum of Lines €60,871.48\nDiscount €3,043.57\nTotal before VAT €57,827.91\nVAT 10% €2,302.34\nVAT 20% €6,960.91\nTotal VAT €9,263.25\nInvoice Total €67,091.16\nAdvance Payment €16,772.79\nRemaining Balance €50,318.37\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "form_01": {
+  "name": "form_01.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "STAJ BAŞVURU FORMU\nKişisel Bilgiler\nAd Soyad: Mert Şahinoğlu\nDoğum Tarihi: 8 Aralık 2004\nE-posta: mert.sahinoglu@example.com\nCep Telefonu: 0500 000 45 47\nEgitim\nÖğrenim Gördüğü Kurum: Mavişehir Teknik Üniversitesi\nBölüm: Bilgisayar Mühendisliği\nAGNO (4,00 üzerinden): 2,70\nBaşvuru\nBaşvuru Yapılan Program: Yapay Zekâ Stajyeri\nİşe Başlayabileceği Tarih: 30 Haziran 2027\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "STAJ BAŞVURU FORMU\nKişisel Bilgiler\nAd Soyad: Mert Şahinoğlu\nDoğum Tarihi: 8 Aralık 2004\nE-posta: mert.sahinoglu@example.com\nCep Telefonu: 0500 000 45 47\nEgitim\nÖğrenim Gördüğü Kurum: Mavişehir Teknik Üniversitesi\nBölüm: Bilgisayar Mühendisliği\nAGNO (4,00 üzerinden): 2,70\nBaşvuru\nBaşvuru Yapılan Program: Yapay Zekâ Stajyeri\nİşe Başlayabileceği Tarih: 30 Haziran 2027\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "form_02": {
+  "name": "form_02.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INTERNSHIP APPLICATION FORM\nPersonal Details\nFull Name: Amelia Rowntree\nDate of Birth: 22 February 2002\nE-mail: amelia.rowntree@example.com\nContact Number: 020 7946 0768\nEducation\nUniversity: Eastvale University\nField of Study: Statistics\nGPA (out of 4.00): 2.97\nApplication\nProgramme: Software Engineering Intern\nPreferred Start Date: 20 May 2027\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INTERNSHIP APPLICATION FORM\nPersonal Details\nFull Name: Amelia Rowntree\nDate of Birth: 22 February 2002\nE-mail: amelia.rowntree@example.com\nContact Number: 020 7946 0768\nEducation\nUniversity: Eastvale University\nField of Study: Statistics\nGPA (out of 4.00): 2.97\nApplication\nProgramme: Software Engineering Intern\nPreferred Start Date: 20 May 2027\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "form_03": {
+  "name": "form_03.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "STAJ BAŞVURU FORMU\nReferans\nReferans Kişi: Mert Şahinoğlu\nReferans E-posta: mert.sahinoglu@example.com\nReferans Telefon: 0500 000 70 58\nKisisel Bilgiler\nAd Soyad: İrem Güngörmez\nDoğum Tarihi: 04.08.2005\nE-posta: irem.gungormez©example.com\nCep Telefonu: 0500 000 63 56\nAcil Durumda Aranacak Kişi: (Ozan Kılıçarslan\nAcil Durum Telefonu: 0500 000 73 14\nEgitim\nDeğişim Dönemi Üniversitesi: Kavaklı Üniversitesi\nLise Diploma Notu (100 üzerinden): 70,53\nÜniversite: Akçadere Üniversitesi\nBölüm: Bilgisayar Mühendisliği\nNot Ortalaması (4 üzerinden): 3,72\nBaşvuru\nBaşvurulan Pozisyon: Mobil Uygulama Stajyeri\nBaşlangıç Tarihi: 25 Haziran 2027\nÖnceki Staj: Yapay Zekâ Stajyeri\nMüsaitlik Bitişi: 23 Eylül 2027\nFormun Doldurulduğu Tarih: 12.11.2026\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "STAJ BAŞVURU FORMU\nReferans\nReferans Kişi: Mert Şahinoğlu\nReferans E-posta: mert.sahinoglu@example.com\nReferans Telefon: 0500 000 70 58\nKisisel Bilgiler\nAd Soyad: İrem Güngörmez\nDoğum Tarihi: 04.08.2005\nE-posta: irem.gungormez©example.com\nCep Telefonu: 0500 000 63 56\nAcil Durumda Aranacak Kişi: ▯ Kılıçarslan\nAcil Durum Telefonu: 0500 000 73 14\nEgitim\nDeğişim Dönemi Üniversitesi: Kavaklı Üniversitesi\nLise Diploma Notu (100 üzerinden): 70,53\nÜniversite: Akçadere Üniversitesi\nBölüm: Bilgisayar Mühendisliği\nNot Ortalaması (4 üzerinden): 3,72\nBaşvuru\nBaşvurulan Pozisyon: Mobil Uygulama Stajyeri\nBaşlangıç Tarihi: 25 Haziran 2027\nÖnceki Staj: Yapay Zekâ Stajyeri\nMüsaitlik Bitişi: 23 Eylül 2027\nFormun Doldurulduğu Tarih: 12.11.2026\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "form_04": {
+  "name": "form_04.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INTERNSHIP APPLICATION FORM\nPersonal Details\nFull Name: Amelia Rowntree\nDate of Birth: 10 January 2003\nE-mail: amelia.rowntree@example.com\nContact Number: 020 7946 0866\nEmergency Contact: Nora Ashby\nEmergency Phone: 020 7946 0547\nEducation\nExchange Semester At: Eastvale University\nSchool Grade (out of 100): 72.67\nHome Institution: Marlow Institute of Technology\nField of Study: Computer Science\nGPA (out of 4.00): 3.90\nApplication\nPrevious Internship: Software Engineering Intern\nAvailable Until: 12 July 2027\nForm Completed On: 1 December 2026\nProgramme: Machine Learning Intern\nPreferred Start Date: 13 April 2027\nReferee\nReferee Name: Lukas Vandermeer\nReferee E-mail: lukas. vandermeer@example.com\nReferee Phone: 020 7946 0029\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INTERNSHIP APPLICATION FORM\nPersonal Details\nFull Name: Amelia Rowntree\nDate of Birth: 10 January 2003\nE-mail: amelia.rowntree@example.com\nContact Number: 020 7946 0866\nEmergency Contact: Nora Ashby\nEmergency Phone: 020 7946 0547\nEducation\nExchange Semester At: Eastvale University\nSchool Grade (out of 100): 72.67\nHome Institution: Marlow Institute of Technology\nField of Study: Computer Science\nGPA (out of 4.00): 3.90\nApplication\nPrevious Internship: Software Engineering Intern\nAvailable Until: 12 July 2027\nForm Completed On: 1 December 2026\nProgramme: Machine Learning Intern\nPreferred Start Date: 13 April 2027\nReferee\nReferee Name: Lukas Vandermeer\nReferee E-mail: lukas. vandermeer@example.com\nReferee Phone: 020 7946 0029\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "form_05": {
+  "name": "form_05.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "STAJ BAŞVURU FORMU\nKişisel Bilgiler\nAd Soyad: Elif Çağlayan\nDoğum Tarihi: 25.05.2003\nE-posta: elif.caglayan@example.com\nCep Telefonu: 0500 000 67 35\nAcil Durumda Aranacak Kişi: Duygu Işıkhan\nAcil Durum Telefonu: 0500 000 29 06\nEğitim\nDeğişim Dönemi Üniversitesi: Akçadere Üniversitesi\nLise Diploma Notu (100 üzerinden): 92,15\nÖğrenim Gördüğü Kurum: Kavaklı Üniversitesi\nBölüm: Bilgisayar Mühendisliği\nAGNO (4,00 üzerinden): 355\nBaşvuru\nBaşvuru Yapılan Program: Mobil Uygulama Stajyeri\nise Baslayabilecegi Tarih: 1 Mayis 2027\nOnceki Staj: Veri Analizi Stajyeri\nMüsaitlik Bitişi: 30 Temmuz 2027\nFormun Doldurulduğu Tarih: 20.11.2026\nReferans\nReferans Kişi: İrem Güngörmez\nReferans E-posta: irem.gungormez@example.com\nReferans Telefon: 0500 000 30 33\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "STAJ BAŞVURU FORMU\nKişisel Bilgiler\nAd Soyad: Elif Çağlayan\nDoğum Tarihi: 25.05.2003\nE-posta: elif.caglayan@example.com\nCep Telefonu: 0500 000 67 35\nAcil Durumda Aranacak Kişi: Duygu Işıkhan\nAcil Durum Telefonu: 0500 000 29 06\nEğitim\nDeğişim Dönemi Üniversitesi: Akçadere Üniversitesi\nLise Diploma Notu (100 üzerinden): 92,15\nÖğrenim Gördüğü Kurum: Kavaklı Üniversitesi\nBölüm: Bilgisayar Mühendisliği\nAGNO (4,00 üzerinden): 355\nBaşvuru\nBaşvuru Yapılan Program: Mobil Uygulama Stajyeri\nise Baslayabilecegi Tarih: 1 Mayis 2027\nOnceki Staj: Veri Analizi Stajyeri\nMüsaitlik Bitişi: 30 Temmuz 2027\nFormun Doldurulduğu Tarih: 20.11.2026\nReferans\nReferans Kişi: İrem Güngörmez\nReferans E-posta: irem.gungormez@example.com\nReferans Telefon: 0500 000 30 33\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "form_06": {
+  "name": "form_06.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INTERNSHIP APPLICATION FORM\nReferee\nReferee Name: Nora Ashby\nReferee E-mail: nora.ashby@example.com\nReferee Phone: 020 7946 0281\nPersonal Details\nApplicant: Lukas Vandermeer\nDate of Birth: Ol Mar 2002\nE-mail: lukas.vandermeer@example.com\nPhone: 020 7946 0473\nEmergency Contact: Jonas Feldmann\nEmergency Phone: 020 7946 0635\nEducation\nHome Institution: Eastvale University\nDepartment: Statistics\nGPA (out of 4.00): 3.B6\nExchange Semester At: Marlow Institute of Technology\nSchool Grade (out of 100): B3.9S\nApplication\nPosition Applied For: Machine Learning Intern\nPreferred Start Date: 2027-02-12\nPrevious Internship: Software Engineering Intern\nAvailable Until: 2027-05-13\nForm Completed On: 22 Nov 2026\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INTERNSHIP APPLICATION FORM\nReferee\nReferee Name: Nora Ashby\nReferee E-mail: nora.ashby@example.com\nReferee Phone: 020 7946 0281\nPersonal Details\nApplicant: Lukas Vandermeer\nDate of Birth: Ol Mar 2002\nE-mail: lukas.vandermeer@example.com\nPhone: 020 7946 0473\nEmergency Contact: Jonas Feldmann\nEmergency Phone: 020 7946 0635\nEducation\nHome Institution: Eastvale University\nDepartment: Statistics\nGPA (out of 4.00): 3.B6\nExchange Semester At: Marlow Institute of Technology\nSchool Grade (out of 100): B3.9S\nApplication\nPosition Applied For: Machine Learning Intern\nPreferred Start Date: 2027-02-12\nPrevious Internship: Software Engineering Intern\nAvailable Until: 2027-05-13\nForm Completed On: 22 Nov 2026\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "form_07": {
+  "name": "form_07.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "STAJ BAŞVURU FORMU\nReferans\nReferans Kişi: Elif Çağlayan\nReferans E-posta: elif.caglayan@example.com\nReferans Telefon: 0500 000 25 51\nKisisel Bilgiler\nAdayin Adi Soyadi: Ozan Kılıçarslan\nDogum Tarihi: 25.04.2005\nE-posta: ozan.kilicarslan@example.com\nTelefon: 0500 000 71 62\nAcil Durumda Aranacak Kişi: (İrem Güngörmez\nAcil Durum Telefonu: 0500 000 96 39\nEğitim\nDeğişim Dönemi Üniversitesi: Akçadere Üniversitesi\nLise Diploma Notu (100 üzerinden): 80,B9\nOgrenim Gordugu Kurum: Kavaklı Üniversitesi\nBolum: İstatistik\nNot Ortalamasi (4 uzerinden): 3,SS\nBaşvuru\nBasvuru Yapilan Program: Mobil Uygulama Stajyeri\nBaslangic Tarihi: 01.04.2027\nÖnceki Staj: Veri Analizi Stajyeri\nMüsaitlik Bitişi: 30.06.2027\nFormun Doldurulduğu Tarih: o 13.12.2026\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "STAJ BAŞVURU FORMU\nReferans\nReferans Kişi: Elif Çağlayan\nReferans E-posta: elif.caglayan@example.com\nReferans Telefon: 0500 000 25 51\nKisisel Bilgiler\nAdayin Adi Soyadi: Ozan Kılıçarslan\nDogum Tarihi: 25.04.2005\nE-posta: ozan.kilicarslan@example.com\nTelefon: 0500 000 71 62\nAcil Durumda Aranacak Kişi: (İrem Güngörmez\nAcil Durum Telefonu: 0500 000 96 39\nEğitim\nDeğişim Dönemi Üniversitesi: Akçadere Üniversitesi\nLise Diploma Notu (100 üzerinden): 80,B9\nOgrenim Gordugu Kurum: Kavaklı Üniversitesi\nBolum: İstatistik\nNot Ortalamasi (4 uzerinden): 3,SS\nBaşvuru\nBasvuru Yapilan Program: Mobil Uygulama Stajyeri\nBaslangic Tarihi: 01.04.2027\nÖnceki Staj: Veri Analizi Stajyeri\nMüsaitlik Bitişi: 30.06.2027\nFormun Doldurulduğu Tarih: ▯ 13.12.2026\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "form_08": {
+  "name": "form_08.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INTERNSHIP APPLICATION FORM\nReferee\nReferee Name: Jonas Feldmann\nReferee E-mail: jonas.feldmann@example.com\nReferee Phone: 020 7946 0667\nPersonal Details\nApplicant: Nora Ashby\nDate of Birth: -\nE-mail: nora.ashby@example.com\nContact Number: -\nEmergency Contact: Amelia Rowntree\nEmergency Phone: 020 7946 0550\nEducation\nExchange Semester At: Eastvale University\nSchool Grade (out of 100): 87.61\nUniversity: Marlow Institute of Technology\nDepartment: Statistics\nGPA (out of 4.00): -\nApplication\nProgramme: Data Analysis Intern\nPreferred Start Date: 20 Apr 2027\nPrevious Internship: Software Engineering Intern\nAvailable Until: 19 Jul 2027\nForm Completed On: 12 December 2026\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INTERNSHIP APPLICATION FORM\nReferee\nReferee Name: Jonas Feldmann\nReferee E-mail: jonas.feldmann@example.com\nReferee Phone: 020 7946 0667\nPersonal Details\nApplicant: Nora Ashby\nDate of Birth: -\nE-mail: nora.ashby@example.com\nContact Number: -\nEmergency Contact: Amelia Rowntree\nEmergency Phone: 020 7946 0550\nEducation\nExchange Semester At: Eastvale University\nSchool Grade (out of 100): 87.61\nUniversity: Marlow Institute of Technology\nDepartment: Statistics\nGPA (out of 4.00): -\nApplication\nProgramme: Data Analysis Intern\nPreferred Start Date: 20 Apr 2027\nPrevious Internship: Software Engineering Intern\nAvailable Until: 19 Jul 2027\nForm Completed On: 12 December 2026\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ },
+ "form_09": {
+  "name": "form_09.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "STAJ BAŞVURU FORMU\nKişisel Bilgiler\nAd Soyad: Elif Çağlayan\nDoğum Tarihi: -\nE-posta: elif.caglayan@example.com\nCep Telefonu: -\nAcil Durumda Aranacak Kisi: Duygu Isikhan\nAcil Durum Telefonu: 0500 000 30 70\nEgitim\nÖğrenim Gördüğü Kurum: Akçadere Üniversitesi\nBölüm: İstatistik\nAGNO (4,00 üzerinden): -\nDeğişim Dönemi Üniversitesi: Mavişehir Teknik Üniversitesi\nLise Diploma Notu (100 üzerinden): 85,04\nBaşvuru\nÖnceki Staj: Yapay Zekâ Stajyeri\nMüsaitlik Bitişi: 4 Temmuz 2027\nFormun Dolduruldugu Tarih: 25 Kasım 2026\nBaşvurulan Pozisyon: Veri Analizi Stajyeri\nİşe Başlayabileceği Tarih: 6 Mart 2027\nReferans\nReferans Kişi: İrem Güngörmez\nReferans E-posta: irem.gungormez©example.com\nReferans Telefon: 0500 000 69 87\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir.",
+    "clear_text": "STAJ BAŞVURU FORMU\nKişisel Bilgiler\nAd Soyad: Elif Çağlayan\nDoğum Tarihi: ▯\nE-posta: elif.caglayan@example.com\nCep Telefonu: -\nAcil Durumda Aranacak Kisi: Duygu Isikhan\nAcil Durum Telefonu: 0500 000 30 70\nEgitim\nÖğrenim Gördüğü Kurum: Akçadere Üniversitesi\nBölüm: İstatistik\nAGNO (4,00 üzerinden): -\nDeğişim Dönemi Üniversitesi: Mavişehir Teknik Üniversitesi\nLise Diploma Notu (100 üzerinden): 85,04\nBaşvuru\nÖnceki Staj: Yapay Zekâ Stajyeri\nMüsaitlik Bitişi: 4 Temmuz 2027\nFormun Dolduruldugu Tarih: 25 Kasım 2026\nBaşvurulan Pozisyon: Veri Analizi Stajyeri\nİşe Başlayabileceği Tarih: 6 Mart 2027\nReferans\nReferans Kişi: İrem Güngörmez\nReferans E-posta: irem.gungormez©example.com\nReferans Telefon: 0500 000 69 87\nSENTETİK ÖRNEK - Test amacıyla üretilmiştir, gerçek bir belge değildir."
+   }
+  ]
+ },
+ "form_10": {
+  "name": "form_10.pdf",
+  "pages": [
+   {
+    "number": 1,
+    "text": "INTERNSHIP APPLICATION FORM\nPersonal Details\nApplicant: Jonas Feldmann\nDate of Birth: -\nE-mail: jonas.feldmann@example.com\nContact Number: -\nEmergency Contact: Clara Whitcombe\nEmergency Phone: 020 7946 0278\nEducation\nExchange Semester At: Ridgemoor College\nSchool Grade (out of 100): 82.29\nHome Institution: Eastvale University\nField of Study: Statistics\nGPA (out of 4.00): -\nApplication\nPrevious Internship: Machine Learning Intern\nAvailable Until: 2027-09-27\nForm Completed On: 14 December 2026\nPosition Applied For: Software Engineering Intern\nAvailable From: 2027-05-30\nReferee\nReferee Name: Lukas Vandermeer\nReferee E-mail: lukas. vandermeer@example.com\nReferee Phone: 020 7946 0274\nSYNTHETIC SAMPLE - Generated for testing, not a real document.",
+    "clear_text": "INTERNSHIP APPLICATION FORM\nPersonal Details\nApplicant: Jonas Feldmann\nDate of Birth: -\nE-mail: jonas.feldmann@example.com\nContact Number: -\nEmergency Contact: Clara Whitcombe\nEmergency Phone: 020 7946 0278\nEducation\nExchange Semester At: Ridgemoor College\nSchool Grade (out of 100): 82.29\nHome Institution: Eastvale University\nField of Study: Statistics\nGPA (out of 4.00): -\nApplication\nPrevious Internship: Machine Learning Intern\nAvailable Until: 2027-09-27\nForm Completed On: 14 December 2026\nPosition Applied For: Software Engineering Intern\nAvailable From: 2027-05-30\nReferee\nReferee Name: Lukas Vandermeer\nReferee E-mail: lukas. vandermeer@example.com\nReferee Phone: 020 7946 0274\nSYNTHETIC SAMPLE - Generated for testing, not a real document."
+   }
+  ]
+ }
+}

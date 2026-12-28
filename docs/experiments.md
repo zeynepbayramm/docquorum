@@ -60,7 +60,7 @@ Written before the 30 evaluation documents were given to any model.
 
 ## 28 December 2026: final run
 
-Thirty documents, run once, following the plan above. The table is in the [README](../README.md#results) and the details are in [results](results).
+Thirty documents, run once, following the plan above. The table is in the [README](../README.md#the-numbers) and the details are in [results](results).
 
 **Answers to the two questions**
 
@@ -81,3 +81,32 @@ llama-server, which runs gpt-oss:20b inside Ollama, crashed on three calls. The 
 
 - Is a single agent with the text lookup, but without other agents, enough to flag its few mistakes?
 - Does the picture change on real scans, where even the larger models fail more often?
+
+## 29 December 2026: a second look at the final run
+
+F1 treats a wrong answer and a missing answer almost alike. Separating them changes how one result reads:
+
+| Larger models | Precision | Recall |
+|---|---|---|
+| Agent A | 0.989 | 0.989 |
+| Agent C, quotes first | 1.000 | 0.825 |
+
+Agent C found fewer values, but every value it returned was correct. The earlier conclusion, that asking for evidence first "hurt", was too simple. It made the agent more cautious. Where a wrong value costs more than a missing one, that can be the better choice. With zero errors in 222 answers, the true error rate could still be somewhat above one percent.
+
+These numbers come from the published results. Nothing was run again.
+
+## Plan for the scanned documents
+
+Written before any model has seen the scans.
+
+**Question.** On clean documents, the best single agent makes three mistakes in 30 documents, so combining agents has almost nothing to correct. Does combining start to pay off when documents get worse and single agents fail more often?
+
+**Material.** The same 30 documents, printed to pictures, damaged and read back with Tesseract. "Good" is a decent office scan. "Poor" is a pale, noisy one at 140 dpi. The strength of "poor" was set on the development documents, where about 88% of the values were still readable in the recognised text. On the 30 evaluation documents, 263 of 269 values are readable in the good scans and 248 in the poor ones. A value that text recognition destroyed can only be found if a model guesses it from the context.
+
+**Comparisons.** As before: every strategy against agent A in the standard team and against agent C in the small team. The main comparisons are `majority` and `weighted` in the standard team on the poor scans.
+
+**Expectation.** The lead of the strategies over agent A should grow from digital to good to poor. If it does not, the conclusion from the clean documents stands on firmer ground.
+
+**Frozen.** Prompts, field descriptions, weights and models are unchanged. New are only the measures. The set is run once, and calls that crash are counted as fallbacks in the table.
+
+**A weakness known in advance.** The documents are the same ones that were already analysed. No prompt was changed because of them, but this is not a fresh sample.
