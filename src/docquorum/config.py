@@ -1,6 +1,7 @@
 """Application settings, read from environment variables or a .env file."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -19,6 +20,7 @@ class Settings(BaseSettings):
     extractor_a_model: str = "ollama_chat/qwen3.5:9b"
     extractor_b_model: str = "ollama_chat/gemma4:e4b-it-q4_K_M"
     extractor_c_model: str = "ollama_chat/qwen3.5:9b"
+    extractor_c_style: Literal["direct", "evidence_first"] = "evidence_first"
     # The judge belongs to a third family so it does not favour its own relatives.
     judge_model: str = "ollama_chat/gpt-oss:20b"
     verifier_model: str = "ollama_chat/gpt-oss:20b"

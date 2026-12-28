@@ -24,6 +24,8 @@ Rules:
 - Write dates as YYYY-MM-DD.
 - Write amounts as plain JSON numbers. Turkish documents use a dot for thousands and a
   comma for decimals, so 1.250,50 becomes 1250.50. English documents do the opposite.
+- Some documents were scanned, and digits may look like letters: O for 0, l for 1, S for 5,
+  B for 8. Write the digit that is meant.
 - Report amounts as printed, even if they do not add up.
 - Similar values can appear for other purposes. Check that a value really belongs to the
   field you are filling in.
@@ -111,7 +113,7 @@ def build_extractors(settings: Settings) -> list[Extractor]:
     return [
         Extractor("A", settings.extractor_a_model, PromptStyle.DIRECT),
         Extractor("B", settings.extractor_b_model, PromptStyle.DIRECT),
-        Extractor("C", settings.extractor_c_model, PromptStyle.EVIDENCE_FIRST),
+        Extractor("C", settings.extractor_c_model, PromptStyle(settings.extractor_c_style)),
     ]
 
 

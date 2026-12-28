@@ -51,5 +51,18 @@ def test_full_run_with_a_fake_model(monkeypatch):
         "weighted",
         "oracle",
     ]
-    assert all(len(entries) == 9 for entries in scores.values())
+    assert all(len(entries) == 12 for entries in scores.values())
     assert "baseline" in run_eval.table(scores)
+
+
+def test_difficulty_table_counts_combined_challenges():
+    good, bad = run_eval.Score(correct=1), run_eval.Score(missed=1)
+    text = run_eval.by_difficulty({"x": [good, bad, good]}, [None, "long+noise", "long"])
+    assert "easy (1) | long (2) | noise (1)" in text
+    assert "| x | 1.000 | 0.667 | 0.000 |" in text
+
+
+def test_every_team_is_a_valid_configuration():
+    for team in run_eval.TEAMS.values():
+        settings = Settings(_env_file=None, **team)
+        assert all(getattr(settings, name) == value for name, value in team.items())

@@ -3,8 +3,9 @@
 Usage:
     python evaluation/run_eval.py --set dev_dataset   # while changing prompts
     python evaluation/run_eval.py                     # the final 30 documents
+    python evaluation/run_eval.py --team small        # three small models instead
 
-Writes evaluation/results/<set>.json and <set>.md. Model answers are cached, so a second
+Writes evaluation/results/<set>-<team>.json and .md. Model answers are cached, so a second
 run is instant and uses exactly the same agent outputs.
 """
 
@@ -29,6 +30,21 @@ from docquorum.schemas import DocumentType
 
 HERE = Path(__file__).parent
 RESAMPLES = 2000
+
+# The small team asks whether several small models can replace a larger one. Its members
+# come from three model families, and it uses no larger model anywhere, not even as
+# verifier or judge, because that would hand the work back to the large model.
+TEAMS: dict[str, dict[str, str]] = {
+    "standard": {},
+    "small": {
+        "extractor_a_model": "ollama_chat/qwen3.5:2b",
+        "extractor_b_model": "ollama_chat/gemma4:e2b",
+        "extractor_c_model": "ollama_chat/ministral-3:3b",
+        "extractor_c_style": "direct",
+        "verifier_model": "ollama_chat/gemma4:e2b",
+        "judge_model": "ollama_chat/gemma4:e2b",
+    },
+}
 
 
 class Score(BaseModel):
@@ -175,16 +191,37 @@ def table(scores: dict[str, list[Score]]) -> str:
     return "\n".join(lines)
 
 
+def by_difficulty(scores: dict[str, list[Score]], challenges: list[str | None]) -> str:
+    """F1 for each kind of difficulty. A document can count in several columns."""
+    kinds = ["easy", *sorted({kind for c in challenges if c for kind in c.split("+")})]
+    groups = {
+        kind: [i for i, c in enumerate(challenges) if kind in (c or "easy").split("+")]
+        for kind in kinds
+    }
+    groups = {kind: members for kind, members in groups.items() if members}
+    lines = [
+        "| System | " + " | ".join(f"{kind} ({len(m)})" for kind, m in groups.items()) + " |",
+        "|---" * (len(groups) + 1) + "|",
+    ]
+    for system, entries in scores.items():
+        cells = [f"{f1([entries[i] for i in members]):.3f}" for members in groups.values()]
+        lines.append(f"| {system} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--set", choices=["dataset", "dev_dataset"], default="dataset")
-    name = parser.parse_args().set
+    parser.add_argument("--team", choices=list(TEAMS), default="standard")
+    arguments = parser.parse_args()
+    name = arguments.set
 
-    settings = Settings()
+    settings = Settings(**TEAMS[arguments.team])
     scores = evaluate(name, settings)
     labels = json.loads((HERE / name / "labels.json").read_text(encoding="utf-8"))
-    report = table(scores)
+    challenges = [label["challenge"] for label in labels]
+    report = f"{table(scores)}\n\nField F1 by difficulty:\n\n{by_difficulty(scores, challenges)}"
 
     results = HERE / "results"
     results.mkdir(exist_ok=True)
@@ -198,10 +235,12 @@ def main() -> None:
             for system, entries in scores.items()
         },
     }
-    (results / f"{name}.json").write_text(
+    (results / f"{name}-{arguments.team}.json").write_text(
         json.dumps(details, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
-    (results / f"{name}.md").write_text(report + "\n", encoding="utf-8", newline="\n")
+    (results / f"{name}-{arguments.team}.md").write_text(
+        report + "\n", encoding="utf-8", newline="\n"
+    )
 
     print(f"\n{report}\n")
     for system, entries in scores.items():
