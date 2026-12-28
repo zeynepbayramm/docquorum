@@ -1,4 +1,4 @@
-"""Command line entry point: `docquorum check` and `docquorum read FILE`."""
+"""Command line entry point: `docquorum check`, `read` and `extract`."""
 
 import argparse
 import sys
@@ -6,10 +6,13 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from docquorum.agents.extractor import build_extractors, run_extractors
 from docquorum.config import Settings
 from docquorum.ingestion import DocumentError, read_pdf
-from docquorum.llm import LLMClient, LLMError, Message, generate_structured
+from docquorum.llm import LLMClient, LLMError, Message, build_client, generate_structured
 from docquorum.llm.litellm_client import LiteLLMClient
+from docquorum.rag import Embedder, LiteLLMEmbedder
+from docquorum.schemas import SCHEMAS, DocumentType
 
 
 class Probe(BaseModel):
@@ -24,7 +27,7 @@ _PROBE_MESSAGES = [
 _EXPECTED = Probe(invoice_number="TR-2041", total=1250.50)
 
 
-def check(settings: Settings, client: LLMClient) -> bool:
+def check(settings: Settings, client: LLMClient, embedder: Embedder) -> bool:
     """Send one tiny Turkish invoice to each model and report the outcome."""
     roles: dict[str, list[str]] = {}
     for role, model in settings.models_by_role().items():
@@ -32,15 +35,21 @@ def check(settings: Settings, client: LLMClient) -> bool:
 
     all_reachable = True
     for model, used_by in roles.items():
-        print(f"{model}  ({', '.join(used_by)})")
+        print(f"{model}  ({', '.join(used_by)})", flush=True)
         try:
-            answer = generate_structured(client, model, _PROBE_MESSAGES, Probe)
+            answer = generate_structured(client, model, _PROBE_MESSAGES, Probe).value
         except LLMError as error:
             all_reachable = False
             print(f"  FAILED: {error}")
             continue
         verdict = "OK" if answer == _EXPECTED else "RUNS, BUT MISREAD THE SAMPLE"
         print(f"  {verdict}: {answer.model_dump_json()}")
+    print(f"{embedder.name}  (document search)", flush=True)
+    try:
+        print(f"  OK: {len(embedder.embed(['Merhaba'])[0])} dimensions")
+    except LLMError as error:
+        all_reachable = False
+        print(f"  FAILED: {error}")
     return all_reachable
 
 
@@ -56,6 +65,29 @@ def show_text(path: Path) -> bool:
     return True
 
 
+def show_extraction(
+    path: Path, document_type: DocumentType, settings: Settings, client: LLMClient
+) -> bool:
+    """Print what each agent found, side by side."""
+    try:
+        document = read_pdf(path)
+    except DocumentError as error:
+        print(error, file=sys.stderr)
+        return False
+    [results] = run_extractors(client, build_extractors(settings), [(document, document_type)])
+    for result in results:
+        status = result.error or f"{result.latency_seconds:.1f} s"
+        print(f"Agent {result.agent}: {result.model}, {status}")
+    succeeded = [result for result in results if not result.error]
+    if not succeeded:
+        return False
+    print(f"\n{'field':<16}" + "".join(f"{result.agent:<34}" for result in succeeded))
+    for name in SCHEMAS[document_type].model_fields:
+        cells = ("-" if r.values[name] is None else str(r.values[name]) for r in succeeded)
+        print(f"{name:<16}" + "".join(f"{cell:<34}" for cell in cells))
+    return True
+
+
 def main() -> None:
     # Windows consoles may default to a code page without Turkish letters.
     for stream in (sys.stdout, sys.stderr):
@@ -66,13 +98,19 @@ def main() -> None:
     commands.add_parser("check", help="test that every configured model responds")
     read = commands.add_parser("read", help="print the text extracted from a PDF")
     read.add_argument("file", type=Path)
+    extract = commands.add_parser("extract", help="run the three extractors on a PDF")
+    extract.add_argument("file", type=Path)
+    extract.add_argument("--type", type=DocumentType, choices=list(DocumentType), required=True)
     arguments = parser.parse_args()
 
     if arguments.command == "read":
         sys.exit(0 if show_text(arguments.file) else 1)
     settings = Settings()
+    if arguments.command == "extract":
+        client = build_client(settings)
+        sys.exit(0 if show_extraction(arguments.file, arguments.type, settings, client) else 1)
     # The cache is skipped on purpose: a stored answer would hide a stopped server.
-    sys.exit(0 if check(settings, LiteLLMClient(settings)) else 1)
+    sys.exit(0 if check(settings, LiteLLMClient(settings), LiteLLMEmbedder(settings)) else 1)
 
 
 if __name__ == "__main__":
