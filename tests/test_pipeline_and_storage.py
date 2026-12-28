@@ -51,6 +51,17 @@ def test_single_agent_mode_uses_one_model_and_flags_unprinted_values():
     assert "total" not in result.fields_to_review
 
 
+def test_a_document_of_the_wrong_type_is_reported():
+    def nothing_found(request):
+        if request.json_schema is None:
+            return "A cover letter."
+        names = request.json_schema["properties"]
+        return "{" + ", ".join(f'"{name}": null' for name in names) + "}"
+
+    [issue] = run(invoice(), nothing_found).issues
+    assert "really an invoice" in issue
+
+
 def test_pipeline_survives_a_failing_summary_but_not_failing_extractors():
     def no_summary(request):
         if request.json_schema is None:

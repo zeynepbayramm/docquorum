@@ -63,6 +63,10 @@ def process(
     verification = verify(client, verifier_model, document, document_type, extractions)
     final = aggregate(strategy, client, settings.judge_model, document, document_type, verification)
     issues = find_inconsistencies(final.values)
+    found = sum(value is not None for value in final.values.values())
+    if found < len(final.values) / 3:
+        kind = document_type.value.replace("_", " ")
+        issues.append(f"Few of the expected fields were found. Is this really an {kind}?")
     try:
         summary = summarize(
             client, settings.summarizer_model, document, final.values, issues, summary_language
