@@ -1,0 +1,275 @@
+[
+  {
+    "id": "invoice_01",
+    "file": "pdfs/invoice_01.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "invoice_number": "FT-2026-8925",
+      "issue_date": "2026-08-20",
+      "due_date": "2026-09-03",
+      "seller_name": "Kuzey Işık Yazılım Ltd. Şti.",
+      "seller_tax_id": "6792908108",
+      "buyer_name": "Güneşli Kafe İşletmesi",
+      "currency": "TRY",
+      "subtotal": 9463.75,
+      "tax_amount": 1892.75,
+      "total": 11356.5
+    },
+    "printed": {
+      "invoice_number": "FT-2026-8925",
+      "issue_date": "20 Ağustos 2026",
+      "due_date": "3 Eylül 2026",
+      "seller_name": "Kuzey Işık Yazılım Ltd. Şti.",
+      "seller_tax_id": "6792908108",
+      "buyer_name": "Güneşli Kafe İşletmesi",
+      "currency": "TL",
+      "subtotal": "9.463,75 TL",
+      "tax_amount": "1.892,75 TL",
+      "total": "11.356,50 TL"
+    }
+  },
+  {
+    "id": "invoice_02",
+    "file": "pdfs/invoice_02.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "invoice_number": "FT-2026-0376",
+      "issue_date": "2026-05-11",
+      "due_date": "2026-06-10",
+      "seller_name": "Harrowgate Print Works Ltd",
+      "seller_tax_id": "00-4518474",
+      "buyer_name": "Fernhill Community College",
+      "currency": "USD",
+      "subtotal": 3378.44,
+      "tax_amount": 675.69,
+      "total": 4054.13
+    },
+    "printed": {
+      "invoice_number": "FT-2026-0376",
+      "issue_date": "11 May 2026",
+      "due_date": "10 June 2026",
+      "seller_name": "Harrowgate Print Works Ltd",
+      "seller_tax_id": "00-4518474",
+      "buyer_name": "Fernhill Community College",
+      "currency": "$",
+      "subtotal": "$3,378.44",
+      "tax_amount": "$675.69",
+      "total": "$4,054.13"
+    }
+  },
+  {
+    "id": "invoice_03",
+    "file": "pdfs/invoice_03.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": "missing_fields",
+    "values": {
+      "invoice_number": null,
+      "issue_date": "2026-01-06",
+      "due_date": null,
+      "seller_name": "Öztürkmen Ofis Sistemleri A.Ş.",
+      "seller_tax_id": null,
+      "buyer_name": "Ilgaz Mühendislik A.Ş.",
+      "currency": "TRY",
+      "subtotal": 8559.76,
+      "tax_amount": 1711.95,
+      "total": 10271.71
+    },
+    "printed": {
+      "invoice_number": null,
+      "issue_date": "06.01.2026",
+      "due_date": null,
+      "seller_name": "Öztürkmen Ofis Sistemleri A.Ş.",
+      "seller_tax_id": null,
+      "buyer_name": "Ilgaz Mühendislik A.Ş.",
+      "currency": "TL",
+      "subtotal": "8.559,76 TL",
+      "tax_amount": "1.711,95 TL",
+      "total": "10.271,71 TL"
+    }
+  },
+  {
+    "id": "invoice_04",
+    "file": "pdfs/invoice_04.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": "inconsistent_total",
+    "values": {
+      "invoice_number": "A-2026-3209",
+      "issue_date": "2026-08-21",
+      "due_date": "2026-10-05",
+      "seller_name": "Bluefinch Analytics GmbH",
+      "seller_tax_id": "00-4298229",
+      "buyer_name": "The Copper Kettle Cafe",
+      "currency": "USD",
+      "subtotal": 5341.74,
+      "tax_amount": 1068.35,
+      "total": 6419.09
+    },
+    "printed": {
+      "invoice_number": "A-2026-3209",
+      "issue_date": "21 Aug 2026",
+      "due_date": "05 Oct 2026",
+      "seller_name": "Bluefinch Analytics GmbH",
+      "seller_tax_id": "00-4298229",
+      "buyer_name": "The Copper Kettle Cafe",
+      "currency": "$",
+      "subtotal": "$5,341.74",
+      "tax_amount": "$1,068.35",
+      "total": "$6,419.09"
+    }
+  },
+  {
+    "id": "invoice_05",
+    "file": "pdfs/invoice_05.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": "distractors",
+    "values": {
+      "invoice_number": "A-2026-1090",
+      "issue_date": "2026-03-06",
+      "due_date": "2026-04-05",
+      "seller_name": "Kuzey Işık Yazılım Ltd. Şti.",
+      "seller_tax_id": "4589215275",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TRY",
+      "subtotal": 4006.34,
+      "tax_amount": 801.27,
+      "total": 4807.61
+    },
+    "printed": {
+      "invoice_number": "A-2026-1090",
+      "issue_date": "06.03.2026",
+      "due_date": "05.04.2026",
+      "seller_name": "Kuzey Işık Yazılım Ltd. Şti.",
+      "seller_tax_id": "4589215275",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TL",
+      "subtotal": "4.006,34 TL",
+      "tax_amount": "801,27 TL",
+      "total": "4.807,61 TL"
+    }
+  },
+  {
+    "id": "invoice_06",
+    "file": "pdfs/invoice_06.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": "two_pages",
+    "values": {
+      "invoice_number": "FT-2026-6364",
+      "issue_date": "2026-10-07",
+      "due_date": "2026-11-06",
+      "seller_name": "Tallow & Reed Studio LLC",
+      "seller_tax_id": "00-1208828",
+      "buyer_name": "The Copper Kettle Cafe",
+      "currency": "GBP",
+      "subtotal": 2074.95,
+      "tax_amount": 414.99,
+      "total": 2489.94
+    },
+    "printed": {
+      "invoice_number": "FT-2026-6364",
+      "issue_date": "7 October 2026",
+      "due_date": "6 November 2026",
+      "seller_name": "Tallow & Reed Studio LLC",
+      "seller_tax_id": "00-1208828",
+      "buyer_name": "The Copper Kettle Cafe",
+      "currency": "£",
+      "subtotal": "£2,074.95",
+      "tax_amount": "£414.99",
+      "total": "£2,489.94"
+    }
+  },
+  {
+    "id": "form_01",
+    "file": "pdfs/form_01.pdf",
+    "document_type": "application_form",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "applicant_name": "Mert Şahinoğlu",
+      "birth_date": "2002-08-20",
+      "email": "mert.sahinoglu@example.com",
+      "phone": "0500 000 01 47",
+      "university": "Mavişehir Teknik Üniversitesi",
+      "department": "Bilgisayar Mühendisliği",
+      "position": "Mobil Uygulama Stajyeri",
+      "gpa": 3.25,
+      "start_date": "2027-06-08"
+    },
+    "printed": {
+      "applicant_name": "Mert Şahinoğlu",
+      "birth_date": "20 Ağustos 2002",
+      "email": "mert.sahinoglu@example.com",
+      "phone": "0500 000 01 47",
+      "university": "Mavişehir Teknik Üniversitesi",
+      "department": "Bilgisayar Mühendisliği",
+      "position": "Mobil Uygulama Stajyeri",
+      "gpa": "3,25",
+      "start_date": "8 Haziran 2027"
+    }
+  },
+  {
+    "id": "form_02",
+    "file": "pdfs/form_02.pdf",
+    "document_type": "application_form",
+    "language": "en",
+    "challenge": "distractors",
+    "values": {
+      "applicant_name": "Nora Ashby",
+      "birth_date": "2003-10-11",
+      "email": "nora.ashby@example.com",
+      "phone": "020 7946 0508",
+      "university": "Marlow Institute of Technology",
+      "department": "Computer Science",
+      "position": "Software Engineering Intern",
+      "gpa": 2.94,
+      "start_date": "2027-03-26"
+    },
+    "printed": {
+      "applicant_name": "Nora Ashby",
+      "birth_date": "11 Oct 2003",
+      "email": "nora.ashby@example.com",
+      "phone": "020 7946 0508",
+      "university": "Marlow Institute of Technology",
+      "department": "Computer Science",
+      "position": "Software Engineering Intern",
+      "gpa": "2.94",
+      "start_date": "26 Mar 2027"
+    }
+  },
+  {
+    "id": "form_03",
+    "file": "pdfs/form_03.pdf",
+    "document_type": "application_form",
+    "language": "tr",
+    "challenge": "missing_fields",
+    "values": {
+      "applicant_name": "İrem Güngörmez",
+      "birth_date": null,
+      "email": "irem.gungormez@example.com",
+      "phone": null,
+      "university": "Akçadere Üniversitesi",
+      "department": "Bilgisayar Mühendisliği",
+      "position": "Veri Analizi Stajyeri",
+      "gpa": null,
+      "start_date": "2027-06-25"
+    },
+    "printed": {
+      "applicant_name": "İrem Güngörmez",
+      "birth_date": null,
+      "email": "irem.gungormez@example.com",
+      "phone": null,
+      "university": "Akçadere Üniversitesi",
+      "department": "Bilgisayar Mühendisliği",
+      "position": "Veri Analizi Stajyeri",
+      "gpa": null,
+      "start_date": "25.06.2027"
+    }
+  }
+]

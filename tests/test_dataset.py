@@ -11,8 +11,19 @@ from docquorum.ingestion import read_pdf
 from docquorum.schemas import SCHEMAS, DocumentType
 
 EVALUATION = Path(__file__).parent.parent / "evaluation"
-LABELS = json.loads((EVALUATION / "dataset" / "labels.json").read_text(encoding="utf-8"))
-each_label = pytest.mark.parametrize("label", LABELS, ids=lambda label: label["id"])
+SETS = {
+    name: json.loads((EVALUATION / name / "labels.json").read_text(encoding="utf-8"))
+    for name in ("dataset", "dev_dataset")
+}
+LABELS = SETS["dataset"]
+each_label = pytest.mark.parametrize(
+    ("folder", "label"),
+    [
+        pytest.param(name, label, id=f"{name}-{label['id']}")
+        for name, labels in SETS.items()
+        for label in labels
+    ],
+)
 
 
 def test_dataset_composition():
@@ -25,7 +36,7 @@ def test_dataset_composition():
 
 
 @each_label
-def test_labels_match_the_schema(label):
+def test_labels_match_the_schema(folder, label):
     schema = SCHEMAS[DocumentType(label["document_type"])]
     parsed = schema.model_validate(label["values"])
     assert parsed.model_dump(mode="json") == label["values"]
@@ -33,8 +44,8 @@ def test_labels_match_the_schema(label):
 
 
 @each_label
-def test_every_labelled_value_is_readable_in_the_pdf(label):
-    text = " ".join(read_pdf(EVALUATION / "dataset" / label["file"]).text.split())
+def test_every_labelled_value_is_readable_in_the_pdf(folder, label):
+    text = " ".join(read_pdf(EVALUATION / folder / label["file"]).text.split())
     for name, printed in label["printed"].items():
         if printed is not None:
             assert printed in text, name
@@ -48,8 +59,9 @@ def test_invoice_totals_add_up_unless_marked():
             assert adds_up == (label["challenge"] != "inconsistent_total"), label["id"]
 
 
-def test_generator_reproduces_the_committed_labels(tmp_path):
+@pytest.mark.parametrize("name", SETS)
+def test_generator_reproduces_the_committed_labels(name, tmp_path):
     spec = importlib.util.spec_from_file_location("generator", EVALUATION / "generate_dataset.py")
     generator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(generator)
-    assert generator.generate(tmp_path) == LABELS
+    assert generator.generate(name, tmp_path) == SETS[name]

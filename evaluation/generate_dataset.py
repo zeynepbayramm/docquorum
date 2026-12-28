@@ -1,4 +1,4 @@
-"""Generates the synthetic evaluation set: 20 invoices and 10 application forms.
+"""Generates the synthetic documents: 30 for the evaluation, 9 for prompt development.
 
 The labels are correct by construction, because the script picks the values first and
 prints them into a PDF afterwards. All people, companies and numbers are invented; tax
@@ -20,8 +20,6 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 HERE = Path(__file__).parent
-DATASET = HERE / "dataset"
-SEED = 2027
 
 # One entry per document. None is an easy document, the rest are deliberately hard.
 INVOICE_PLAN = [None] * 13 + [
@@ -34,6 +32,16 @@ INVOICE_PLAN = [None] * 13 + [
     "mixed_date_formats",
 ]
 FORM_PLAN = [None] * 7 + ["missing_fields", "distractors", "mixed_date_formats"]
+
+# Development documents come from another seed, so tuning prompts on them does not leak
+# into the evaluation.
+DEV_INVOICE_PLAN = [None, None, "missing_fields", "inconsistent_total", "distractors", "two_pages"]
+DEV_FORM_PLAN = [None, "distractors", "missing_fields"]
+
+SETS = {
+    "dataset": (2027, INVOICE_PLAN, FORM_PLAN),
+    "dev_dataset": (11, DEV_INVOICE_PLAN, DEV_FORM_PLAN),
+}
 
 MONTHS = {
     "tr": "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split(),
@@ -513,14 +521,15 @@ def _phone(rng: random.Random, language: str) -> str:
 # --- Entry point ----------------------------------------------------------------------
 
 
-def generate(target: Path) -> list[dict[str, Any]]:
-    for name, file in (("Body", "DejaVuSans.ttf"), ("Body-Bold", "DejaVuSans-Bold.ttf")):
-        pdfmetrics.registerFont(TTFont(name, HERE / "fonts" / file))
+def generate(name: str, target: Path) -> list[dict[str, Any]]:
+    seed, invoice_plan, form_plan = SETS[name]
+    for font, file in (("Body", "DejaVuSans.ttf"), ("Body-Bold", "DejaVuSans-Bold.ttf")):
+        pdfmetrics.registerFont(TTFont(font, HERE / "fonts" / file))
     folder = target / "pdfs"
     folder.mkdir(parents=True, exist_ok=True)
-    rng = random.Random(SEED)
-    samples = [make_invoice(i, c, rng, folder) for i, c in enumerate(INVOICE_PLAN, start=1)]
-    samples += [make_form(i, c, rng, folder) for i, c in enumerate(FORM_PLAN, start=1)]
+    rng = random.Random(seed)
+    samples = [make_invoice(i, c, rng, folder) for i, c in enumerate(invoice_plan, start=1)]
+    samples += [make_form(i, c, rng, folder) for i, c in enumerate(form_plan, start=1)]
     labels = [sample.label() for sample in samples]
     with (target / "labels.json").open("w", encoding="utf-8", newline="\n") as file:
         json.dump(labels, file, ensure_ascii=False, indent=2)
@@ -528,5 +537,57 @@ def generate(target: Path) -> list[dict[str, Any]]:
     return labels
 
 
+LECTURE_NOTES = [
+    (
+        "Bilgi Erişimi ile Desteklenen Üretim (RAG)",
+        [
+            "Büyük dil modelleri yalnızca eğitim verisinde gördükleri bilgiyi kullanır. Bu "
+            "yüzden güncel olaylar veya kuruma özel belgeler hakkında yanlış ama inandırıcı "
+            "cevaplar üretebilirler. Bu duruma halüsinasyon denir.",
+            "RAG yönteminde soru önce bir arama adımından geçer. Belgelerde soruyla en ilgili "
+            "parçalar bulunur ve modele soruyla birlikte verilir. Model cevabını bu parçalara "
+            "dayandırır. Böylece bilgi güncellemek için modeli yeniden eğitmek gerekmez; "
+            "belgeleri değiştirmek yeterlidir.",
+            "Belgeler aranmadan önce parçalara bölünür. Parça çok büyükse içinde ilgisiz bilgi "
+            "kalır, çok küçükse cümlenin bağlamı kaybolur. Komşu parçaların biraz örtüşmesi, "
+            "sınırda kalan cümlelerin bölünmesini önler.",
+        ],
+    ),
+    (
+        "Gömme Vektörleri ve Değerlendirme",
+        [
+            "Gömme modeli bir metni sayılardan oluşan bir vektöre dönüştürür. Anlamı yakın "
+            "metinlerin vektörleri de birbirine yakındır. Yakınlık çoğunlukla kosinüs "
+            "benzerliği ile ölçülür. Vektör veritabanı bu vektörleri saklar ve en yakın "
+            "olanları hızla bulur.",
+            "Bir RAG sistemi iki ayrı noktada hata yapabilir. Arama adımı doğru parçayı "
+            "bulamayabilir ya da model doğru parçayı aldığı hâlde yanlış yorumlayabilir. Bu "
+            "nedenle iki adım ayrı ayrı ölçülmelidir.",
+            "Cevabın yanında kaynak göstermek, kullanıcının bilgiyi kontrol etmesini sağlar. "
+            "Kaynağı olmayan bir cevap doğrulanamaz.",
+        ],
+    ),
+]
+
+
+def write_examples(target: Path) -> None:
+    """One file of each kind for trying out the application."""
+    target.mkdir(parents=True, exist_ok=True)
+    for source, name in (("invoice_05", "invoice_tr"), ("form_02", "application_form_en")):
+        content = (HERE / "dev_dataset" / "pdfs" / f"{source}.pdf").read_bytes()
+        (target / f"{name}.pdf").write_bytes(content)
+    sheet = Sheet(target / "lecture_notes_tr.pdf", "tr")
+    for number, (title, paragraphs) in enumerate(LECTURE_NOTES):
+        if number:
+            sheet.new_page()
+        sheet.heading(title)
+        for paragraph in paragraphs:
+            sheet.paragraph(paragraph)
+    sheet.save()
+
+
 if __name__ == "__main__":
-    print(f"Wrote {len(generate(DATASET))} documents to {DATASET}")
+    for set_name in SETS:
+        count = len(generate(set_name, HERE / set_name))
+        print(f"Wrote {count} documents to {HERE / set_name}")
+    write_examples(HERE.parent / "examples")
