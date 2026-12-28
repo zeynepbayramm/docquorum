@@ -1,5 +1,7 @@
 # DocQuorum
 
+[![CI](https://github.com/zeynepbayramm/docquorum/actions/workflows/ci.yml/badge.svg)](https://github.com/zeynepbayramm/docquorum/actions/workflows/ci.yml)
+
 Several LLM agents read the same document, a verifier checks their answers against the text, and an aggregation step makes the final decision. DocQuorum measures a question that multi-agent demos often skip: **does combining agents beat a single one, and which way of combining them works best?**
 
 It extracts data from invoices and application forms, answers questions about documents with page references, and turns lecture notes into quizzes. Everything runs on local models through Ollama, so documents never leave your computer.
@@ -101,6 +103,10 @@ docker compose up --build
 
 On Linux, Ollama must also listen outside localhost (`OLLAMA_HOST=0.0.0.0`) for the container to reach it.
 
+### PostgreSQL
+
+Results go to a local SQLite file by default. To use PostgreSQL, install the driver with `pip install -e ".[postgres]"` and set `DOCQUORUM_DATABASE_URL` in `.env`, as shown in `.env.example`. The Docker image already contains the driver.
+
 ### Smaller or cloud models
 
 Copy `.env.example` to `.env` and change the model names. Any model that LiteLLM supports will work, including free cloud tiers. Free tiers may use what you send to improve their products, so do not process private documents with them.
@@ -130,7 +136,7 @@ evaluation/      document generator, labels, evaluation script
 tests/           run without a model or an internet connection
 ```
 
-Run the tests with `.venv\Scripts\python -m pytest`.
+Run the tests with `.venv\Scripts\python -m pytest`. On every push, CI runs them on Windows and Linux, repeats the storage tests on PostgreSQL, and builds and starts the Docker image.
 
 ## License
 
