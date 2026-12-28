@@ -2,175 +2,243 @@
 
 [![CI](https://github.com/zeynepbayramm/docquorum/actions/workflows/ci.yml/badge.svg)](https://github.com/zeynepbayramm/docquorum/actions/workflows/ci.yml)
 
-Several LLM agents read the same document, a verifier checks their answers against the text, and an aggregation step makes the final decision. DocQuorum measures a question that multi-agent demos often skip: **does combining agents beat a single one, and which way of combining them works best?**
+DocQuorum has three language models read the same invoice or application form, looks up every value they return in the text of the document, and combines the answers into one. All models run locally through [Ollama](https://ollama.com).
 
-It extracts data from invoices and application forms, answers questions about documents with page references, and turns lecture notes into quizzes. Everything runs on local models through Ollama, so documents never leave your computer.
+It exists to test an assumption that many agent projects start from: that several agents are more reliable than one. On 30 labelled documents, they were not. The best combination corrected a single field compared with one good model, and took almost four times as long. Three small models voting together did worse than the best of the three on its own.
 
-![An extracted invoice with a summary, values and confidence](docs/images/extract.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-dark.svg">
+  <img alt="Field F1 with 95% intervals. Larger models: agents A and B 0.989, agent C 0.904, majority vote 0.989, judge 0.987, weighted vote 0.993. Small models: A 0.902, B 0.919, C 0.968, majority 0.957, judge 0.935, weighted 0.963." src="docs/images/results-light.svg">
+</picture>
 
-## How it works
+The app follows that result. By default one model reads the document and ordinary code checks its answers. The three-agent mode is still there, because seeing where models disagree is useful even when the vote is not.
+
+[One invoice from start to finish](#one-invoice-from-start-to-finish) · [The experiment](#the-experiment) · [What went wrong](#what-went-wrong) · [Run it yourself](#run-it-yourself) · [Code map](#code-map)
+
+## One invoice from start to finish
+
+The easiest way to explain the system is to follow a document through it. [`examples/invoice_tr.pdf`](examples/invoice_tr.pdf) is a two-page Turkish invoice from an invented stationery company. The text on its second page ends like this:
+
+```text
+Önceki Dönem Bakiyesi 5.311,25 TL      previous balance
+Kalemler Toplamı 68.817,67 TL          sum of the lines
+İndirim 3.440,88 TL                    discount
+Matrah 65.376,79 TL                    taxable amount
+KDV %10 2.870,04 TL
+KDV %20 7.335,27 TL
+Toplam KDV 10.205,31 TL                total VAT
+KDV Dahil Toplam 75.582,10 TL          total including VAT
+Alınan Ön Ödeme 30.232,84 TL           advance payment
+Kalan Bakiye 45.349,26 TL              remaining balance
+```
+
+A person knows which of these is the subtotal. A model has to choose among several numbers that all look plausible.
+
+### Three agents read it
+
+Each agent fills in the same ten fields. A field may be null, but it may not be left out, so a model has to say explicitly that something is missing.
+
+| Agent | Model | How it works |
+|---|---|---|
+| A | qwen3.5:9b | Fills in the fields directly |
+| B | gemma4:e4b | Same prompt, different model family |
+| C | qwen3.5:9b | Must copy the passage that proves a value before it may state the value |
+
+The agents are different on purpose. Asking one model the same question three times mostly returns the same mistake three times. On this invoice they agreed on eight fields and disagreed on two:
+
+![Table of the agents' answers. For the subtotal, A and C answered 65,376.79 and B answered 68,817.67. For the invoice number, A and B answered KS-2026-4294 and C answered that it is not in the document.](docs/images/agents.png)
+
+Agent B took the sum of the lines and missed the discount. Agent C claimed that the invoice has no number, although it is printed at the top of the first page.
+
+### The verifier looks for proof
+
+First, plain code searches the document for each value. This needs no model and catches invented values, but it has to know that `65.376,79` and `65,376.79` are the same amount and that `19.11.2026` is 2026-11-19.
+
+The lookup cannot settle the subtotal, because both candidates are printed on the page. Such cases go to a second model, gpt-oss:20b, which is asked whether the value belongs to that particular field. When all agents agree on a printed value, nobody is asked, and that is most of the time.
+
+In the run shown above, the verifier model failed ([more on that below](#what-went-wrong)), which is why its column is empty. The system then carries on with the lookup alone and tells the user.
+
+### The answers are combined
+
+There are three ways to do this, and comparing them is the point of the project:
+
+- `majority` takes the most common answer.
+- `judge` shows the document and the competing answers to another model, in random order and without revealing who said what.
+- `weighted` lets an answer count more when there is proof for it.
+
+For the weighted vote, a value starts with 0.2 points, gets 0.4 if it is printed in the document and 0.4 if the verifier supports it. "Not in the document" is worth 0.5, since absence cannot be looked up. The points are multiplied by the number of agents behind the answer. For the invoice number that means 2 × 1.0 for `KS-2026-4294` against 1 × 0.5 for "not there", so the printed number wins with a confidence of 2.0 / 2.5 = 80%. If the winner is neither printed nor supported, the field is left empty.
+
+These points were chosen by hand before the evaluation and were not tuned afterwards.
+
+### The result is checked and stored
+
+Two last rules look at the document as a whole: do the amounts add up, and are the dates in order? Problems are reported but never corrected. An invoice with a wrong total should be recorded with its wrong total, and a person should hear about it. The values then go into a SQL database, from which the app builds monthly totals, upcoming payments and a list of documents that need a look.
 
 ```mermaid
-flowchart TD
-    PDF[PDF] --> TEXT[Text by page]
-    TEXT --> A[Extractor A<br/>qwen3.5, direct]
-    TEXT --> B[Extractor B<br/>gemma4, direct]
-    TEXT --> C[Extractor C<br/>qwen3.5, evidence first]
-    A & B & C --> V[Verifier<br/>text lookup + gpt-oss]
-    V --> G{Aggregation}
-    G -->|majority| F[Final values]
-    G -->|judge| F
-    G -->|weighted| F
-    F --> S[Summarizer]
-    F --> DB[(SQL database)] --> R[Reports]
-    TEXT --> VDB[(Chroma)] --> Q[Answers with sources]
-    TEXT --> E[Quiz]
+flowchart LR
+    P[PDF] --> T[Text, page by page]
+    T --> A[Agent A] & B[Agent B] & C[Agent C]
+    A & B & C --> V[Verifier:<br/>text lookup,<br/>then a model]
+    V --> G[Combine:<br/>majority, judge<br/>or weighted]
+    G --> K[Consistency<br/>rules] --> D[(SQL)]
+    T --> X[(Vector index)] --> Q[Questions]
+    T --> Z[Quiz]
 ```
 
-Three decisions shape the design:
+## The experiment
 
-- **Agents have different reasons to be wrong.** A and B use different models. C shares a model with A but must quote the document before it answers. Three copies of one agent would repeat the same mistake three times.
-- **Confidence comes from evidence.** The system does not ask a model how sure it is. It looks the value up in the text and asks a separate model whether the value belongs to the field.
-- **Strategies are compared on identical agent outputs.** Model answers are cached, so a difference in the results comes from the strategy and not from randomness.
+### The documents
 
-The app follows the [results](#results): by default a single agent reads the document and code checks its answers against the text. The full team is one click away.
+The test set has 20 invoices and 10 application forms, half in Turkish and half in English. They are synthetic: a script picks the values first and prints them into a PDF afterwards, so the labels are correct by construction and no real person's data is involved.
 
-More detail is in [docs/architecture.md](docs/architecture.md), and the runs behind the decisions are in [docs/experiments.md](docs/experiments.md).
+Six documents are plain. The other 24 contain look-alikes, such as the buyer's tax number near the seller's or a referee's phone number near the applicant's. Many of them add a second difficulty: more than 25 invoice lines, missing fields whose look-alikes are still there, a total that does not add up, or digits turned into letters as in a bad scan (`2O26`, `l.25O,5O`).
 
-### Aggregation strategies
+Prompts were developed on 12 separate documents. The comparisons were [written down before the final run](docs/experiments.md#plan-for-the-final-run), and the 30 test documents were run once.
 
-| Strategy | Decision rule | Extra model calls |
-|---|---|---|
-| `majority` | The most common answer wins; agent A breaks ties | None |
-| `judge` | A third model reads the document and settles disagreements, without seeing the vote | Up to one per document |
-| `weighted` | Votes count more when the value is printed in the text and the verifier supports it; a value that fails both checks is dropped | Up to one per document |
+### The numbers
 
-## Evaluation
+F1 combines two questions: how many of the values in the documents were found, and how many of the returned values were right. "Invented" counts answers for fields that the document does not contain; there are 21 of those.
 
-The evaluation set has 30 synthetic documents in Turkish and English: 20 invoices and 10 application forms. Six are plain. The others combine several difficulties:
-
-- **Look-alikes:** the buyer's tax number next to the seller's, a remaining balance next to the total, a referee's phone number next to the applicant's
-- **Length:** enough invoice lines to push the totals onto another page
-- **Scan noise:** digits read as letters, as in `2O26` or `l.25O,5O`
-- **Missing fields:** values left out while their look-alikes stay
-- **Inconsistent totals:** a printed total that does not add up
-
-Prompts are developed on 12 other documents.
-
-Two teams answer two questions. The **standard team** (qwen3.5:9b, gemma4:e4b) shows whether combining good models improves on the best of them. The **small team** (qwen3.5:2b, gemma4:e2b, ministral-3:3b) shows whether three small models can match a larger one.
-
-<!-- results:start -->
-### Results
-
-**Combining agents did not beat a well-chosen single agent.** On these documents, picking the right model mattered more than combining several.
-
-| System | Standard team F1 (95% CI) | Invented | Seconds/doc | Small team F1 (95% CI) | Invented | Seconds/doc |
+| | Larger models | | | Small models | | |
 |---|---|---|---|---|---|---|
-| Agent A | 0.989 (0.970 to 1.000) | 0/21 | 2.7 | 0.902 (0.854 to 0.943) | 6/21 | 1.2 |
-| Agent B | 0.989 (0.975 to 1.000) | 0/21 | 1.3 | 0.919 (0.875 to 0.956) | 4/21 | 1.1 |
-| Agent C | 0.904 (0.838 to 0.954) | 0/21 | 5.1 | 0.968 (0.949 to 0.985) | 0/21 | 1.3 |
-| `majority` | 0.989 (0.970 to 1.000) | 0/21 | 9.1 | 0.957 (0.929 to 0.980) | 3/21 | 3.6 |
-| `judge` | 0.987 (0.969 to 1.000) | 0/21 | 11.0 | 0.935 (0.898 to 0.967) | 5/21 | 3.8 |
-| `weighted` | 0.993 (0.981 to 1.000) | 0/21 | 10.3 | 0.963 (0.936 to 0.984) | 5/21 | 3.8 |
+| | **F1** | **Invented** | **Seconds** | **F1** | **Invented** | **Seconds** |
+| Agent A | 0.989 | 0 | 2.7 | 0.902 | 6 | 1.2 |
+| Agent B | 0.989 | 0 | 1.3 | 0.919 | 4 | 1.1 |
+| Agent C | 0.904 | 0 | 5.1 | 0.968 | 0 | 1.3 |
+| `majority` | 0.989 | 0 | 9.1 | 0.957 | 3 | 3.6 |
+| `judge` | 0.987 | 0 | 11.0 | 0.935 | 5 | 3.8 |
+| `weighted` | 0.993 | 0 | 10.3 | 0.963 | 5 | 3.8 |
 
-*Standard team:* qwen3.5:9b (A), gemma4:e4b (B), qwen3.5:9b with the evidence-first prompt (C). *Small team:* qwen3.5:2b (A), gemma4:e2b (B), ministral-3:3b (C). *Invented* counts values given for fields that the document does not contain. Times are from a laptop with an RTX 5070 Ti (12 GB).
+The larger agents are the ones introduced above. The small ones are qwen3.5:2b, gemma4:e2b and ministral-3:3b, with gemma4:e2b also acting as verifier and judge. Seconds are per document on a laptop with an RTX 5070 Ti (12 GB), with documents processed in batches. [docs/results](docs/results) has the full tables with intervals and results for each kind of difficulty.
 
-- **Standard team:** `weighted` is ahead of agent A by 0.004 (0.000 to 0.011). That is one corrected field, for almost four times the time.
-- **Small team:** no strategy beats ministral-3:3b alone. Three small models together also stay behind either larger model, by 0.026 to 0.054.
-- **What combining does offer:** `majority` scores above the average of its members in both teams (0.989 against 0.961, and 0.957 against 0.930). It protects against a weak agent when nobody knows which one is weak.
-- **A weak verifier does harm.** In the small team, `weighted` and `judge` invented five values each, while ministral-3:3b alone invented none.
-- **Asking for evidence first hurt.** The same model dropped from 0.989 to 0.904, mostly by answering "not in the document" for values that are there.
+### What they mean
 
-The comparisons were [fixed before the run](docs/experiments.md). During it, the server of the verifier and judge model crashed on three calls of the standard team (one `judge`, two `weighted`), which then used their fallbacks. Full tables are in [docs/results](docs/results).
-<!-- results:end -->
+With the larger models there was little left to gain. Agents A and B each got three fields wrong out of 290. The weighted vote got two wrong. That difference is one field, and the 95% interval for it starts at zero.
 
-To reproduce the evaluation:
+The small models left more room, and combining them still did not help. ministral-3:3b scored 0.968 alone, and adding two weaker colleagues pulled the result down to 0.963 at best. All three strategies also stayed behind both larger models.
+
+The vote did do one thing well. In both teams, `majority` ended above the average of its members (0.989 against 0.961, and 0.957 against 0.930). If you cannot test which of your models is the weak one, voting limits the damage. If you can test it, pick the best model and skip the vote.
+
+Two details were unexpected. Making agent C quote its evidence first was supposed to make it more careful. It mostly made it say "not in the document" about values that were there. And a weak second opinion can be worse than none: in the small team, the judge and the weighted vote invented more values than the simple vote, because the small model they consult fell for look-alikes too.
+
+### What they do not mean
+
+Thirty tidy, computer-made documents are a narrow base. The simulated scan errors cover one kind of mistake, and real scans have many. On documents where a good model fails often, voting might earn its cost, and this experiment cannot rule that out. The confidence shown in the app helps to sort fields for review and is not a probability.
+
+## What went wrong
+
+The [experiment log](docs/experiments.md) has the complete story. These are the parts that changed the project.
+
+**The first test was too easy.** Two of the three agents scored 100% on the first development set. No strategy can beat that, so the set could not answer the question. The generator was rewritten to produce the look-alikes, long tables and scan errors described above.
+
+**One question was badly phrased.** On the harder documents, agents kept returning the sum of the lines as the subtotal. The field was described to them as "Amount before tax", which fits both numbers. The description now says "after discounts", and that fault was in the definition, not in the models.
+
+**The proof checker accepted the classic mistake.** An early version read `1.250,50` in every way it could, including as 1.25. Misreading a Turkish amount by the English rules is the most likely error, and the checker would have confirmed it. A unit test caught this before any model was involved.
+
+**The evaluation hid how slow the app was.** The evaluation runs all documents through one model before loading the next. The app handles one document at a time, so it had to swap models in graphics memory, and a single invoice took about two minutes. Together with the results, this is why the app now uses one agent by default.
+
+**The verifier model crashes.** gpt-oss:20b stopped with a stack buffer error on some documents under Ollama 0.40 on Windows. During the final run this affected three calls, which used their fallbacks. The run was not repeated.
+
+## Run it yourself
+
+You need Python 3.12 or newer and [Ollama](https://ollama.com). For the default mode, two models are enough (about 8 GB):
 
 ```powershell
-scripts\evaluate.cmd dataset
-```
+git clone https://github.com/zeynepbayramm/docquorum.git
+cd docquorum
 
-### Limitations
-
-- The documents are synthetic, digitally created and tidy. The scan noise imitates only one kind of recognition error, so results say little about real scans or unusual layouts.
-- Thirty documents are few, so read the confidence intervals and not only the averages.
-- In the small team, gemma4:e2b is an extractor and also the verifier and judge, so it partly judges its own answers.
-- The evidence weights were set by hand. The confidence values rank fields for review and are not calibrated probabilities.
-- With Ollama 0.40 on Windows, gpt-oss:20b crashed repeatedly on some documents. The app then continues without the verifier or judge and says so. `DOCQUORUM_VERIFIER_MODEL` and `DOCQUORUM_JUDGE_MODEL` select other models.
-- Summaries are written by a model and not checked field by field. In one test, a date from the form was attached to the wrong fact, so rely on the table and not on the summary.
-- Scanned PDFs are rejected, since there is no OCR yet.
-
-## Setup
-
-You need Python 3.12 or newer and [Ollama](https://ollama.com). The models take about 28 GB of disk space. Development was done on a graphics card with 12 GB of memory.
-
-```powershell
 ollama pull qwen3.5:9b
-ollama pull gemma4:e4b-it-q4_K_M
-ollama pull gpt-oss:20b
 ollama pull bge-m3
 
 py -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
-.venv\Scripts\docquorum check
 .venv\Scripts\streamlit run app\main.py
 ```
 
-On Linux and macOS, use `python3 -m venv .venv` and `.venv/bin/` in place of `.venv\Scripts\`.
+On Linux and macOS, use `python3 -m venv .venv` and `.venv/bin/` in place of `.venv\Scripts\`. The app opens at http://localhost:8501, and every screen has an example file to try.
 
-The app opens at http://localhost:8501. The [user guide](docs/user_guide.md) explains each screen; there is also a [Turkish version](docs/kullanim_kilavuzu.md).
+For the three-agent mode, also pull `gemma4:e4b-it-q4_K_M` and `gpt-oss:20b` (about 20 GB more). `docquorum check` then tells you whether every model responds.
 
-### Docker
+![The app after reading the example invoice](docs/images/extract.png)
 
-Ollama stays on your computer, where it can use the graphics card. The app runs in a container:
+Besides extraction, the app answers questions about documents you add to its library. Each answer names the page it came from, and if the documents do not contain the answer, it says so. A third screen turns lecture notes into a quiz and drops every question whose supporting sentence cannot be found in the notes.
+
+![A Turkish question about lecture notes, answered with a page reference](docs/images/ask.png)
+
+The [user guide](docs/user_guide.md) covers each screen, also [in Turkish](docs/kullanim_kilavuzu.md).
+
+Two limits to know before you use it for real work: scanned PDFs are rejected, because there is no OCR, and the summary above the table is written by a model and not checked. Trust the table over the summary.
+
+<details>
+<summary>Docker</summary>
+
+Ollama stays on your computer, where it can use the graphics card, and the app runs in a container:
 
 ```powershell
 docker compose up --build
 ```
 
-On Linux, Ollama must also listen outside localhost (`OLLAMA_HOST=0.0.0.0`) for the container to reach it.
+On Linux, Ollama must also listen outside localhost (`OLLAMA_HOST=0.0.0.0`) so that the container can reach it.
 
-### PostgreSQL
+</details>
 
-Results go to a local SQLite file by default. To use PostgreSQL, install the driver with `pip install -e ".[postgres]"` and set `DOCQUORUM_DATABASE_URL` in `.env`, as shown in `.env.example`. The Docker image already contains the driver.
+<details>
+<summary>PostgreSQL instead of SQLite</summary>
 
-### Smaller or cloud models
+Install the driver with `pip install -e ".[postgres]"` and set `DOCQUORUM_DATABASE_URL` in `.env`, as shown in `.env.example`. The Docker image already contains the driver.
 
-Copy `.env.example` to `.env` and change the model names. Any model that LiteLLM supports will work, including free cloud tiers. Free tiers may use what you send to improve their products, so do not process private documents with them.
+</details>
 
-### What it looks like
+<details>
+<summary>Other models, including cloud models</summary>
 
-Answers name the page they come from:
+Copy `.env.example` to `.env` and change the model names. Any model that [LiteLLM](https://docs.litellm.ai) supports will work. Free cloud tiers may use what you send to improve their products, so keep private documents away from them.
 
-![A question about lecture notes, answered with a page reference](docs/images/ask.png)
+</details>
 
-## Command line
+<details>
+<summary>Command line</summary>
 
 ```powershell
-docquorum check                                                    # test every model
-docquorum read examples\invoice_tr.pdf                             # show the extracted text
-docquorum extract examples\invoice_tr.pdf --type invoice           # compare the three agents
+docquorum read examples\invoice_tr.pdf                     # the text the models see
+docquorum extract examples\invoice_tr.pdf --type invoice   # the three agents side by side
+docquorum check                                            # test every configured model
 ```
 
-## Project structure
+</details>
 
+<details>
+<summary>Repeating the evaluation</summary>
+
+```powershell
+scripts\evaluate.cmd dataset
 ```
+
+This pulls the small models (about 10 GB), runs both teams on the 30 documents and writes tables to `evaluation\results`. Model answers are cached, so a second run is quick. Without `dataset`, it uses the 12 development documents.
+
+</details>
+
+## Code map
+
+```text
 src/docquorum/
-  ingestion/     PDF to text, page by page
-  llm/           model client, response cache, structured output
-  agents/        extractor, verifier, summarizer
-  aggregation/   majority, judge, weighted
+  agents/        extractor.py, verifier.py, evidence.py (the text lookup), summarizer.py
+  aggregation/   the three strategies
+  pipeline.py    the path of one document, from text to result
+  llm/           model client, response cache, structured output with one repair attempt
   rag/           passages, embeddings, vector index, answers with sources
   education/     quiz generation
   storage/       SQL tables and reports
-  pipeline.py    the path of one document
+  ingestion/     PDF to text
 app/             Streamlit interface
-evaluation/      document generator, labels, evaluation script
-tests/           run without a model or an internet connection
+evaluation/      document generator, labels, evaluation and plots
+tests/           need neither a model nor a network connection
 ```
 
-Run the tests with `.venv\Scripts\python -m pytest`. On every push, CI runs them on Windows and Linux, repeats the storage tests on PostgreSQL, and builds and starts the Docker image.
+If you only read two files, read [`strategies.py`](src/docquorum/aggregation/strategies.py) and [`verifier.py`](src/docquorum/agents/verifier.py). The reasons behind the design, including the alternatives that were rejected, are in [docs/architecture.md](docs/architecture.md).
+
+On every push, CI runs the tests on Windows and Linux, repeats the storage tests on PostgreSQL, and builds and starts the Docker image.
 
 ## License
 
-MIT. The DejaVu fonts in `evaluation/fonts` have their own licence, included next to them.
+MIT. The DejaVu fonts in `evaluation/fonts` have their own license, included next to them.
