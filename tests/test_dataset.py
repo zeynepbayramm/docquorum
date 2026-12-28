@@ -32,7 +32,7 @@ def test_dataset_composition():
         "application_form": 10,
     }
     assert Counter(label["language"] for label in LABELS) == {"tr": 15, "en": 15}
-    assert sum(label["challenge"] is not None for label in LABELS) == 10
+    assert sum(label["challenge"] is None for label in LABELS) == 6
 
 
 @each_label
@@ -56,7 +56,7 @@ def test_invoice_totals_add_up_unless_marked():
         if label["document_type"] == "invoice":
             values = label["values"]
             adds_up = abs(values["subtotal"] + values["tax_amount"] - values["total"]) < 0.005
-            assert adds_up == (label["challenge"] != "inconsistent_total"), label["id"]
+            assert adds_up == ("inconsistent_total" not in (label["challenge"] or "")), label["id"]
 
 
 @pytest.mark.parametrize("name", SETS)
