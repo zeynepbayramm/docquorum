@@ -1,0 +1,912 @@
+[
+  {
+    "id": "invoice_01",
+    "file": "pdfs/invoice_01.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "invoice_number": "A-2026-4633",
+      "issue_date": "2026-02-25",
+      "due_date": "2026-04-11",
+      "seller_name": "Gümüşdere Lojistik Ltd. Şti.",
+      "seller_tax_id": "9154144686",
+      "buyer_name": "Güneşli Kafe İşletmesi",
+      "currency": "TRY",
+      "subtotal": 6308.94,
+      "tax_amount": 1261.79,
+      "total": 7570.73
+    },
+    "printed": {
+      "invoice_number": "A-2026-4633",
+      "issue_date": "25 Şubat 2026",
+      "due_date": "11 Nisan 2026",
+      "seller_name": "Gümüşdere Lojistik Ltd. Şti.",
+      "seller_tax_id": "9154144686",
+      "buyer_name": "Güneşli Kafe İşletmesi",
+      "currency": "TL",
+      "subtotal": "6.308,94 TL",
+      "tax_amount": "1.261,79 TL",
+      "total": "7.570,73 TL"
+    }
+  },
+  {
+    "id": "invoice_02",
+    "file": "pdfs/invoice_02.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "invoice_number": "KS-2026-1218",
+      "issue_date": "2026-09-26",
+      "due_date": "2026-11-10",
+      "seller_name": "Tallow & Reed Studio LLC",
+      "seller_tax_id": "00-4650782",
+      "buyer_name": "Fernhill Community College",
+      "currency": "GBP",
+      "subtotal": 4658.74,
+      "tax_amount": 931.75,
+      "total": 5590.49
+    },
+    "printed": {
+      "invoice_number": "KS-2026-1218",
+      "issue_date": "26 Sep 2026",
+      "due_date": "10 Nov 2026",
+      "seller_name": "Tallow & Reed Studio LLC",
+      "seller_tax_id": "00-4650782",
+      "buyer_name": "Fernhill Community College",
+      "currency": "£",
+      "subtotal": "£4,658.74",
+      "tax_amount": "£931.75",
+      "total": "£5,590.49"
+    }
+  },
+  {
+    "id": "invoice_03",
+    "file": "pdfs/invoice_03.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "invoice_number": "INV-2026-9735",
+      "issue_date": "2026-08-25",
+      "due_date": "2026-10-09",
+      "seller_name": "Şirinköy Gıda San. Tic. Ltd. Şti.",
+      "seller_tax_id": "3531147628",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TRY",
+      "subtotal": 6828.65,
+      "tax_amount": 1365.73,
+      "total": 8194.38
+    },
+    "printed": {
+      "invoice_number": "INV-2026-9735",
+      "issue_date": "25.08.2026",
+      "due_date": "09.10.2026",
+      "seller_name": "Şirinköy Gıda San. Tic. Ltd. Şti.",
+      "seller_tax_id": "3531147628",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TL",
+      "subtotal": "6.828,65 TL",
+      "tax_amount": "1.365,73 TL",
+      "total": "8.194,38 TL"
+    }
+  },
+  {
+    "id": "invoice_04",
+    "file": "pdfs/invoice_04.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "invoice_number": "FT-2026-1780",
+      "issue_date": "2026-07-21",
+      "due_date": "2026-08-04",
+      "seller_name": "Bluefinch Analytics GmbH",
+      "seller_tax_id": "00-7911146",
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "EUR",
+      "subtotal": 7557.58,
+      "tax_amount": 1511.52,
+      "total": 9069.1
+    },
+    "printed": {
+      "invoice_number": "FT-2026-1780",
+      "issue_date": "21 July 2026",
+      "due_date": "4 August 2026",
+      "seller_name": "Bluefinch Analytics GmbH",
+      "seller_tax_id": "00-7911146",
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "€",
+      "subtotal": "€7,557.58",
+      "tax_amount": "€1,511.52",
+      "total": "€9,069.10"
+    }
+  },
+  {
+    "id": "invoice_05",
+    "file": "pdfs/invoice_05.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "invoice_number": "FT-2026-3078",
+      "issue_date": "2026-09-29",
+      "due_date": "2026-10-13",
+      "seller_name": "Kuzey Işık Yazılım Ltd. Şti.",
+      "seller_tax_id": "7853241375",
+      "buyer_name": "Güneşli Kafe İşletmesi",
+      "currency": "TRY",
+      "subtotal": 12610.83,
+      "tax_amount": 2522.17,
+      "total": 15133.0
+    },
+    "printed": {
+      "invoice_number": "FT-2026-3078",
+      "issue_date": "29 Eylül 2026",
+      "due_date": "13 Ekim 2026",
+      "seller_name": "Kuzey Işık Yazılım Ltd. Şti.",
+      "seller_tax_id": "7853241375",
+      "buyer_name": "Güneşli Kafe İşletmesi",
+      "currency": "TL",
+      "subtotal": "12.610,83 TL",
+      "tax_amount": "2.522,17 TL",
+      "total": "15.133,00 TL"
+    }
+  },
+  {
+    "id": "invoice_06",
+    "file": "pdfs/invoice_06.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "invoice_number": "KS-2026-0380",
+      "issue_date": "2026-08-23",
+      "due_date": "2026-10-07",
+      "seller_name": "Bluefinch Analytics GmbH",
+      "seller_tax_id": "00-5896129",
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "EUR",
+      "subtotal": 7120.84,
+      "tax_amount": 1424.17,
+      "total": 8545.01
+    },
+    "printed": {
+      "invoice_number": "KS-2026-0380",
+      "issue_date": "23 August 2026",
+      "due_date": "7 October 2026",
+      "seller_name": "Bluefinch Analytics GmbH",
+      "seller_tax_id": "00-5896129",
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "€",
+      "subtotal": "€7,120.84",
+      "tax_amount": "€1,424.17",
+      "total": "€8,545.01"
+    }
+  },
+  {
+    "id": "invoice_07",
+    "file": "pdfs/invoice_07.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "invoice_number": "INV-2026-8248",
+      "issue_date": "2026-03-11",
+      "due_date": "2026-03-25",
+      "seller_name": "Çınaraltı Kırtasiye A.Ş.",
+      "seller_tax_id": "7593524753",
+      "buyer_name": "Güneşli Kafe İşletmesi",
+      "currency": "TRY",
+      "subtotal": 7852.45,
+      "tax_amount": 1570.49,
+      "total": 9422.94
+    },
+    "printed": {
+      "invoice_number": "INV-2026-8248",
+      "issue_date": "11.03.2026",
+      "due_date": "25.03.2026",
+      "seller_name": "Çınaraltı Kırtasiye A.Ş.",
+      "seller_tax_id": "7593524753",
+      "buyer_name": "Güneşli Kafe İşletmesi",
+      "currency": "TL",
+      "subtotal": "7.852,45 TL",
+      "tax_amount": "1.570,49 TL",
+      "total": "9.422,94 TL"
+    }
+  },
+  {
+    "id": "invoice_08",
+    "file": "pdfs/invoice_08.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "invoice_number": "A-2026-8063",
+      "issue_date": "2026-07-04",
+      "due_date": "2026-07-18",
+      "seller_name": "Tallow & Reed Studio LLC",
+      "seller_tax_id": "00-1138338",
+      "buyer_name": "The Copper Kettle Cafe",
+      "currency": "USD",
+      "subtotal": 5276.12,
+      "tax_amount": 1055.22,
+      "total": 6331.34
+    },
+    "printed": {
+      "invoice_number": "A-2026-8063",
+      "issue_date": "4 July 2026",
+      "due_date": "18 July 2026",
+      "seller_name": "Tallow & Reed Studio LLC",
+      "seller_tax_id": "00-1138338",
+      "buyer_name": "The Copper Kettle Cafe",
+      "currency": "$",
+      "subtotal": "$5,276.12",
+      "tax_amount": "$1,055.22",
+      "total": "$6,331.34"
+    }
+  },
+  {
+    "id": "invoice_09",
+    "file": "pdfs/invoice_09.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "invoice_number": "FT-2026-8646",
+      "issue_date": "2026-09-12",
+      "due_date": "2026-10-27",
+      "seller_name": "Şirinköy Gıda San. Tic. Ltd. Şti.",
+      "seller_tax_id": "2837179151",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TRY",
+      "subtotal": 2173.92,
+      "tax_amount": 434.78,
+      "total": 2608.7
+    },
+    "printed": {
+      "invoice_number": "FT-2026-8646",
+      "issue_date": "12 Eylül 2026",
+      "due_date": "27 Ekim 2026",
+      "seller_name": "Şirinköy Gıda San. Tic. Ltd. Şti.",
+      "seller_tax_id": "2837179151",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TL",
+      "subtotal": "2.173,92 TL",
+      "tax_amount": "434,78 TL",
+      "total": "2.608,70 TL"
+    }
+  },
+  {
+    "id": "invoice_10",
+    "file": "pdfs/invoice_10.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "invoice_number": "FT-2026-9103",
+      "issue_date": "2026-09-23",
+      "due_date": "2026-10-23",
+      "seller_name": "Harrowgate Print Works Ltd",
+      "seller_tax_id": "00-3717261",
+      "buyer_name": "Fernhill Community College",
+      "currency": "USD",
+      "subtotal": 11330.27,
+      "tax_amount": 2266.05,
+      "total": 13596.32
+    },
+    "printed": {
+      "invoice_number": "FT-2026-9103",
+      "issue_date": "23 September 2026",
+      "due_date": "23 October 2026",
+      "seller_name": "Harrowgate Print Works Ltd",
+      "seller_tax_id": "00-3717261",
+      "buyer_name": "Fernhill Community College",
+      "currency": "$",
+      "subtotal": "$11,330.27",
+      "tax_amount": "$2,266.05",
+      "total": "$13,596.32"
+    }
+  },
+  {
+    "id": "invoice_11",
+    "file": "pdfs/invoice_11.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "invoice_number": "KS-2026-4834",
+      "issue_date": "2026-10-24",
+      "due_date": "2026-11-07",
+      "seller_name": "Şirinköy Gıda San. Tic. Ltd. Şti.",
+      "seller_tax_id": "3530540667",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TRY",
+      "subtotal": 3954.86,
+      "tax_amount": 790.97,
+      "total": 4745.83
+    },
+    "printed": {
+      "invoice_number": "KS-2026-4834",
+      "issue_date": "24.10.2026",
+      "due_date": "07.11.2026",
+      "seller_name": "Şirinköy Gıda San. Tic. Ltd. Şti.",
+      "seller_tax_id": "3530540667",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TL",
+      "subtotal": "3.954,86 TL",
+      "tax_amount": "790,97 TL",
+      "total": "4.745,83 TL"
+    }
+  },
+  {
+    "id": "invoice_12",
+    "file": "pdfs/invoice_12.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "invoice_number": "A-2026-1761",
+      "issue_date": "2026-04-01",
+      "due_date": "2026-05-16",
+      "seller_name": "Harrowgate Print Works Ltd",
+      "seller_tax_id": "00-5107997",
+      "buyer_name": "Fernhill Community College",
+      "currency": "USD",
+      "subtotal": 4781.87,
+      "tax_amount": 956.37,
+      "total": 5738.24
+    },
+    "printed": {
+      "invoice_number": "A-2026-1761",
+      "issue_date": "01 Apr 2026",
+      "due_date": "16 May 2026",
+      "seller_name": "Harrowgate Print Works Ltd",
+      "seller_tax_id": "00-5107997",
+      "buyer_name": "Fernhill Community College",
+      "currency": "$",
+      "subtotal": "$4,781.87",
+      "tax_amount": "$956.37",
+      "total": "$5,738.24"
+    }
+  },
+  {
+    "id": "invoice_13",
+    "file": "pdfs/invoice_13.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "invoice_number": "A-2026-1664",
+      "issue_date": "2026-02-12",
+      "due_date": "2026-03-14",
+      "seller_name": "Öztürkmen Ofis Sistemleri A.Ş.",
+      "seller_tax_id": "9861628971",
+      "buyer_name": "Ilgaz Mühendislik A.Ş.",
+      "currency": "TRY",
+      "subtotal": 12641.45,
+      "tax_amount": 2528.29,
+      "total": 15169.74
+    },
+    "printed": {
+      "invoice_number": "A-2026-1664",
+      "issue_date": "12 Şubat 2026",
+      "due_date": "14 Mart 2026",
+      "seller_name": "Öztürkmen Ofis Sistemleri A.Ş.",
+      "seller_tax_id": "9861628971",
+      "buyer_name": "Ilgaz Mühendislik A.Ş.",
+      "currency": "TL",
+      "subtotal": "12.641,45 TL",
+      "tax_amount": "2.528,29 TL",
+      "total": "15.169,74 TL"
+    }
+  },
+  {
+    "id": "invoice_14",
+    "file": "pdfs/invoice_14.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": "missing_fields",
+    "values": {
+      "invoice_number": "INV-2026-7443",
+      "issue_date": null,
+      "due_date": null,
+      "seller_name": "Northmoor Office Supplies Ltd",
+      "seller_tax_id": null,
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "EUR",
+      "subtotal": 12688.64,
+      "tax_amount": 2537.73,
+      "total": 15226.37
+    },
+    "printed": {
+      "invoice_number": "INV-2026-7443",
+      "issue_date": null,
+      "due_date": null,
+      "seller_name": "Northmoor Office Supplies Ltd",
+      "seller_tax_id": null,
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "€",
+      "subtotal": "€12,688.64",
+      "tax_amount": "€2,537.73",
+      "total": "€15,226.37"
+    }
+  },
+  {
+    "id": "invoice_15",
+    "file": "pdfs/invoice_15.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": "missing_fields",
+    "values": {
+      "invoice_number": "INV-2026-5221",
+      "issue_date": null,
+      "due_date": null,
+      "seller_name": "Öztürkmen Ofis Sistemleri A.Ş.",
+      "seller_tax_id": null,
+      "buyer_name": "Ilgaz Mühendislik A.Ş.",
+      "currency": "TRY",
+      "subtotal": 5909.85,
+      "tax_amount": 1181.97,
+      "total": 7091.82
+    },
+    "printed": {
+      "invoice_number": "INV-2026-5221",
+      "issue_date": null,
+      "due_date": null,
+      "seller_name": "Öztürkmen Ofis Sistemleri A.Ş.",
+      "seller_tax_id": null,
+      "buyer_name": "Ilgaz Mühendislik A.Ş.",
+      "currency": "TL",
+      "subtotal": "5.909,85 TL",
+      "tax_amount": "1.181,97 TL",
+      "total": "7.091,82 TL"
+    }
+  },
+  {
+    "id": "invoice_16",
+    "file": "pdfs/invoice_16.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": "inconsistent_total",
+    "values": {
+      "invoice_number": "KS-2026-9901",
+      "issue_date": "2026-05-06",
+      "due_date": "2026-06-20",
+      "seller_name": "Bluefinch Analytics GmbH",
+      "seller_tax_id": "00-7009334",
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "USD",
+      "subtotal": 6982.99,
+      "tax_amount": 1396.6,
+      "total": 8479.59
+    },
+    "printed": {
+      "invoice_number": "KS-2026-9901",
+      "issue_date": "6 May 2026",
+      "due_date": "20 June 2026",
+      "seller_name": "Bluefinch Analytics GmbH",
+      "seller_tax_id": "00-7009334",
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "$",
+      "subtotal": "$6,982.99",
+      "tax_amount": "$1,396.60",
+      "total": "$8,479.59"
+    }
+  },
+  {
+    "id": "invoice_17",
+    "file": "pdfs/invoice_17.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": "inconsistent_total",
+    "values": {
+      "invoice_number": "INV-2026-2316",
+      "issue_date": "2026-09-15",
+      "due_date": "2026-10-30",
+      "seller_name": "Şirinköy Gıda San. Tic. Ltd. Şti.",
+      "seller_tax_id": "8913219708",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TRY",
+      "subtotal": 8103.18,
+      "tax_amount": 1620.64,
+      "total": 9823.82
+    },
+    "printed": {
+      "invoice_number": "INV-2026-2316",
+      "issue_date": "15 Eylül 2026",
+      "due_date": "30 Ekim 2026",
+      "seller_name": "Şirinköy Gıda San. Tic. Ltd. Şti.",
+      "seller_tax_id": "8913219708",
+      "buyer_name": "Yıldıztepe Eğitim Kurumları",
+      "currency": "TL",
+      "subtotal": "8.103,18 TL",
+      "tax_amount": "1.620,64 TL",
+      "total": "9.823,82 TL"
+    }
+  },
+  {
+    "id": "invoice_18",
+    "file": "pdfs/invoice_18.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": "distractors",
+    "values": {
+      "invoice_number": "INV-2026-4493",
+      "issue_date": "2026-11-08",
+      "due_date": "2026-12-23",
+      "seller_name": "Quillbridge Logistics B.V.",
+      "seller_tax_id": "00-9978555",
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "GBP",
+      "subtotal": 3855.22,
+      "tax_amount": 771.04,
+      "total": 4626.26
+    },
+    "printed": {
+      "invoice_number": "INV-2026-4493",
+      "issue_date": "8 November 2026",
+      "due_date": "23 December 2026",
+      "seller_name": "Quillbridge Logistics B.V.",
+      "seller_tax_id": "00-9978555",
+      "buyer_name": "Oakline Engineering Ltd",
+      "currency": "£",
+      "subtotal": "£3,855.22",
+      "tax_amount": "£771.04",
+      "total": "£4,626.26"
+    }
+  },
+  {
+    "id": "invoice_19",
+    "file": "pdfs/invoice_19.pdf",
+    "document_type": "invoice",
+    "language": "tr",
+    "challenge": "two_pages",
+    "values": {
+      "invoice_number": "A-2026-7112",
+      "issue_date": "2026-01-31",
+      "due_date": "2026-02-14",
+      "seller_name": "Çınaraltı Kırtasiye A.Ş.",
+      "seller_tax_id": "4082555741",
+      "buyer_name": "Ilgaz Mühendislik A.Ş.",
+      "currency": "TRY",
+      "subtotal": 4147.89,
+      "tax_amount": 829.58,
+      "total": 4977.47
+    },
+    "printed": {
+      "invoice_number": "A-2026-7112",
+      "issue_date": "31.01.2026",
+      "due_date": "14.02.2026",
+      "seller_name": "Çınaraltı Kırtasiye A.Ş.",
+      "seller_tax_id": "4082555741",
+      "buyer_name": "Ilgaz Mühendislik A.Ş.",
+      "currency": "TL",
+      "subtotal": "4.147,89 TL",
+      "tax_amount": "829,58 TL",
+      "total": "4.977,47 TL"
+    }
+  },
+  {
+    "id": "invoice_20",
+    "file": "pdfs/invoice_20.pdf",
+    "document_type": "invoice",
+    "language": "en",
+    "challenge": "mixed_date_formats",
+    "values": {
+      "invoice_number": "INV-2026-8640",
+      "issue_date": "2026-07-27",
+      "due_date": "2026-08-10",
+      "seller_name": "Harrowgate Print Works Ltd",
+      "seller_tax_id": "00-9674657",
+      "buyer_name": "Fernhill Community College",
+      "currency": "GBP",
+      "subtotal": 8424.36,
+      "tax_amount": 1684.87,
+      "total": 10109.23
+    },
+    "printed": {
+      "invoice_number": "INV-2026-8640",
+      "issue_date": "27 July 2026",
+      "due_date": "2026-08-10",
+      "seller_name": "Harrowgate Print Works Ltd",
+      "seller_tax_id": "00-9674657",
+      "buyer_name": "Fernhill Community College",
+      "currency": "£",
+      "subtotal": "£8,424.36",
+      "tax_amount": "£1,684.87",
+      "total": "£10,109.23"
+    }
+  },
+  {
+    "id": "form_01",
+    "file": "pdfs/form_01.pdf",
+    "document_type": "application_form",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "applicant_name": "Duygu Işıkhan",
+      "birth_date": "2004-08-03",
+      "email": "duygu.isikhan@example.com",
+      "phone": "0500 000 57 99",
+      "university": "Mavişehir Teknik Üniversitesi",
+      "department": "Endüstri Mühendisliği",
+      "position": "Veri Analizi Stajyeri",
+      "gpa": 3.71,
+      "start_date": "2027-05-25"
+    },
+    "printed": {
+      "applicant_name": "Duygu Işıkhan",
+      "birth_date": "03.08.2004",
+      "email": "duygu.isikhan@example.com",
+      "phone": "0500 000 57 99",
+      "university": "Mavişehir Teknik Üniversitesi",
+      "department": "Endüstri Mühendisliği",
+      "position": "Veri Analizi Stajyeri",
+      "gpa": "3,71",
+      "start_date": "25.05.2027"
+    }
+  },
+  {
+    "id": "form_02",
+    "file": "pdfs/form_02.pdf",
+    "document_type": "application_form",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "applicant_name": "Nora Ashby",
+      "birth_date": "2004-05-16",
+      "email": "nora.ashby@example.com",
+      "phone": "020 7946 0039",
+      "university": "Eastvale University",
+      "department": "Statistics",
+      "position": "Software Engineering Intern",
+      "gpa": 3.95,
+      "start_date": "2027-03-03"
+    },
+    "printed": {
+      "applicant_name": "Nora Ashby",
+      "birth_date": "16 May 2004",
+      "email": "nora.ashby@example.com",
+      "phone": "020 7946 0039",
+      "university": "Eastvale University",
+      "department": "Statistics",
+      "position": "Software Engineering Intern",
+      "gpa": "3.95",
+      "start_date": "03 Mar 2027"
+    }
+  },
+  {
+    "id": "form_03",
+    "file": "pdfs/form_03.pdf",
+    "document_type": "application_form",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "applicant_name": "İrem Güngörmez",
+      "birth_date": "2002-05-22",
+      "email": "irem.gungormez@example.com",
+      "phone": "0500 000 81 84",
+      "university": "Mavişehir Teknik Üniversitesi",
+      "department": "İstatistik",
+      "position": "Yapay Zekâ Stajyeri",
+      "gpa": 3.56,
+      "start_date": "2027-03-22"
+    },
+    "printed": {
+      "applicant_name": "İrem Güngörmez",
+      "birth_date": "22.05.2002",
+      "email": "irem.gungormez@example.com",
+      "phone": "0500 000 81 84",
+      "university": "Mavişehir Teknik Üniversitesi",
+      "department": "İstatistik",
+      "position": "Yapay Zekâ Stajyeri",
+      "gpa": "3,56",
+      "start_date": "22.03.2027"
+    }
+  },
+  {
+    "id": "form_04",
+    "file": "pdfs/form_04.pdf",
+    "document_type": "application_form",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "applicant_name": "Amelia Rowntree",
+      "birth_date": "2004-07-16",
+      "email": "amelia.rowntree@example.com",
+      "phone": "020 7946 0449",
+      "university": "Marlow Institute of Technology",
+      "department": "Statistics",
+      "position": "Software Engineering Intern",
+      "gpa": 2.65,
+      "start_date": "2027-05-07"
+    },
+    "printed": {
+      "applicant_name": "Amelia Rowntree",
+      "birth_date": "16 July 2004",
+      "email": "amelia.rowntree@example.com",
+      "phone": "020 7946 0449",
+      "university": "Marlow Institute of Technology",
+      "department": "Statistics",
+      "position": "Software Engineering Intern",
+      "gpa": "2.65",
+      "start_date": "7 May 2027"
+    }
+  },
+  {
+    "id": "form_05",
+    "file": "pdfs/form_05.pdf",
+    "document_type": "application_form",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "applicant_name": "İrem Güngörmez",
+      "birth_date": "2002-03-19",
+      "email": "irem.gungormez@example.com",
+      "phone": "0500 000 33 81",
+      "university": "Mavişehir Teknik Üniversitesi",
+      "department": "Bilgisayar Mühendisliği",
+      "position": "Mobil Uygulama Stajyeri",
+      "gpa": 3.44,
+      "start_date": "2027-02-13"
+    },
+    "printed": {
+      "applicant_name": "İrem Güngörmez",
+      "birth_date": "19 Mart 2002",
+      "email": "irem.gungormez@example.com",
+      "phone": "0500 000 33 81",
+      "university": "Mavişehir Teknik Üniversitesi",
+      "department": "Bilgisayar Mühendisliği",
+      "position": "Mobil Uygulama Stajyeri",
+      "gpa": "3,44",
+      "start_date": "13 Şubat 2027"
+    }
+  },
+  {
+    "id": "form_06",
+    "file": "pdfs/form_06.pdf",
+    "document_type": "application_form",
+    "language": "en",
+    "challenge": null,
+    "values": {
+      "applicant_name": "Jonas Feldmann",
+      "birth_date": "2003-12-17",
+      "email": "jonas.feldmann@example.com",
+      "phone": "020 7946 0595",
+      "university": "Marlow Institute of Technology",
+      "department": "Statistics",
+      "position": "Software Engineering Intern",
+      "gpa": 3.65,
+      "start_date": "2027-04-08"
+    },
+    "printed": {
+      "applicant_name": "Jonas Feldmann",
+      "birth_date": "17 Dec 2003",
+      "email": "jonas.feldmann@example.com",
+      "phone": "020 7946 0595",
+      "university": "Marlow Institute of Technology",
+      "department": "Statistics",
+      "position": "Software Engineering Intern",
+      "gpa": "3.65",
+      "start_date": "08 Apr 2027"
+    }
+  },
+  {
+    "id": "form_07",
+    "file": "pdfs/form_07.pdf",
+    "document_type": "application_form",
+    "language": "tr",
+    "challenge": null,
+    "values": {
+      "applicant_name": "Elif Çağlayan",
+      "birth_date": "2005-03-01",
+      "email": "elif.caglayan@example.com",
+      "phone": "0500 000 28 81",
+      "university": "Akçadere Üniversitesi",
+      "department": "İstatistik",
+      "position": "Mobil Uygulama Stajyeri",
+      "gpa": 3.71,
+      "start_date": "2027-03-16"
+    },
+    "printed": {
+      "applicant_name": "Elif Çağlayan",
+      "birth_date": "1 Mart 2005",
+      "email": "elif.caglayan@example.com",
+      "phone": "0500 000 28 81",
+      "university": "Akçadere Üniversitesi",
+      "department": "İstatistik",
+      "position": "Mobil Uygulama Stajyeri",
+      "gpa": "3,71",
+      "start_date": "16 Mart 2027"
+    }
+  },
+  {
+    "id": "form_08",
+    "file": "pdfs/form_08.pdf",
+    "document_type": "application_form",
+    "language": "en",
+    "challenge": "missing_fields",
+    "values": {
+      "applicant_name": "Clara Whitcombe",
+      "birth_date": null,
+      "email": "clara.whitcombe@example.com",
+      "phone": null,
+      "university": "Marlow Institute of Technology",
+      "department": "Statistics",
+      "position": "Software Engineering Intern",
+      "gpa": null,
+      "start_date": "2027-04-18"
+    },
+    "printed": {
+      "applicant_name": "Clara Whitcombe",
+      "birth_date": null,
+      "email": "clara.whitcombe@example.com",
+      "phone": null,
+      "university": "Marlow Institute of Technology",
+      "department": "Statistics",
+      "position": "Software Engineering Intern",
+      "gpa": null,
+      "start_date": "18 Apr 2027"
+    }
+  },
+  {
+    "id": "form_09",
+    "file": "pdfs/form_09.pdf",
+    "document_type": "application_form",
+    "language": "tr",
+    "challenge": "distractors",
+    "values": {
+      "applicant_name": "İrem Güngörmez",
+      "birth_date": "2004-12-02",
+      "email": "irem.gungormez@example.com",
+      "phone": "0500 000 36 62",
+      "university": "Akçadere Üniversitesi",
+      "department": "İstatistik",
+      "position": "Yapay Zekâ Stajyeri",
+      "gpa": 3.02,
+      "start_date": "2027-02-17"
+    },
+    "printed": {
+      "applicant_name": "İrem Güngörmez",
+      "birth_date": "2 Aralık 2004",
+      "email": "irem.gungormez@example.com",
+      "phone": "0500 000 36 62",
+      "university": "Akçadere Üniversitesi",
+      "department": "İstatistik",
+      "position": "Yapay Zekâ Stajyeri",
+      "gpa": "3,02",
+      "start_date": "17 Şubat 2027"
+    }
+  },
+  {
+    "id": "form_10",
+    "file": "pdfs/form_10.pdf",
+    "document_type": "application_form",
+    "language": "en",
+    "challenge": "mixed_date_formats",
+    "values": {
+      "applicant_name": "Nora Ashby",
+      "birth_date": "2004-12-19",
+      "email": "nora.ashby@example.com",
+      "phone": "020 7946 0668",
+      "university": "Marlow Institute of Technology",
+      "department": "Statistics",
+      "position": "Data Analysis Intern",
+      "gpa": 3.85,
+      "start_date": "2027-06-23"
+    },
+    "printed": {
+      "applicant_name": "Nora Ashby",
+      "birth_date": "19 Dec 2004",
+      "email": "nora.ashby@example.com",
+      "phone": "020 7946 0668",
+      "university": "Marlow Institute of Technology",
+      "department": "Statistics",
+      "position": "Data Analysis Intern",
+      "gpa": "3.85",
+      "start_date": "2027-06-23"
+    }
+  }
+]
