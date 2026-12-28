@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "docquorum"
-version = "0.1.0.dev0"
+version = "1.0.0"
 description = "Multi-agent document extraction that measures whether combining LLM agents actually helps."
 readme = "README.md"
 requires-python = ">=3.12"
