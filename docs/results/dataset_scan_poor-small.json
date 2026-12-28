@@ -1,0 +1,7180 @@
+{
+  "models": {
+    "extractor A": "ollama_chat/qwen3.5:2b",
+    "extractor B": "ollama_chat/gemma4:e2b",
+    "extractor C": "ollama_chat/ministral-3:3b",
+    "verifier": "ollama_chat/gemma4:e2b",
+    "judge": "ollama_chat/gemma4:e2b",
+    "summarizer": "ollama_chat/qwen3.5:9b",
+    "assistant": "ollama_chat/qwen3.5:9b"
+  },
+  "scores": {
+    "Agent A": {
+      "invoice_01": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 3.127290299991728,
+        "tokens": 809,
+        "mistakes": [
+          "buyer_name: wrong, got 'Güneşli Kâfe İşletmesi', expected 'Güneşli Kafe İşletmesi'",
+          "tax_amount: wrong, got 1.69536, expected 1695.36"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9796967000002041,
+        "tokens": 751,
+        "mistakes": [
+          "subtotal: wrong, got 6796.9, expected 6796.93"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0205871999933152,
+        "tokens": 802,
+        "mistakes": [
+          "seller_name: wrong, got 'Şirinköy Gida San. Tic. Ltd. Sti.', expected 'Şirinköy Gıda San. Tic. Ltd. Şti.'",
+          "tax_amount: wrong, got 0.0, expected 872.35"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9780380000011064,
+        "tokens": 736,
+        "mistakes": [
+          "currency: wrong, got 'TRY', expected 'USD'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0607837999996264,
+        "tokens": 1096,
+        "mistakes": [
+          "invoice_number: wrong, got 'VEN 7313948135', expected 'FT-2026-7538'",
+          "seller_tax_id: missed, got None, expected '7313948135'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.133488200008287,
+        "tokens": 1065,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2717713000020012,
+        "tokens": 1143,
+        "mistakes": [
+          "tax_amount: wrong, got 1550.76, expected 1589.59"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1372294999891892,
+        "tokens": 1047,
+        "mistakes": [
+          "buyer_name: wrong, got 'The Copper Kettie Cafe', expected 'The Copper Kettle Cafe'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.308479700004682,
+        "tokens": 1902,
+        "mistakes": [
+          "seller_tax_id: wrong, got 'VEN:0534275439', expected '0534275439'",
+          "subtotal: wrong, got 1250.5, expected 71449.74",
+          "tax_amount: wrong, got 2925.65, expected 11364.29"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2379661000013584,
+        "tokens": 1715,
+        "mistakes": [
+          "seller_name: wrong, got 'Quilibridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.30018609999388,
+        "tokens": 1976,
+        "mistakes": [
+          "subtotal: wrong, got 84404.9, expected 75964.41",
+          "tax_amount: wrong, got 4349.98, expected 10842.9"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.185651499996311,
+        "tokens": 993,
+        "mistakes": [
+          "seller_name: wrong, got 'é Quillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.250584199995501,
+        "tokens": 1192,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1703732999885688,
+        "tokens": 1005,
+        "mistakes": [
+          "seller_tax_id: wrong, got '1D 00-5586974', expected '00-5586974'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 3,
+        "wrong": 4,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 1,
+        "seconds": 1.0847775000002002,
+        "tokens": 1084,
+        "mistakes": [
+          "invoice_number: invented, got '> SP-2026-9149', expected None",
+          "seller_name: wrong, got 'Kuzey Işık Yazılım Ltd. Sti.', expected 'Kuzey Işık Yazılım Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kafe isietmesi', expected 'Güneşli Kafe İşletmesi'",
+          "subtotal: wrong, got 12623.95, expected 11992.75",
+          "tax_amount: wrong, got 881.45, expected 1517.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 1.0819175000069663,
+        "tokens": 911,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None",
+          "seller_tax_id: invented, got '00-6868874', expected None"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 1.0270898000017041,
+        "tokens": 1114,
+        "mistakes": [
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1958281000115676,
+        "tokens": 1522,
+        "mistakes": [
+          "subtotal: wrong, got 4758.25, expected 50025.87",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2407478999957675,
+        "tokens": 1157,
+        "mistakes": [
+          "seller_name: wrong, got 'Öztürkmeri Ofis Sistemleri A.5.', expected 'Öztürkmen Ofis Sistemleri A.Ş.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 4,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 1.0821288000006462,
+        "tokens": 1288,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: wrong, got 15699.67, expected 57827.91",
+          "tax_amount: wrong, got 0.0, expected 9263.25",
+          "total: wrong, got 15699.67, expected 67091.16"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0653681999974651,
+        "tokens": 676,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9268999999912921,
+        "tokens": 603,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.087563000008231,
+        "tokens": 862,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez@exanipie.com', expected 'irem.gungormez@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9275331999961054,
+        "tokens": 738,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0734637000132352,
+        "tokens": 859,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9501822000020184,
+        "tokens": 737,
+        "mistakes": [
+          "email: wrong, got 'lukas.vandermeerGgexample.com', expected 'lukas.vandermeer@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0659789000055753,
+        "tokens": 847,
+        "mistakes": [
+          "email: wrong, got 'ozan,kilicarslarn(Gexample.com', expected 'ozan.kilicarslan@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 4,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7847059999912744,
+        "tokens": 685,
+        "mistakes": [
+          "email: wrong, got 'nora.ashby@exampie.com', expected 'nora.ashby@example.com'",
+          "start_date: wrong, got '2027-04-02', expected '2027-04-20'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.8313230999920052,
+        "tokens": 785,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.753168099996401,
+        "tokens": 685,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      }
+    },
+    "Agent B": {
+      "invoice_01": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 5.109744400004274,
+        "tokens": 818,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'A-2026-4633'",
+          "buyer_name: wrong, got 'Güneşli Kâfe İşletmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5333074000081979,
+        "tokens": 778,
+        "mistakes": [
+          "subtotal: wrong, got 6796.9, expected 6796.93"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.562746400013566,
+        "tokens": 830,
+        "mistakes": [
+          "seller_name: wrong, got 'Şirinköy Gida San. Tic. Ltd. Sti.', expected 'Şirinköy Gıda San. Tic. Ltd. Şti.'",
+          "tax_amount: wrong, got 9420.0, expected 872.35"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5238081999996211,
+        "tokens": 761,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.598249400005443,
+        "tokens": 1116,
+        "mistakes": [
+          "invoice_number: wrong, got 'ET-2026-7538', expected 'FT-2026-7538'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5722925000009127,
+        "tokens": 1089,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7",
+          "tax_amount: wrong, got 1566.0, expected 3155.94"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5840526999963913,
+        "tokens": 1144,
+        "mistakes": [
+          "seller_tax_id: missed, got None, expected '9938080692'",
+          "tax_amount: wrong, got 1550.76, expected 1589.59"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.585649700005888,
+        "tokens": 1070,
+        "mistakes": [
+          "buyer_name: wrong, got 'The Copper Kettie Cafe', expected 'The Copper Kettle Cafe'",
+          "tax_amount: wrong, got 608.16, expected 3088.53"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6643151000025682,
+        "tokens": 1905,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6157888000016101,
+        "tokens": 1736,
+        "mistakes": [
+          "seller_name: wrong, got 'Quilibridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "tax_amount: wrong, got 2566.71, expected 13273.39"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6867269999929704,
+        "tokens": 1982,
+        "mistakes": [
+          "tax_amount: wrong, got 6492.92, expected 10842.9"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5596590000059223,
+        "tokens": 1019,
+        "mistakes": [
+          "seller_name: wrong, got 'é Quillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "subtotal: wrong, got 20482.04, expected 19429.44"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6409513999969931,
+        "tokens": 1208,
+        "mistakes": [
+          "subtotal: wrong, got 11111.99, expected 19880.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.608928300003754,
+        "tokens": 1024,
+        "mistakes": [
+          "seller_tax_id: wrong, got '1D 00-5586974', expected '00-5586974'",
+          "subtotal: wrong, got 16390.87, expected 14751.51"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 5,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.5292730999935884,
+        "tokens": 1093,
+        "mistakes": [
+          "seller_name: wrong, got 'Kuzey Işık Yazılım Ltd. Sti.', expected 'Kuzey Işık Yazılım Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kafe isietmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 1,
+        "seconds": 0.5574334999982966,
+        "tokens": 925,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.5356539000058547,
+        "tokens": 1125,
+        "mistakes": [
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.7559664000000339,
+        "tokens": 1545,
+        "mistakes": [
+          "subtotal: wrong, got 5265.81, expected 50025.87",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6434308000025339,
+        "tokens": 1166,
+        "mistakes": [
+          "seller_name: wrong, got 'Öztürkmeri Ofis Sistemleri', expected 'Öztürkmen Ofis Sistemleri A.Ş.'",
+          "subtotal: wrong, got 14121.52, expected 12709.37"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 4,
+        "wrong": 2,
+        "missed": 1,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 0.58325509999122,
+        "tokens": 1307,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: wrong, got 3719.28, expected 57827.91",
+          "tax_amount: missed, got None, expected 9263.25",
+          "total: wrong, got 1175.73, expected 67091.16"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5620221999997739,
+        "tokens": 682,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5092723999987356,
+        "tokens": 622,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6243475000082981,
+        "tokens": 859,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez@exanipie.com', expected 'irem.gungormez@example.com'",
+          "university: wrong, got 'Kavaklı Üniversitesi', expected 'Akçadere Üniversitesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5422528999915812,
+        "tokens": 755,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5714541999914218,
+        "tokens": 860,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "start_date: wrong, got '2027-01-01', expected '2027-05-01'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5179919999936828,
+        "tokens": 750,
+        "mistakes": [
+          "email: wrong, got 'lukas.vandermeerGgexample.com', expected 'lukas.vandermeer@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6035749000002397,
+        "tokens": 859,
+        "mistakes": [
+          "email: wrong, got 'ozan,kilicarslarn(Gexample.com', expected 'ozan.kilicarslan@example.com'",
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 5,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.4073699000000488,
+        "tokens": 693,
+        "mistakes": [
+          "email: wrong, got 'nora.ashby@exampie.com', expected 'nora.ashby@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 1,
+        "seconds": 0.4534348000015598,
+        "tokens": 806,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 1,
+        "seconds": 0.466391099995235,
+        "tokens": 703,
+        "mistakes": [
+          "gpa: invented, got 82.29, expected None"
+        ],
+        "confidence": [],
+        "verdicts": []
+      }
+    },
+    "Agent C": {
+      "invoice_01": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 3.2364814000029583,
+        "tokens": 792,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'A-2026-4633'",
+          "seller_name: wrong, got 'Satie: Gümüşdere Lojistik Ltd. Şti', expected 'Gümüşdere Lojistik Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kâfe İşletmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1404094999888912,
+        "tokens": 735,
+        "mistakes": [
+          "subtotal: wrong, got 6796.9, expected 6796.93"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2283238999953028,
+        "tokens": 799,
+        "mistakes": [
+          "seller_name: wrong, got 'Şirinköy Gida San. Tic. Ltd. Sti.', expected 'Şirinköy Gıda San. Tic. Ltd. Şti.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1500102000136394,
+        "tokens": 720,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2061616999999387,
+        "tokens": 1089,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'FT-2026-7538'",
+          "seller_tax_id: wrong, got 'VEN 7313948135', expected '7313948135'",
+          "buyer_name: wrong, got 'Sayın Ilgaz Mühendislik A.Ş.', expected 'Ilgaz Mühendislik A.Ş.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1732188000023598,
+        "tokens": 1055,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2650486000056844,
+        "tokens": 1113,
+        "mistakes": [
+          "seller_tax_id: missed, got None, expected '9938080692'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1906044000061229,
+        "tokens": 1032,
+        "mistakes": [
+          "buyer_name: wrong, got 'The Copper Kettie Cafe', expected 'The Copper Kettle Cafe'",
+          "subtotal: wrong, got 20537.15, expected 18483.43"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.3875332000025082,
+        "tokens": 1897,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 3,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1561141999991378,
+        "tokens": 1689,
+        "mistakes": [
+          "issue_date: missed, got None, expected '2026-03-28'",
+          "seller_name: wrong, got 'Quilibridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "subtotal: missed, got None, expected 79200.51",
+          "tax_amount: missed, got None, expected 13273.39"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.4431748999923002,
+        "tokens": 1980,
+        "mistakes": [
+          "buyer_name: wrong, got 'Sayın Yıldıztepe Eğitim Kurumları', expected 'Yıldıztepe Eğitim Kurumları'",
+          "tax_amount: wrong, got 4349.98, expected 10842.9"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2287155999947572,
+        "tokens": 987,
+        "mistakes": [
+          "seller_name: wrong, got 'é Quillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1679582000069786,
+        "tokens": 1176,
+        "mistakes": [
+          "due_date: missed, got None, expected '2026-07-07'",
+          "subtotal: wrong, got 19400.09, expected 19880.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1893490000074962,
+        "tokens": 995,
+        "mistakes": [
+          "seller_tax_id: wrong, got '1D 00-5586974', expected '00-5586974'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 5,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.9697449999948731,
+        "tokens": 1064,
+        "mistakes": [
+          "seller_name: wrong, got 'Kuzey Işık Yazılım Ltd. Sti.', expected 'Kuzey Işık Yazılım Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kafe isietmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.9013411000050837,
+        "tokens": 884,
+        "mistakes": [
+          "subtotal: wrong, got 11720.94, expected 11134.89"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.9879102999984752,
+        "tokens": 1102,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 3,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1179050000064308,
+        "tokens": 1502,
+        "mistakes": [
+          "currency: missed, got None, expected 'USD'",
+          "subtotal: missed, got None, expected 50025.87",
+          "tax_amount: missed, got None, expected 7086.74",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2242465000017546,
+        "tokens": 1138,
+        "mistakes": [
+          "due_date: missed, got None, expected '2026-05-15'",
+          "seller_name: wrong, got 'Öztürkmeri Ofis Sistemleri A.Ş.', expected 'Öztürkmen Ofis Sistemleri A.Ş.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 4,
+        "wrong": 0,
+        "missed": 3,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.8088763999985531,
+        "tokens": 1242,
+        "mistakes": [
+          "subtotal: missed, got None, expected 57827.91",
+          "tax_amount: missed, got None, expected 9263.25",
+          "total: missed, got None, expected 67091.16"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0064053000096465,
+        "tokens": 658,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8454405999946175,
+        "tokens": 582,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 7,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0105417000013404,
+        "tokens": 842,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez@exanipie.com', expected 'irem.gungormez@example.com'",
+          "university: missed, got None, expected 'Akçadere Üniversitesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8603179999918211,
+        "tokens": 713,
+        "mistakes": [
+          "university: missed, got None, expected 'Marlow Institute of Technology'",
+          "department: missed, got None, expected 'Computer Science'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9790553999919211,
+        "tokens": 835,
+        "mistakes": [
+          "university: missed, got None, expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 7,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8696320000017295,
+        "tokens": 705,
+        "mistakes": [
+          "birth_date: missed, got None, expected '2002-03-01'",
+          "email: wrong, got 'lukas.vandermeerGgexample.com', expected 'lukas.vandermeer@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9337446999998065,
+        "tokens": 821,
+        "mistakes": [
+          "email: missed, got None, expected 'ozan.kilicarslan@example.com'",
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 5,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7512072999961674,
+        "tokens": 662,
+        "mistakes": [
+          "email: wrong, got 'nora.ashby@exampie.com', expected 'nora.ashby@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.8062341999902856,
+        "tokens": 772,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7053391000081319,
+        "tokens": 661,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      }
+    },
+    "majority": {
+      "invoice_01": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 11.47351609999896,
+        "tokens": 2419,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'A-2026-4633'",
+          "buyer_name: wrong, got 'Güneşli Kâfe İşletmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.653413599997293,
+        "tokens": 2264,
+        "mistakes": [
+          "subtotal: wrong, got 6796.9, expected 6796.93"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.811657500002184,
+        "tokens": 2431,
+        "mistakes": [
+          "seller_name: wrong, got 'Şirinköy Gida San. Tic. Ltd. Sti.', expected 'Şirinköy Gıda San. Tic. Ltd. Şti.'",
+          "tax_amount: wrong, got 0.0, expected 872.35"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.651856400014367,
+        "tokens": 2217,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.865194900005008,
+        "tokens": 3301,
+        "mistakes": [
+          "invoice_number: wrong, got 'VEN 7313948135', expected 'FT-2026-7538'",
+          "seller_tax_id: missed, got None, expected '7313948135'"
+        ],
+        "confidence": [
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.8789995000115596,
+        "tokens": 3209,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.120872600004077,
+        "tokens": 3400,
+        "mistakes": [
+          "seller_tax_id: missed, got None, expected '9938080692'",
+          "tax_amount: wrong, got 1550.76, expected 1589.59"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.9134836000012,
+        "tokens": 3149,
+        "mistakes": [
+          "buyer_name: wrong, got 'The Copper Kettie Cafe', expected 'The Copper Kettle Cafe'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.3603280000097584,
+        "tokens": 5704,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.0098691000021063,
+        "tokens": 5140,
+        "mistakes": [
+          "seller_name: wrong, got 'Quilibridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.4300879999791505,
+        "tokens": 5938,
+        "mistakes": [
+          "tax_amount: wrong, got 4349.98, expected 10842.9"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.9740260999969905,
+        "tokens": 2999,
+        "mistakes": [
+          "seller_name: wrong, got 'é Quillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.0594937999994727,
+        "tokens": 3576,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.968650599999819,
+        "tokens": 3024,
+        "mistakes": [
+          "seller_tax_id: wrong, got '1D 00-5586974', expected '00-5586974'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 5,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.5837955999886617,
+        "tokens": 3241,
+        "mistakes": [
+          "seller_name: wrong, got 'Kuzey Işık Yazılım Ltd. Sti.', expected 'Kuzey Işık Yazılım Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kafe isietmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 3,
+        "seconds": 2.5406921000103466,
+        "tokens": 2720,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.550654000006034,
+        "tokens": 3341,
+        "mistakes": [
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.0696995000180323,
+        "tokens": 4569,
+        "mistakes": [
+          "subtotal: wrong, got 4758.25, expected 50025.87",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.108425200000056,
+        "tokens": 3461,
+        "mistakes": [
+          "seller_name: wrong, got 'Öztürkmeri Ofis Sistemleri A.5.', expected 'Öztürkmen Ofis Sistemleri A.Ş.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 4,
+        "wrong": 2,
+        "missed": 1,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 3,
+        "seconds": 2.4742602999904193,
+        "tokens": 3837,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: wrong, got 15699.67, expected 57827.91",
+          "tax_amount: missed, got None, expected 9263.25",
+          "total: wrong, got 15699.67, expected 67091.16"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            0.33,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.6337957000068855,
+        "tokens": 2016,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.2816129999846453,
+        "tokens": 1807,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.7224522000178695,
+        "tokens": 2563,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez@exanipie.com', expected 'irem.gungormez@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.3301040999795077,
+        "tokens": 2206,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.623973299996578,
+        "tokens": 2554,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.3378061999974307,
+        "tokens": 2192,
+        "mistakes": [
+          "email: wrong, got 'lukas.vandermeerGgexample.com', expected 'lukas.vandermeer@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.6032985000056215,
+        "tokens": 2527,
+        "mistakes": [
+          "email: wrong, got 'ozan,kilicarslarn(Gexample.com', expected 'ozan.kilicarslan@example.com'",
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 5,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9432831999874907,
+        "tokens": 2040,
+        "mistakes": [
+          "email: wrong, got 'nora.ashby@exampie.com', expected 'nora.ashby@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.0909920999838505,
+        "tokens": 2363,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.924898299999768,
+        "tokens": 2049,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      }
+    },
+    "judge": {
+      "invoice_01": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 11.728235399990808,
+        "tokens": 2940,
+        "mistakes": [
+          "seller_name: wrong, got 'Satie: Gümüşdere Lojistik Ltd. Şti', expected 'Gümüşdere Lojistik Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kâfe İşletmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.653413599997293,
+        "tokens": 2264,
+        "mistakes": [
+          "subtotal: wrong, got 6796.9, expected 6796.93"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.09508790000109,
+        "tokens": 2857,
+        "mistakes": [
+          "seller_name: wrong, got 'Şirinköy Gida San. Tic. Ltd. Sti.', expected 'Şirinköy Gıda San. Tic. Ltd. Şti.'",
+          "tax_amount: wrong, got 9420.0, expected 872.35"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8800548000144772,
+        "tokens": 2578,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.093118600008893,
+        "tokens": 4143,
+        "mistakes": [
+          "invoice_number: wrong, got 'ET-2026-7538', expected 'FT-2026-7538'",
+          "seller_tax_id: wrong, got 'VEN 7313948135', expected '7313948135'",
+          "buyer_name: wrong, got 'Sayın Ilgaz Mühendislik A.Ş.', expected 'Ilgaz Mühendislik A.Ş.'"
+        ],
+        "confidence": [
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.189153300016187,
+        "tokens": 3944,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7",
+          "tax_amount: wrong, got 1566.0, expected 3155.94"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.372864799996023,
+        "tokens": 4193,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1454028000007384,
+        "tokens": 3866,
+        "mistakes": [
+          "buyer_name: wrong, got 'The Copper Kettie Cafe', expected 'The Copper Kettle Cafe'",
+          "subtotal: wrong, got 20537.15, expected 18483.43"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.7048524000128964,
+        "tokens": 7302,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.393659800000023,
+        "tokens": 6580,
+        "mistakes": [
+          "seller_name: wrong, got 'Quilibridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.7320610999740893,
+        "tokens": 7598,
+        "mistakes": [
+          "buyer_name: wrong, got 'Sayın Yıldıztepe Eğitim Kurumları', expected 'Yıldıztepe Eğitim Kurumları'",
+          "tax_amount: wrong, got 6492.92, expected 10842.9"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.210493000005954,
+        "tokens": 3617,
+        "mistakes": [
+          "seller_name: wrong, got 'é Quillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "subtotal: wrong, got 20482.04, expected 19429.44"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.3026831000024686,
+        "tokens": 4438,
+        "mistakes": [
+          "subtotal: wrong, got 19400.09, expected 19880.09"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.21258150000358,
+        "tokens": 3647,
+        "mistakes": [
+          "seller_tax_id: wrong, got '1D 00-5586974', expected '00-5586974'",
+          "subtotal: wrong, got 16390.87, expected 14751.51"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 4,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.8817249999847263,
+        "tokens": 4052,
+        "mistakes": [
+          "invoice_number: invented, got '> SP-2026-9149', expected None",
+          "seller_name: wrong, got 'Kuzey Işık Yazılım Ltd. Sti.', expected 'Kuzey Işık Yazılım Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kafe isietmesi', expected 'Güneşli Kafe İşletmesi'",
+          "subtotal: wrong, got 12623.95, expected 11992.75"
+        ],
+        "confidence": [
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 4,
+        "seconds": 2.8472431000118377,
+        "tokens": 3369,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None",
+          "seller_tax_id: invented, got '00-6868874', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.791529599999194,
+        "tokens": 4088,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.4288813000166556,
+        "tokens": 5818,
+        "mistakes": [
+          "subtotal: wrong, got 4758.25, expected 50025.87",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.4109592999884626,
+        "tokens": 4339,
+        "mistakes": [
+          "seller_name: wrong, got 'Öztürkmeri Ofis Sistemleri A.5.', expected 'Öztürkmen Ofis Sistemleri A.Ş.'",
+          "subtotal: wrong, got 14121.52, expected 12709.37"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 4,
+        "wrong": 1,
+        "missed": 2,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 4,
+        "seconds": 2.848562499988475,
+        "tokens": 4966,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: missed, got None, expected 57827.91",
+          "tax_amount: missed, got None, expected 9263.25",
+          "total: wrong, got 15699.67, expected 67091.16"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            0.33,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.6337957000068855,
+        "tokens": 2016,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.2816129999846453,
+        "tokens": 1807,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.996625200015842,
+        "tokens": 3082,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez@exanipie.com', expected 'irem.gungormez@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.5979922999831615,
+        "tokens": 2661,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.894021600004635,
+        "tokens": 3164,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "start_date: wrong, got '2027-01-01', expected '2027-05-01'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.539536099997349,
+        "tokens": 2617,
+        "mistakes": [
+          "email: wrong, got 'lukas.vandermeerGgexample.com', expected 'lukas.vandermeer@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8451596000086283,
+        "tokens": 3121,
+        "mistakes": [
+          "email: wrong, got 'ozan,kilicarslarn(Gexample.com', expected 'ozan.kilicarslan@example.com'",
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 5,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.2151233999902615,
+        "tokens": 2444,
+        "mistakes": [
+          "email: wrong, got 'nora.ashby@exampie.com', expected 'nora.ashby@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.3248350999929244,
+        "tokens": 2844,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.104498800006695,
+        "tokens": 2439,
+        "mistakes": [
+          "gpa: invented, got 82.29, expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      }
+    },
+    "weighted": {
+      "invoice_01": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 11.861462400003802,
+        "tokens": 3049,
+        "mistakes": [
+          "buyer_name: wrong, got 'Güneşli Kâfe İşletmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.77,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_02": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.816599199999473,
+        "tokens": 2689,
+        "mistakes": [
+          "subtotal: wrong, got 6796.9, expected 6796.93"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.6,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_03": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1130440999986604,
+        "tokens": 2964,
+        "mistakes": [
+          "seller_name: wrong, got 'Şirinköy Gida San. Tic. Ltd. Sti.', expected 'Şirinköy Gıda San. Tic. Ltd. Şti.'",
+          "tax_amount: wrong, got 9420.0, expected 872.35"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.71,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ]
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.9202457000210416,
+        "tokens": 2674,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.91,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_05": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.2814895000046818,
+        "tokens": 4282,
+        "mistakes": [
+          "invoice_number: wrong, got 'VEN 7313948135', expected 'FT-2026-7538'"
+        ],
+        "confidence": [
+          [
+            0.4,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.4,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_06": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1202918000053614,
+        "tokens": 4055,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_07": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.418833599993377,
+        "tokens": 4273,
+        "mistakes": [
+          "tax_amount: wrong, got 1550.76, expected 1589.59"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_08": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1566960999916773,
+        "tokens": 3977,
+        "mistakes": [
+          "buyer_name: wrong, got 'The Copper Kettie Cafe', expected 'The Copper Kettle Cafe'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.7976416000019526,
+        "tokens": 7452,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.51,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_10": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.3451752999972086,
+        "tokens": 6646,
+        "mistakes": [
+          "seller_name: wrong, got 'Quilibridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            0.4,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_11": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.8066215999715496,
+        "tokens": 7748,
+        "mistakes": [
+          "tax_amount: wrong, got 4349.98, expected 10842.9"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_12": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.162727700007963,
+        "tokens": 3701,
+        "mistakes": [
+          "seller_name: wrong, got 'é Quillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.36141189999762,
+        "tokens": 4541,
+        "mistakes": [
+          "subtotal: missed, got None, expected 19880.09"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ]
+      },
+      "invoice_14": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1524244000029285,
+        "tokens": 3731,
+        "mistakes": [
+          "seller_tax_id: wrong, got '1D 00-5586974', expected '00-5586974'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_15": {
+        "correct": 5,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.8693639999983134,
+        "tokens": 4160,
+        "mistakes": [
+          "invoice_number: invented, got '> SP-2026-9149', expected None",
+          "seller_name: wrong, got 'Kuzey Işık Yazılım Ltd. Sti.', expected 'Kuzey Işık Yazılım Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kafe isietmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [
+          [
+            0.5,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.8240121999988332,
+        "tokens": 3445,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.42,
+            false
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.31,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.748165400014841,
+        "tokens": 4169,
+        "mistakes": [
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ],
+        "confidence": [
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_18": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.3741296000225702,
+        "tokens": 5882,
+        "mistakes": [
+          "subtotal: wrong, got 5265.81, expected 50025.87",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            0.28,
+            false
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            false
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_19": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.5063179999997374,
+        "tokens": 4473,
+        "mistakes": [
+          "seller_name: wrong, got 'Öztürkmeri Ofis Sistemleri A.5.', expected 'Öztürkmen Ofis Sistemleri A.Ş.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            0.38,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_20": {
+        "correct": 4,
+        "wrong": 2,
+        "missed": 1,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 4,
+        "seconds": 2.842852000001585,
+        "tokens": 5050,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: wrong, got 3719.28, expected 57827.91",
+          "tax_amount: missed, got None, expected 9263.25",
+          "total: wrong, got 1175.73, expected 67091.16"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.42,
+            false
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.59,
+            false
+          ],
+          [
+            0.31,
+            false
+          ],
+          [
+            0.59,
+            false
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.6337957000068855,
+        "tokens": 2016,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.2816129999846453,
+        "tokens": 1807,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.9615415000153007,
+        "tokens": 3151,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez@exanipie.com', expected 'irem.gungormez@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.4,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.6097968999820296,
+        "tokens": 2725,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.4,
+            false
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.9170446999924025,
+        "tokens": 3242,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            0.51,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            false,
+            false
+          ]
+        ]
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.490126799995778,
+        "tokens": 2668,
+        "mistakes": [
+          "email: wrong, got 'lukas.vandermeerGgexample.com', expected 'lukas.vandermeer@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.42,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            true
+          ]
+        ]
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.9396829000033904,
+        "tokens": 3189,
+        "mistakes": [
+          "email: wrong, got 'ozan,kilicarslarn(Gexample.com', expected 'ozan.kilicarslan@example.com'",
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "form_08": {
+        "correct": 5,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.2361184999899706,
+        "tokens": 2531,
+        "mistakes": [
+          "email: wrong, got 'nora.ashby@exampie.com', expected 'nora.ashby@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            0.51,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.339725699988776,
+        "tokens": 2893,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.0763939000025857,
+        "tokens": 2489,
+        "mistakes": [
+          "gpa: invented, got 82.29, expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    "oracle": {
+      "invoice_01": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "buyer_name: wrong, got 'Güneşli Kâfe İşletmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "subtotal: wrong, got 6796.9, expected 6796.93"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "seller_name: wrong, got 'Şirinköy Gida San. Tic. Ltd. Sti.', expected 'Şirinköy Gıda San. Tic. Ltd. Şti.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "invoice_number: wrong, got 'VEN 7313948135', expected 'FT-2026-7538'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "buyer_name: wrong, got 'The Copper Kettie Cafe', expected 'The Copper Kettle Cafe'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "seller_name: wrong, got 'Quilibridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "tax_amount: wrong, got 4349.98, expected 10842.9"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "seller_name: wrong, got 'é Quillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "seller_tax_id: wrong, got '1D 00-5586974', expected '00-5586974'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 5,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "seller_name: wrong, got 'Kuzey Işık Yazılım Ltd. Sti.', expected 'Kuzey Işık Yazılım Ltd. Şti.'",
+          "buyer_name: wrong, got 'Güneşli Kafe isietmesi', expected 'Güneşli Kafe İşletmesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "subtotal: wrong, got 4758.25, expected 50025.87",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "seller_name: wrong, got 'Öztürkmeri Ofis Sistemleri A.5.', expected 'Öztürkmen Ofis Sistemleri A.Ş.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 4,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "subtotal: wrong, got 15699.67, expected 57827.91",
+          "tax_amount: wrong, got 0.0, expected 9263.25",
+          "total: wrong, got 15699.67, expected 67091.16"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez@exanipie.com', expected 'irem.gungormez@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "email: wrong, got 'lukas.vandermeerGgexample.com', expected 'lukas.vandermeer@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "email: wrong, got 'ozan,kilicarslarn(Gexample.com', expected 'ozan.kilicarslan@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 5,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "email: wrong, got 'nora.ashby@exampie.com', expected 'nora.ashby@example.com'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      }
+    }
+  }
+}

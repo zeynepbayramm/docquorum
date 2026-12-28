@@ -1,0 +1,6923 @@
+{
+  "models": {
+    "extractor A": "ollama_chat/qwen3.5:2b",
+    "extractor B": "ollama_chat/gemma4:e2b",
+    "extractor C": "ollama_chat/ministral-3:3b",
+    "verifier": "ollama_chat/gemma4:e2b",
+    "judge": "ollama_chat/gemma4:e2b",
+    "summarizer": "ollama_chat/qwen3.5:9b",
+    "assistant": "ollama_chat/qwen3.5:9b"
+  },
+  "scores": {
+    "Agent A": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 6.655272800009698,
+        "tokens": 805,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9844819999998435,
+        "tokens": 729,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0611061999952653,
+        "tokens": 824,
+        "mistakes": [
+          "buyer_name: wrong, got 'Yıldıztepe Eğitim Kurumları SSS', expected 'Yıldıztepe Eğitim Kurumları'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9640428999991855,
+        "tokens": 757,
+        "mistakes": [
+          "currency: wrong, got 'TRY', expected 'USD'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0959904000046663,
+        "tokens": 1103,
+        "mistakes": [
+          "seller_tax_id: wrong, got 'VKN 7313948135', expected '7313948135'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.140961499986588,
+        "tokens": 1057,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2446278999996139,
+        "tokens": 1101,
+        "mistakes": [
+          "tax_amount: wrong, got 1550.76, expected 1589.59"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1211325000040233,
+        "tokens": 1044,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2582356999919284,
+        "tokens": 1872,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 71449.74",
+          "tax_amount: wrong, got 2925.65, expected 11364.29"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.178755300003104,
+        "tokens": 1683,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.3077515000040876,
+        "tokens": 1942,
+        "mistakes": [
+          "subtotal: wrong, got 84404.9, expected 75964.41",
+          "tax_amount: wrong, got 6492.92, expected 10842.9"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1080438999924809,
+        "tokens": 989,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "total: wrong, got 21778.09, expected 21878.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1337401000055252,
+        "tokens": 1193,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09",
+          "tax_amount: wrong, got 643.69, expected 3332.34"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1162900000053924,
+        "tokens": 993,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 1.164657299988903,
+        "tokens": 1098,
+        "mistakes": [
+          "invoice_number: invented, got 'SP-2026-9149', expected None",
+          "seller_tax_id: invented, got '2174032198', expected None"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 1.0499312000029022,
+        "tokens": 898,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None",
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "seller_tax_id: invented, got '00-6868874', expected None"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 1.0105193999916082,
+        "tokens": 1106,
+        "mistakes": [
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 6,
+        "wrong": 4,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1741293999948539,
+        "tokens": 1488,
+        "mistakes": [
+          "currency: wrong, got 'TRY', expected 'USD'",
+          "subtotal: wrong, got 14762.61, expected 50025.87",
+          "tax_amount: wrong, got 7067.43, expected 7086.74",
+          "total: wrong, got 21830.04, expected 57112.61"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.279124499997124,
+        "tokens": 1128,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 1.1586733000003733,
+        "tokens": 1428,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: wrong, got 60871.48, expected 57827.91"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0421277999994345,
+        "tokens": 678,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8886839000042528,
+        "tokens": 602,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0575396999920486,
+        "tokens": 854,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9079180999979144,
+        "tokens": 736,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0437391999876127,
+        "tokens": 845,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9281230000051437,
+        "tokens": 731,
+        "mistakes": [
+          "gpa: wrong, got 3.06, expected 3.86"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.027879799992661,
+        "tokens": 842,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 5,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7724058000021614,
+        "tokens": 681,
+        "mistakes": [
+          "start_date: wrong, got '2027-04-02', expected '2027-04-20'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.8188319000037154,
+        "tokens": 786,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.755753100005677,
+        "tokens": 686,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      }
+    },
+    "Agent B": {
+      "invoice_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 16.678458099995623,
+        "tokens": 815,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'A-2026-4633'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5321885000012117,
+        "tokens": 756,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5721699999994598,
+        "tokens": 841,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5570202999952016,
+        "tokens": 781,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6223891999979969,
+        "tokens": 1111,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5932770999934291,
+        "tokens": 1081,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6283850999898277,
+        "tokens": 1109,
+        "mistakes": [
+          "tax_amount: wrong, got 1550.76, expected 1589.59"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5788445000071079,
+        "tokens": 1064,
+        "mistakes": [
+          "tax_amount: wrong, got 608.16, expected 3088.53"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6463232999958564,
+        "tokens": 1877,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6413804999901913,
+        "tokens": 1702,
+        "mistakes": [
+          "tax_amount: wrong, got 2566.71, expected 13273.39"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.7048762000049464,
+        "tokens": 1946,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5703275999985635,
+        "tokens": 1016,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "tax_amount: wrong, got 1437.24, expected 2448.65",
+          "total: wrong, got 21178.09, expected 21878.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.6343717999989167,
+        "tokens": 1210,
+        "mistakes": [
+          "subtotal: wrong, got 22099.0, expected 19880.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5761763000045903,
+        "tokens": 1014,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.5258444999926724,
+        "tokens": 1092,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 1,
+        "seconds": 0.5041474999889033,
+        "tokens": 914,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None",
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 5,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.538715200003935,
+        "tokens": 1118,
+        "mistakes": [
+          "subtotal: wrong, got 21629.78, expected 20548.29",
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5952423999988241,
+        "tokens": 1520,
+        "mistakes": [
+          "subtotal: wrong, got 526.52, expected 50025.87",
+          "tax_amount: wrong, got 291.43, expected 7086.74",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.618395600002259,
+        "tokens": 1141,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 1,
+        "seconds": 0.5904602999944473,
+        "tokens": 1447,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5453626999951666,
+        "tokens": 682,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.48991709999972954,
+        "tokens": 621,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5950817999982974,
+        "tokens": 850,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez©example.com', expected 'irem.gungormez@example.com'",
+          "university: wrong, got 'Kavaklı Üniversitesi', expected 'Akçadere Üniversitesi'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5349493999965489,
+        "tokens": 753,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5622485000058077,
+        "tokens": 854,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: wrong, got 355.0, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5270576000039,
+        "tokens": 746,
+        "mistakes": [
+          "gpa: wrong, got 3.6, expected 3.86"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.5379645000066375,
+        "tokens": 852,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.4001315000059549,
+        "tokens": 690,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 1,
+        "seconds": 0.4836847999977181,
+        "tokens": 803,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.4440074000012828,
+        "tokens": 699,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      }
+    },
+    "Agent C": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 6.7735477999958675,
+        "tokens": 796,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9899201000080211,
+        "tokens": 713,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2591268999967724,
+        "tokens": 815,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1447440000047209,
+        "tokens": 745,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2682379000034416,
+        "tokens": 1089,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2350180000066757,
+        "tokens": 1048,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2916270999994595,
+        "tokens": 1084,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2455078999919351,
+        "tokens": 1032,
+        "mistakes": [
+          "subtotal: wrong, got 20537.15, expected 18483.43"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.4568732999905478,
+        "tokens": 1871,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2668768000003183,
+        "tokens": 1666,
+        "mistakes": [
+          "subtotal: missed, got None, expected 79200.51",
+          "tax_amount: missed, got None, expected 13273.39"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.4088735999976052,
+        "tokens": 1934,
+        "mistakes": [
+          "invoice_number: missed, got None, expected 'A-2026-5033'",
+          "buyer_name: wrong, got 'Sayın Yıldıztepe Eğitim Kurumları', expected 'Yıldıztepe Eğitim Kurumları'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2214662000042154,
+        "tokens": 984,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.1658157000056235,
+        "tokens": 1176,
+        "mistakes": [
+          "due_date: missed, got None, expected '2026-07-07'",
+          "subtotal: wrong, got 19990.09, expected 19880.09",
+          "tax_amount: wrong, got 643.69, expected 3332.34"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2078519999922719,
+        "tokens": 983,
+        "mistakes": [
+          "currency: missed, got None, expected 'USD'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.9934656999976141,
+        "tokens": 1066,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 5,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.9073085999989416,
+        "tokens": 871,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "subtotal: wrong, got 11720.94, expected 11134.89"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.9766381999943405,
+        "tokens": 1092,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 4,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0875622000021394,
+        "tokens": 1462,
+        "mistakes": [
+          "currency: missed, got None, expected 'USD'",
+          "subtotal: missed, got None, expected 50025.87",
+          "tax_amount: missed, got None, expected 7086.74",
+          "total: missed, got None, expected 57112.61"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.2494383000012022,
+        "tokens": 1117,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.9858910000039032,
+        "tokens": 1402,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 1.0007403999916278,
+        "tokens": 660,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8830946999951266,
+        "tokens": 581,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9096871999936411,
+        "tokens": 820,
+        "mistakes": [
+          "email: missed, got None, expected 'irem.gungormez@example.com'",
+          "phone: missed, got None, expected '0500 000 63 56'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8326777999900514,
+        "tokens": 710,
+        "mistakes": [
+          "university: missed, got None, expected 'Marlow Institute of Technology'",
+          "department: missed, got None, expected 'Computer Science'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9135752000001958,
+        "tokens": 827,
+        "mistakes": [
+          "university: missed, got None, expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.8575237000040943,
+        "tokens": 705,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.86"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 1,
+        "seconds": 0.9067080000095302,
+        "tokens": 822,
+        "mistakes": [
+          "university: missed, got None, expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.8071599999966566,
+        "tokens": 657,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7478652999998303,
+        "tokens": 772,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 1,
+        "seconds": 0.7125994999951217,
+        "tokens": 661,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      }
+    },
+    "majority": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 30.10727870000119,
+        "tokens": 2416,
+        "mistakes": [],
+        "confidence": [
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.5065906000090763,
+        "tokens": 2198,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.8924030999914976,
+        "tokens": 2480,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.665807199999108,
+        "tokens": 2283,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.986617500006105,
+        "tokens": 3303,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.969256599986693,
+        "tokens": 3186,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.164640099988901,
+        "tokens": 3294,
+        "mistakes": [
+          "tax_amount: wrong, got 1550.76, expected 1589.59"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.9454849000030663,
+        "tokens": 3140,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.3614322999783326,
+        "tokens": 5620,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.0870125999936135,
+        "tokens": 5051,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.421501300006639,
+        "tokens": 5822,
+        "mistakes": [],
+        "confidence": [
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.8998376999952598,
+        "tokens": 2989,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "total: wrong, got 21778.09, expected 21878.09"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.9339276000100654,
+        "tokens": 3579,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09",
+          "tax_amount: wrong, got 643.69, expected 3332.34"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.9003183000022545,
+        "tokens": 2990,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.6839674999791896,
+        "tokens": 3256,
+        "mistakes": [],
+        "confidence": [
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 3,
+        "seconds": 2.461387299990747,
+        "tokens": 2683,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None",
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.525872799989884,
+        "tokens": 3316,
+        "mistakes": [
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 6,
+        "wrong": 4,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.8569339999958174,
+        "tokens": 4470,
+        "mistakes": [
+          "currency: wrong, got 'TRY', expected 'USD'",
+          "subtotal: wrong, got 14762.61, expected 50025.87",
+          "tax_amount: wrong, got 7067.43, expected 7086.74",
+          "total: wrong, got 21830.04, expected 57112.61"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.1469584000005852,
+        "tokens": 3386,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 3,
+        "seconds": 2.7350245999987237,
+        "tokens": 4277,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.588230899986229,
+        "tokens": 2020,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.261695699999109,
+        "tokens": 1804,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.562308699983987,
+        "tokens": 2524,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.2755452999845147,
+        "tokens": 2199,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.519562899993616,
+        "tokens": 2526,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.312704300013138,
+        "tokens": 2182,
+        "mistakes": [
+          "gpa: wrong, got 3.06, expected 3.86"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.4725523000088288,
+        "tokens": 2516,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9796973000047728,
+        "tokens": 2028,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 2.050382000001264,
+        "tokens": 2361,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9123600000020815,
+        "tokens": 2046,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      }
+    },
+    "judge": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 30.326012600009562,
+        "tokens": 2838,
+        "mistakes": [],
+        "confidence": [
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.5065906000090763,
+        "tokens": 2198,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.0959059999877354,
+        "tokens": 2914,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8752158999996027,
+        "tokens": 2668,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.2087451000115834,
+        "tokens": 4019,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.204865299994708,
+        "tokens": 3865,
+        "mistakes": [
+          "subtotal: wrong, got 26233.0, expected 23609.7"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.3831303999904776,
+        "tokens": 3994,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.2321898999944096,
+        "tokens": 3853,
+        "mistakes": [
+          "subtotal: wrong, got 20537.15, expected 18483.43"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.6636835999815958,
+        "tokens": 7128,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.348452799982624,
+        "tokens": 6399,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.7704070000036154,
+        "tokens": 7501,
+        "mistakes": [
+          "buyer_name: wrong, got 'Sayın Yıldıztepe Eğitim Kurumları', expected 'Yıldıztepe Eğitim Kurumları'"
+        ],
+        "confidence": [
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.131367899986799,
+        "tokens": 3665,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "tax_amount: wrong, got 1437.24, expected 2448.65",
+          "total: wrong, got 21178.09, expected 21878.09"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.2479854000121122,
+        "tokens": 4487,
+        "mistakes": [
+          "subtotal: wrong, got 19990.09, expected 19880.09"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.116661899999599,
+        "tokens": 3611,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.9685343999881297,
+        "tokens": 4021,
+        "mistakes": [
+          "invoice_number: invented, got 'SP-2026-9149', expected None"
+        ],
+        "confidence": [
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 5,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 4,
+        "seconds": 2.7454881999874488,
+        "tokens": 3321,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None",
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'",
+          "seller_tax_id: invented, got '00-6868874', expected None",
+          "subtotal: wrong, got 11720.94, expected 11134.89"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.739538999987417,
+        "tokens": 4098,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 6,
+        "wrong": 3,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1820998000039253,
+        "tokens": 5765,
+        "mistakes": [
+          "currency: missed, got None, expected 'USD'",
+          "subtotal: wrong, got 14762.61, expected 50025.87",
+          "tax_amount: wrong, got 291.43, expected 7086.74",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.33,
+            false
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.1469584000005852,
+        "tokens": 3386,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 4,
+        "seconds": 3.062300600009621,
+        "tokens": 5439,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None",
+          "subtotal: wrong, got 60871.48, expected 57827.91"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.588230899986229,
+        "tokens": 2020,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.261695699999109,
+        "tokens": 1804,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.80304279999109,
+        "tokens": 3128,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez©example.com', expected 'irem.gungormez@example.com'",
+          "university: wrong, got 'Kavaklı Üniversitesi', expected 'Akçadere Üniversitesi'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.548648099997081,
+        "tokens": 2652,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8268446999863954,
+        "tokens": 3075,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: wrong, got 355.0, expected 3.55"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.491902100009611,
+        "tokens": 2599,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.86"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 7,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.7337969000072917,
+        "tokens": 3035,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.2077862000005553,
+        "tokens": 2431,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.286504799994873,
+        "tokens": 2839,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9123600000020815,
+        "tokens": 2046,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      }
+    },
+    "weighted": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 30.267868199996883,
+        "tokens": 2885,
+        "mistakes": [],
+        "confidence": [
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.5065906000090763,
+        "tokens": 2198,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.146110999994562,
+        "tokens": 2995,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.8258088000002317,
+        "tokens": 2760,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.91,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.2440608000033535,
+        "tokens": 4108,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.15173979998508,
+        "tokens": 3949,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_07": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.4309203999873716,
+        "tokens": 4075,
+        "mistakes": [
+          "tax_amount: wrong, got 1550.76, expected 1589.59"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1974467000109144,
+        "tokens": 3964,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.6743581999762682,
+        "tokens": 7245,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.91,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.384555599986925,
+        "tokens": 6474,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            0.4,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.8714638000092236,
+        "tokens": 7640,
+        "mistakes": [],
+        "confidence": [
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_12": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1887930999946548,
+        "tokens": 3797,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.33,
+            true
+          ],
+          [
+            0.56,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_13": {
+        "correct": 8,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.366449499997543,
+        "tokens": 4621,
+        "mistakes": [
+          "subtotal: wrong, got 22099.0, expected 19880.09",
+          "tax_amount: wrong, got 643.69, expected 3332.34"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.26,
+            false
+          ],
+          [
+            0.67,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.1550142000050982,
+        "tokens": 3656,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.994946799983154,
+        "tokens": 4067,
+        "mistakes": [
+          "invoice_number: invented, got 'SP-2026-9149', expected None"
+        ],
+        "confidence": [
+          [
+            0.5,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.31,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ]
+      },
+      "invoice_16": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.739182199977222,
+        "tokens": 3397,
+        "mistakes": [
+          "issue_date: invented, got '2026-04-08', expected None",
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.42,
+            false
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            false
+          ],
+          [
+            0.31,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_17": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.774693799990928,
+        "tokens": 4215,
+        "mistakes": [
+          "tax_amount: wrong, got 1939.56, expected 2170.11"
+        ],
+        "confidence": [
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            0.77,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "invoice_18": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 3.3194251999957487,
+        "tokens": 5913,
+        "mistakes": [
+          "subtotal: wrong, got 526.52, expected 50025.87",
+          "tax_amount: wrong, got 7067.43, expected 7086.74",
+          "total: wrong, got 7112.61, expected 57112.61"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.59,
+            true
+          ],
+          [
+            0.28,
+            false
+          ],
+          [
+            0.21,
+            false
+          ],
+          [
+            0.59,
+            false
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 3.1469584000005852,
+        "tokens": 3386,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "correct_null": 1,
+        "calls": 4,
+        "seconds": 3.0115516999940155,
+        "tokens": 5515,
+        "mistakes": [
+          "issue_date: invented, got '2026-08-27', expected None",
+          "seller_tax_id: invented, got '00-8017423', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.42,
+            false
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.588230899986229,
+        "tokens": 2020,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 3,
+        "seconds": 2.261695699999109,
+        "tokens": 1804,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.87841509997088,
+        "tokens": 3217,
+        "mistakes": [
+          "email: wrong, got 'irem.gungormez©example.com', expected 'irem.gungormez@example.com'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.48,
+            false
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            0.67,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "form_04": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.5487598999898182,
+        "tokens": 2716,
+        "mistakes": [
+          "university: wrong, got 'Eastvale University', expected 'Marlow Institute of Technology'"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.4,
+            false
+          ],
+          [
+            0.8,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 2,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.767947699991055,
+        "tokens": 3116,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: wrong, got 355.0, expected 3.55"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.8,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.548312500017346,
+        "tokens": 2674,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.86"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.28,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ]
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 4,
+        "seconds": 2.6979428000049666,
+        "tokens": 3104,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.21,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            false
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            true
+          ],
+          [
+            false,
+            false
+          ]
+        ]
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 4,
+        "seconds": 2.235396000003675,
+        "tokens": 2518,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            0.91,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 1,
+        "correct_null": 2,
+        "calls": 4,
+        "seconds": 2.2470069999981206,
+        "tokens": 2888,
+        "mistakes": [
+          "phone: invented, got '0500 000 30 70', expected None"
+        ],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            false
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": [
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 3,
+        "seconds": 1.9123600000020815,
+        "tokens": 2046,
+        "mistakes": [],
+        "confidence": [
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            1.0,
+            true
+          ],
+          [
+            0.5,
+            true
+          ],
+          [
+            1.0,
+            true
+          ]
+        ],
+        "verdicts": []
+      }
+    },
+    "oracle": {
+      "invoice_01": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_02": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_03": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_04": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_05": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_06": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_07": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_08": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_09": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_10": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_11": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_12": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_13": {
+        "correct": 9,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "subtotal: wrong, got 1250.5, expected 19880.09"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_14": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_15": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_16": {
+        "correct": 6,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "seller_name: wrong, got 'Ouillbridge Logistics B.V.', expected 'Quillbridge Logistics B.V.'"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_17": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_18": {
+        "correct": 7,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "subtotal: wrong, got 14762.61, expected 50025.87",
+          "tax_amount: wrong, got 7067.43, expected 7086.74",
+          "total: wrong, got 21830.04, expected 57112.61"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_19": {
+        "correct": 10,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "invoice_20": {
+        "correct": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_01": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_02": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_03": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_04": {
+        "correct": 9,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_05": {
+        "correct": 7,
+        "wrong": 1,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "university: wrong, got 'Akçadere Üniversitesi', expected 'Kavaklı Üniversitesi'",
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_06": {
+        "correct": 8,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "gpa: wrong, got 3.06, expected 3.86"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_07": {
+        "correct": 8,
+        "wrong": 0,
+        "missed": 1,
+        "invented": 0,
+        "correct_null": 0,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [
+          "gpa: missed, got None, expected 3.55"
+        ],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_08": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_09": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      },
+      "form_10": {
+        "correct": 6,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "correct_null": 3,
+        "calls": 0,
+        "seconds": 0.0,
+        "tokens": 0,
+        "mistakes": [],
+        "confidence": [],
+        "verdicts": []
+      }
+    }
+  }
+}
