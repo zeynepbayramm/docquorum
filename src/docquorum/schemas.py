@@ -37,8 +37,10 @@ class Invoice(Extraction):
     seller_name: str | None = Field(description="Company that issued the invoice")
     seller_tax_id: str | None = Field(description="Tax number of the seller")
     buyer_name: str | None = Field(description="Customer who has to pay")
-    currency: str | None = Field(description="ISO 4217 code such as TRY, EUR, GBP or USD")
-    subtotal: float | None = Field(description="Amount before tax")
+    currency: str | None = Field(
+        description="ISO 4217 code such as TRY, EUR, GBP or USD, also when only a symbol is shown"
+    )
+    subtotal: float | None = Field(description="Net amount: after discounts, before tax")
     tax_amount: float | None = Field(description="VAT or KDV amount")
     total: float | None = Field(description="Total of this invoice including tax, as printed")
 
@@ -56,7 +58,7 @@ class ApplicationForm(Extraction):
     birth_date: date | None = Field(description="Birth date of the applicant, YYYY-MM-DD")
     email: str | None = Field(description="E-mail address of the applicant")
     phone: str | None = Field(description="Phone number of the applicant")
-    university: str | None = Field(description="University the applicant attends")
+    university: str | None = Field(description="Home university, not one visited on an exchange")
     department: str | None = Field(description="Department or field of study")
     gpa: float | None = Field(description="Grade point average, without the scale")
     position: str | None = Field(description="Position or programme applied for")
