@@ -1,6 +1,12 @@
 FROM python:3.12-slim
 
 WORKDIR /app
+
+# Text recognition for scans and photos
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends tesseract-ocr tesseract-ocr-tur \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV PYTHONUNBUFFERED=1
 
 # Dependencies change rarely, so they get a layer of their own.

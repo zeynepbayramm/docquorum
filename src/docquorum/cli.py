@@ -8,7 +8,7 @@ from pydantic import BaseModel
 
 from docquorum.agents.extractor import build_extractors, run_extractors
 from docquorum.config import Settings
-from docquorum.ingestion import DocumentError, read_pdf
+from docquorum.ingestion import DocumentError, read_document
 from docquorum.llm import LLMClient, LLMError, Message, build_client, generate_structured
 from docquorum.llm.litellm_client import LiteLLMClient
 from docquorum.rag import Embedder, LiteLLMEmbedder
@@ -56,7 +56,7 @@ def check(settings: Settings, client: LLMClient, embedder: Embedder) -> bool:
 def show_text(path: Path) -> bool:
     """Print what the agents will see, which is the first thing to check on bad results."""
     try:
-        document = read_pdf(path)
+        document = read_document(path)
     except DocumentError as error:
         print(error, file=sys.stderr)
         return False
@@ -70,7 +70,7 @@ def show_extraction(
 ) -> bool:
     """Print what each agent found, side by side."""
     try:
-        document = read_pdf(path)
+        document = read_document(path)
     except DocumentError as error:
         print(error, file=sys.stderr)
         return False

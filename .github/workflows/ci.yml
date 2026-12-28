@@ -21,6 +21,9 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pyproject.toml
+      - name: Install Tesseract
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --yes tesseract-ocr tesseract-ocr-tur
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: ruff format --check .
@@ -63,6 +66,8 @@ jobs:
           exit 1
       - name: Read a document inside the container
         run: docker compose exec -T app docquorum read examples/invoice_tr.pdf
+      - name: Recognise a scan inside the container
+        run: docker compose exec -T app docquorum read examples/invoice_scan_tr.jpg | grep "Genel Toplam 5.576,26"
       - name: Check that the data folder is writable
         run: docker compose exec -T app sh -c "touch data/probe && rm data/probe"
       - run: docker image ls

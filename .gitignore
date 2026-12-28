@@ -14,3 +14,6 @@ data/
 
 # Local evaluation output. Published results are in docs/results.
 evaluation/results/
+
+# Rebuilt by evaluation/make_scans.py. The recognised text is stored instead.
+evaluation/dataset_scan_*/pdfs/
